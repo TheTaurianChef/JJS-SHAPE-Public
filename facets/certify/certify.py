@@ -80,7 +80,7 @@ def arch_arb(x, w, T):
         ps = ((quarter + r * acb(0, 0.5)).digamma() + (quarter - r * acb(0, 0.5)).digamma()) / 2
         return hr * hr * (x * r).cos() * ps
     I = acb.integral(f, 0, top, rel_tol=2.0 ** -60, eval_limit=10 ** 7, depth_limit=4000)
-    # tail r > T+U: |hhat| <= (4/3) a^2/u^3 (u = r - T >= U >= 2a), |Re psi| <= log r + 1
+    # tail r > T+U: |hhat| <= (4/3) a^2/u^3 (u = r - T >= U >= 2a), |Re psi| <= log r + 1 (lemma: 0 <= Re psi(1/4+ir/2) <= log r for r >= 10, Binet's second formula)
     tail = arb(16) / 9 * a ** 4 * ((top.log() + 1) / (5 * U ** 5) + 1 / (4 * U ** 5))
     return I.real / PI + arb(0, tail.upper()) / PI
 

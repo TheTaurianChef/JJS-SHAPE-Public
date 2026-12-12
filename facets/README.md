@@ -22,3 +22,8 @@ Heights near 10,000 need prime powers up to about 7 × 10⁷ and a few GB of mem
 What has been measured, and what is and is not claimed, is in the document. In short: the room is
 supported by measurement up to height 10,060 and appears to follow one height-independent distribution;
 a floor for it (the facet floor conjecture) is not proved.
+
+## Further folders
+
+- `certify/`: rigorous ball-arithmetic certificates (300 facets, heights 16.86 to 1,901.81).
+- `experiments/`: the scripts behind each section of the paper, with a table in its README.
