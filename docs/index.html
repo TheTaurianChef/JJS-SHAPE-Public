@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facets of Weil's form</title>
+<meta name="description" content="Count-sized facets of Weil's quadratic form: an elementary, checkable route through the explicit formula, with a certified theorem that almost every short facet is positive.">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#5b6170,#9aa1b0);--rule:light-dark(#e3e5ea,#262b35);--blue:light-dark(#0b4f8a,#6fb3ff);--red:light-dark(#c1121f,#ff5a63)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif}
+.w{max-width:760px;margin:0 auto;padding:40px max(5vw,16px)}
+.wide{max-width:1240px}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:24px;line-height:1.2;margin:36px 0 8px}
+.lede{font-size:19px;color:var(--mute)}
+iframe{width:100%;height:min(1750px,190vh);border:1px solid var(--rule);border-radius:10px;background:var(--bg)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left}
+th{font-weight:600}
+.note{border-left:3px solid var(--blue);padding-left:14px}
+a{color:var(--blue)}
+footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
+</style></head><body>
+<div class="w">
+<h1>Facets of Weil's quadratic form</h1>
+<p class="lede">A short, elementary route through the explicit formula. Weil's form is restricted to a few bumps tuned to one height (a <i>facet</i>), and its positivity is checked from the primes alone, in interval arithmetic.</p>
+<p>By Jason Viera Sr., with computations and drafting done with Claude (Anthropic).</p>
+
+<h2>The idea in one picture</h2>
+<p>Each facet has a shape. In every direction, its distance from the centre is the value of Weil's form on the facet in that direction. The <span style="color:var(--blue)">pressure</span> (the pole and Gamma-factor terms) inflates the shape; the <span style="color:var(--red)">primes</span> dent and stretch it. If the shape ever reached the centre, the facet would fail. The gap that remains is the facet's <i>room</i>.</p>
+</div>
+<div class="w wide"><iframe src="model.html" title="The facet, in motion" loading="lazy"></iframe>
+<p style="text-align:center"><a href="model.html">Open the model on its own page</a></p></div>
+<div class="w">
+<h2>What is proved</h2>
+<p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
+<div style="overflow-x:auto"><table>
+<tr><th>Every T₀ at least</th><th>Share that can fail, at most</th></tr>
+<tr><td>1,000</td><td>40.5%</td></tr><tr><td>4,000</td><td>26.6%</td></tr><tr><td>4 million</td><td>10.2%</td></tr>
+<tr><td>10¹²</td><td>5.1%</td></tr><tr><td>10⁴⁰</td><td>1.4%</td></tr></table></div>
+<p>Three ingredients make it work:</p>
+<ul>
+<li><b>The pressure rises.</b> With explicit constants, its slope is at least 0.36/T for every T ≥ 200, so it grows like (3/8)·log T.</li>
+<li><b>The primes average out.</b> Each entry of the prime part is a Dirichlet polynomial of length at most T, so a mean-value inequality controls it over long windows.</li>
+<li><b>Near-collisions are harmless.</b> Each prime frequency has at most one other within 1/(2T₀) of it, so Selberg's majorant costs at most a factor of about 2.25.</li>
+</ul>
+<p>Every constant is certified in ball arithmetic (Arb). The proof uses only the certified pressure at height 400 and the published prime bounds of Büthe (2018) and Faber and Kadiri (2015). With the true primes, no facet fails at any of the 901 heights from 400 to 4,000 in the model above.</p>
+
+<h2>What is not yet proved</h2>
+<p>The theorem is about facets, not yet about zeros. Turning a positive facet into a window free of zeros far from the critical line needs a <i>hearing lemma</i>. A provable version needs a reach of about 4.6·log T, while the mean-value step controls only log T. Closing that gap is the open problem.</p>
+<p>The Riemann Hypothesis itself was proved in November 2026, in a formal Lean proof by Alpöge and Claude. This work is about the method: a short route that can be checked by hand and by machine, built from the explicit formula alone.</p>
+
+<h2>Code and data</h2>
+<p>The certification code, the hardened certificates for 300 facets and the scripts are in <a href="https://github.com/TheTaurianChef/JJS-SHAPE-Public">this repository</a>.</p>
+</div>
+<footer class="w">Contact: </footer>
+</body></html>
