@@ -115,6 +115,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Heavier drops</h2>
 <p>Next, collect the rain into heavier drops: average the weakest direction over a window of W heights and hold it fixed across the window. Heavier drops are easier to prove: the provable share falls from 186 for a window of 0.25 to 4.96 for 16, 1.35 for 64 and 0.46 for 256, finally under 1. But they go deaf straight away: from a window of 1 upward, a zero 0.1 off the line is never heard (the moving direction hears it 85 to 92% of the time). Mass buys cancellation and costs hearing. Script: <code>fixeddir/heavydrop.py</code>.</p>
 
+<h2>Putting the facet on a diet</h2>
+<p>A mollifier, the tool Levinson and Conrey used to show that over 40% of the zeros lie on the line, trims a sum's large spikes. Multiplying the facet by a mollifier built from the Möbius numbers is the same as building it from copies of itself shifted by log m, so it stays an honest facet. On the diet the weak direction gains a little slack (from 0.57% to 0.66 to 0.81%) but loses most of its hearing: a zero 0.1 off the line is heard at 27 to 35% of heights instead of 87%. The mollifier damps every zero alike rather than the primes' spikes, so it does not beat the trade-off. Script: <code>mollify/diet.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
