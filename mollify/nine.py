@@ -23,7 +23,7 @@ def pick9(tiles, S):
         gain = lambda i: np.nansum(np.nan_to_num(best([S[j] for j in chosen + [i]]), nan=-0.01))
         chosen.append(max(cand, key=gain))
     return chosen
-cmd = sys.argv[1]
+cmd = sys.argv[1] if len(sys.argv) > 1 and __name__ == "__main__" else None
 if cmd == 'init':
     tiles = json.load(open('tiles.json')) + [list(0.8*np.arange(8))]; S = [col(t, TR) for t in tiles]
     json.dump({'tiles': tiles, 'S': S, 'history': [list(range(9))]}, open('nine_state.json', 'w'))
@@ -44,7 +44,7 @@ elif cmd == 'gen':
         print(f"  weak height {T:.2f}: library {np.nan_to_num(b[h])*100:.2f}% -> best spin {max(sv)[0]*100:.2f}% -> tuned new tile {-r.fun*100:.2f}%", flush=True)
     nxt = pick9(tiles, S); st['history'].append(nxt); json.dump(st, open('nine_state.json', 'w'))
     b2 = best([S[i] for i in nxt]); print(f"gen {len(st['history'])-1}: training median {np.nanmedian(b2)*100:.2f}%, worst {np.nanmin(b2)*100:.3f}%, covered {np.mean(~np.isnan(b2))*100:.0f}%  (tiles in play: {len(tiles)})")
-else:
+elif cmd == 'val':
     st = json.load(open('nine_state.json')); tiles = st['tiles']; cache = {}
     for gi, nine in enumerate(st['history']):
         for i in nine:

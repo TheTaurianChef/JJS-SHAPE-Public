@@ -208,6 +208,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>An evolving library of nine</h2>
 <p>Jason Viera Sr.'s design: a library of nine tiles that spin and touch the tiles next to them, then pass the nine on to a new nine. In each generation, at the heights where the nine are weakest, a neighbouring tile is spun (its sequence of gaps rotated) and fine-tuned into a new tile, and the nine that together cover the heights best are kept. Over three generations, on 24 heights never used for training, the typical margin rose from 3.9% to 5.9%, about 89% of the per-height ceiling, and the worst from 0.56% to 1.36%. A proof would then need about 1 part in 17 at a typical height and 1 in 74 at the worst. The price is mild specialisation: the third generation's nine leave one of the 24 unseen heights uncovered. Script: <code>mollify/nine.py</code>.</p>
 
+<h2>Flipping the nines</h2>
+<p>Mirroring every tile of the library (reading its gaps in reverse order) gives exactly the same margins, to 13 decimal places, and the same hearing at every height tested. Reflecting a facet turns its form into the complex conjugate, which has the same eigenvalues, so flipping is a true symmetry of the method. A library never needs both a tile and its mirror image, and the nine already stand for eighteen. Script: <code>mollify/flipnine.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
