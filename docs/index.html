@@ -136,6 +136,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Measuring what is left</h2>
 <p>Jason Viera Sr. asked for the secant of θ(x)/√x, with θ the sum of log p over primes up to x, to measure what is left once the known part is removed. θ(x)/√x is √x plus a leftover (θ(x) − x)/√x. Up to ten million, the secant blows up 1,003 times and exceeds 10 at 6.4% of x, exactly as for an evenly spread phase: the √x part sets the blow-ups and carries no prime information. The leftover stays bounded (between −1.92 and −0.41, mean −1.08 from the prime squares), and its frequencies in log x are the zeta zeros themselves: 14.14, 21.02, 25.01, 30.41, 32.94, 37.59, 43.32 and 40.92, each within 0.02 of the true zero. What is left after the ramp is the zeros' music. Script: <code>experiments/secant.py</code>.</p>
 
+<h2>Reweighting the red pieces</h2>
+<p>Jason Viera Sr.'s weight (s − 1)·t²/√x, with s = ½ + it and x the prime: the factor (s − 1)·t² is the same for every prime at a given height, so it only rescales, and 1/√x moves the red sum from the critical line to the line Re s = 1. Over the red range this acts almost as a uniform rescaling. The sum shrinks from a typical size of 2.50 to 0.26, but its swing stays 0.61 of its size, and a zero moved 0.1 off the line changes its weight by 1.58 times instead of 1.63. The problem scales with the weight rather than shrinking relative to it. Script: <code>densedensity/weight.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
