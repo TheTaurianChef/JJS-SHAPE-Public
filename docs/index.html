@@ -148,6 +148,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Sharpening the magnifying glass</h2>
 <p>Jason Viera Sr.'s idea: use the spacing of the zeros to shrink the field the average looks at. Averaging over heights with a smooth Fejér weight, whose frequency response cuts off sharply, removes the blurring entirely: the weighted average is the fourth moment itself. Around height 1,250 it comes out at 1.95 over 421 zero gaps, 1.83 over 50, 1.64 over 10 and 1.58 over one gap, against 25.8 for the blurred bound. So the blur is gone, but the true fourth moment is still above 1, because it counts every direction and both signs, while a facet can fail only in one direction and one sign (true worst case 0.98, 0.92 over the net). Script: <code>fixeddir/sharpen.py</code>.</p>
 
+<h2>The square of the gaps</h2>
+<p>An idea from Jason Viera Jr.: use the squares of the gaps. For primes this is a classical quantity: if the Riemann Hypothesis holds, Selberg showed that the sum of squared prime gaps up to x stays below a constant times x·log³ x. Up to ten million the sum is 255,472,673, about 1.59·x·log x, creeping toward the random-model value 2 and far inside Selberg's bound. For zeros, the facet's room follows the square of the gap the height falls in: when that gap is in its widest quarter the room is about four times smaller (median 0.0088 against 0.038), Spearman −0.36, while the average squared gap of the nearby zeros shows no link. The weakest heights are the ones that fall inside wide gaps between zeros. Script: <code>experiments/gapsquares.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
