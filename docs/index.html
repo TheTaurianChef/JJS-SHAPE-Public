@@ -76,6 +76,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Facets with a fixed hearing direction</h2>
 <p>The last way around the precision problem was to fix the hearing direction in advance. Along one fixed combination of bumps the density proof holds (failing share 0.25 to 0.39), but the facet is nearly deaf: with the nearest zero moved off the line by δ = 0.05 or 0.1 it hears it at none of 300 heights, at δ = 0.2 at 5 to 10%, and at δ = 0.3 at 12 to 33%. The moving weakest direction hears 62 to 96% at δ = 0.05 and nearly all at δ = 0.1, but there the density proof fails. A family of two or three fixed directions keeps the proof (summed share 0.66 to 0.93) and still hears nothing at δ ≤ 0.1. Hearing near the line needs combinations set by the zeros themselves, so the two requirements do not overlap. Scripts: <code>fixeddir/</code>.</p>
 
+<h2>A net laid out evenly</h2>
+<p>Jason's idea: cover the possible weak directions with a net, like a fishnet, laid out evenly. Each knot is a polynomial whose roots are evenly spaced around the circle at the average zero spacing, the whole fence slid in 16 even steps. With the nearest zero moved off the line by δ = 0.3, some knot hears it at 81% of heights near 1,250 and at all heights near 3,000, far better than fixed directions (12 to 58%), and hearing improves as T grows. Zeros closer to the line, at δ ≤ 0.1, are still missed, because real zeros are not evenly spaced. Covering the net costs the density proof only about 2.5 times one knot in practice (net share about 0.8 to 0.97, just under 1), but the provable bound for that cost is still above 1. Script: <code>fixeddir/net.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
