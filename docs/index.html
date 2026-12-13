@@ -196,6 +196,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>A ceiling: bumps tuned with the margin</h2>
 <p>Jason Viera Sr.'s idea: raise each bump where it needs it and lower it where it does not, using the margin as the marker. Raising and lowering heights changes nothing, since the weakest direction already picks the best combination, so the bump positions were tuned instead, at each height, to keep as much slack as possible while still hearing a zero 0.1 off the line. This uses the zeros and is circular, so it gives a ceiling, not a proof. At 10 heights the evenly spaced facet keeps a median 0.21% of slack while hearing far closer than needed (down to 0.01 to 0.06); tuned facets hear just to 0.1 and keep a median 6.7%, about 21 times more. Their trade-off constant is 6.4, right on the δ² law. A facet that hears only as close as it must would need precision about 1 in 15 instead of 1 in 500. Script: <code>mollify/tuned.py</code>.</p>
 
+<h2>Failure lines</h2>
+<p>The facet's margin below its bound, traced across heights 1,000 to 1,300 with one valley floor per zero gap, the line where it would fail, and the precision lines a proof needs (1 part in 1,100 for a typical floor, 1 in 3,000 for 90% of floors; closest approach 0.011%, 1 in 8,800, at height 1,132). A second chart shows every facet design on the δ² law, with tuned facets at its top. <a href="failure.html">See the failure lines</a>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
