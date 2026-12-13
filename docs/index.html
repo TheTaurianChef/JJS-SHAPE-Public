@@ -202,6 +202,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Tiling the heights with facets</h2>
 <p>Jason Viera Sr.'s idea, from the puzzle of squaring the square: cover the heights with facets of different shapes, each fitted to its own stretch. To keep it usable in a proof, the tiles were fixed in advance: eight irregular bump layouts, each tuned at a different training height. On 24 new heights, each height uses the tile that hears a zero 0.1 off the line and keeps the most margin. Some tile hears at every one of the 24 heights (evenly spaced facets: 83%), the median margin rises from 0.26% to 3.9% (15 times), and the worst from 0.03% to 0.56%. That is about 58% of the ceiling reached by tuning at each height, and the precision a proof would need drops from about 1 part in 380 to about 1 in 26 at a typical height. Each tile still needs its own sharp bound from the primes. Script: <code>mollify/tiling_lib.py</code>.</p>
 
+<h2>The tiles on the provable side</h2>
+<p>For each of the eight tiles and for evenly spaced bumps, over heights 1,100 to 1,400: the true worst downward push improves with the tiles, from 0.983 to between 0.914 and 0.964, so the tiles really do keep more margin in their weakest direction. But the bound that can be proved today does not see this. It measures the total size of the prime part (6.3 to 12.4 for the tiles, 6.9 for even spacing) against a pressure floor that is the same, 5.16, for every layout. The whole gain sits in the weakest direction, which is exactly where a sharper, direction-aware bound is still missing. Script: <code>mollify/tileproof.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
