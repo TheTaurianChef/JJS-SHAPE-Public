@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Almost closed</title>
+<meta name="claude:search" content="An interactive 3D model of a near-miss vertex: a regular heptagon, a regular nonagon and an equilateral triangle meeting at one corner. A slider folds the three faces from flat, where a 31.4 degree gap remains, up into a shallow cone where the gap closes. Shows the angle sum, the angle defect and Descartes' 720 degree rule, with a note tying the gap to the facet method's margin.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday explainer, calm
+   IDEA a paper model you fold on the desk: flat net with a gap, then the gap pulled shut
+   PICTURE the 3D vertex, large, orbitable, gap wedge in red
+   COLOUR white ground, black ink, blue heptagon, green nonagon, amber triangle, red gap
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT laptop: title row, model left 60%, numbers right; phone: title, model, slider, numbers */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5b6068,#a3a8b0);--line:light-dark(#e3e5e8,#2a2d32);--panel:light-dark(#f5f6f7,#17191c);--hep:#2f6fdb;--non:#1f9d6b;--tri:#e3a21a;--gap:#e0413a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,4.4vw,48px)/1.05 "Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--mute);max-width:62ch;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:20px;align-items:stretch}
+.fig{position:relative;min-height:440px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute)}
+.side{display:flex;flex-direction:column;gap:16px}
+.ctrl{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--gap)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td{padding:6px 0;border-bottom:1px solid var(--line)}td:last-child{text-align:right;white-space:nowrap}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.big{font:700 40px/1 "Space Grotesk",sans-serif;color:var(--gap);white-space:nowrap}
+.note{font-size:15px;color:var(--mute);margin:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.cols h2{font:700 20px/1.2 "Space Grotesk",sans-serif;margin:0 0 6px}
+.cols p{margin:0;max-width:60ch}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}}
+</style>
+</head><body>
+<div class="band">
+  <h1>Almost closed</h1>
+  <p class="lead">A heptagon, a nonagon and a triangle meet at one corner. Their angles add to 328.6°, so laid flat they leave a gap. Fold them up and the gap shuts into a shallow cone.</p>
+  <div class="grid">
+    <div class="fig" id="fig"><canvas id="cv"></canvas><span class="hint">Drag to turn, pinch or scroll to zoom</span></div>
+    <div class="side">
+      <div class="ctrl">
+        <label for="fold"><span>Fold</span><span id="foldv">0%</span></label>
+        <input id="fold" type="range" min="0" max="100" value="35">
+        <div class="btns"><button id="flat">Lay flat</button><button id="shut">Close the gap</button><button id="play">Play</button></div>
+      </div>
+      <div class="ctrl">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="font-weight:600">Gap still open</span><span class="big" id="gapv">31.4°</span></div>
+        <table>
+          <tr><td><span class="sw" style="background:var(--hep)"></span>Heptagon corner</td><td>128.57°</td></tr>
+          <tr><td><span class="sw" style="background:var(--non)"></span>Nonagon corner</td><td>140.00°</td></tr>
+          <tr><td><span class="sw" style="background:var(--tri)"></span>Triangle corner</td><td>60.00°</td></tr>
+          <tr><td>Sum</td><td>328.57°</td></tr>
+          <tr><td><span class="sw" style="background:var(--gap)"></span>Angle defect (360° − sum)</td><td>31.43°</td></tr>
+        </table>
+      </div>
+      <p class="note">Dihedral fold needed to close it: <b id="phis">…</b></p>
+    </div>
+  </div>
+</div>
+<div class="band">
+  <div class="cols">
+    <div><h2>The gap is curvature</h2><p>The missing 31.43° is the corner's angle defect. Descartes showed that the defects of any closed convex solid add up to exactly 720°, so a solid built from corners like this one needs about 23 of them to close, which is why such "near-miss" shapes almost, but not quite, tile a sphere.</p></div>
+    <div><h2>Why it was tested</h2><p>The idea: a shape that is almost there, like the proof. Facets tuned to exactly 3, 7 or 9 corners per turn were tested at heights 1,000 to 1,500. They gave no special advantage: 3 corners left 17% slack but heard a zero 0.1 off the line only 4% of the time; 7 and 9 corners left 4.3% and 4.9% slack and heard 73%, the same trade-off as every other spacing.</p></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const D = Math.PI/180, a7 = 900/7*D, a9 = 140*D, a3 = 60*D;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const V = (x,y,z) => new THREE.Vector3(x,y,z);
+const e1 = V(1,0,0), e2 = V(Math.cos(a7), Math.sin(a7), 0);
+function e3of(phi){ // nonagon hinged on e2, rotated out of plane by phi
+  const flat = e2.clone().applyAxisAngle(V(0,0,1), a9);
+  return flat.applyAxisAngle(e2.clone().normalize(), -phi);
+}
+function triEdge(e3){ const p = e1.clone().sub(e3.clone().multiplyScalar(e1.dot(e3))).normalize(); return e3.clone().multiplyScalar(Math.cos(a3)).add(p.multiplyScalar(Math.sin(a3))); }
+let lo = 0, hi = Math.PI;
+for (let i = 0; i < 60; i++){ const m = (lo+hi)/2; (e1.angleTo(e3of(m)) > a3 ? lo = m : hi = m); }
+const phiStar = (lo+hi)/2;
+document.getElementById('phis').textContent = (phiStar/D).toFixed(1) + '° at the nonagon hinge';
+function poly(u, w, k){
+  const p = w.clone().sub(u.clone().multiplyScalar(w.dot(u))).normalize(), ext = 2*Math.PI/k, pts = [V(0,0,0)];
+  for (let m = 0; m < k-1; m++){ const d = u.clone().multiplyScalar(Math.cos(m*ext)).add(p.clone().multiplyScalar(Math.sin(m*ext))); pts.push(pts[m].clone().add(d)); }
+  return pts;
+}
+const cv = document.getElementById('cv'), fig = document.getElementById('fig');
+const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+cam.position.set(1.2, -3.6, 4.2); cam.up.set(0,0,1);
+const ctl = new THREE.OrbitControls(cam, cv); ctl.target.set(0.2, 0.6, 0.3); ctl.enableDamping = true;
+scene.add(new THREE.AmbientLight(0xffffff, 0.65)); const dl = new THREE.DirectionalLight(0xffffff, 0.6); dl.position.set(2,-3,5); scene.add(dl);
+const group = new THREE.Group(); scene.add(group);
+function face(pts, col){
+  const c = pts.reduce((s,q)=>s.add(q), V(0,0,0)).multiplyScalar(1/pts.length), pos = [];
+  for (let i = 0; i < pts.length; i++){ const A = pts[i], B = pts[(i+1)%pts.length]; pos.push(c.x,c.y,c.z, A.x,A.y,A.z, B.x,B.y,B.z); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+  const mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({color: col, side: THREE.DoubleSide, transparent: true, opacity: 0.9}));
+  const lp = []; pts.forEach((A,i)=>{ const B = pts[(i+1)%pts.length]; lp.push(A.x,A.y,A.z,B.x,B.y,B.z); });
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
+  group.add(mesh, new THREE.LineSegments(lg, new THREE.LineBasicMaterial({color: css('--ink')})));
+}
+function build(t){
+  while (group.children.length){ const o = group.children.pop(); o.geometry.dispose(); o.material.dispose(); }
+  const e3 = e3of(t*phiStar), et = triEdge(e3);
+  face(poly(e1, e2, 7), css('--hep')); face(poly(e2, e3, 9), css('--non')); face(poly(e3, et, 3), css('--tri'));
+  const gap = et.angleTo(e1);
+  if (gap > 1e-4){ const pos = [], N = 24, ax = et.clone().cross(e1).normalize();
+    for (let i = 0; i < N; i++){ const A = et.clone().applyAxisAngle(ax, gap*i/N).multiplyScalar(0.9), B = et.clone().applyAxisAngle(ax, gap*(i+1)/N).multiplyScalar(0.9); pos.push(0,0,0, A.x,A.y,A.z, B.x,B.y,B.z); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    group.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({color: css('--gap'), side: THREE.DoubleSide}))); }
+  document.getElementById('gapv').textContent = (gap/D).toFixed(1) + '°';
+  document.getElementById('foldv').textContent = Math.round(t*100) + '%';
+}
+const fold = document.getElementById('fold');
+const set = v => { fold.value = v; build(v/100); };
+fold.addEventListener('input', () => build(fold.value/100));
+document.getElementById('flat').onclick = () => { playing = false; set(0); };
+document.getElementById('shut').onclick = () => { playing = false; set(100); };
+let playing = false, dir = 1;
+document.getElementById('play').onclick = () => { playing = !playing; };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const size = () => { const w = fig.clientWidth, h = fig.clientHeight; renderer.setSize(w, h, false); cam.aspect = w/h; cam.updateProjectionMatrix(); };
+const ro = new ResizeObserver(size); ro.observe(fig);
+build(0.35);
+(function loop(){ if (playing && !reduce){ let v = +fold.value + dir*0.6; if (v >= 100 || v <= 0) dir = -dir; set(Math.max(0, Math.min(100, v))); } ctl.update(); renderer.render(scene, cam); requestAnimationFrame(loop); })();
+}
+</script>
+</body></html>
