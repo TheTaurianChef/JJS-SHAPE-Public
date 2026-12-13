@@ -178,6 +178,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Do the team members fail together?</h2>
 <p>The members of the facet team are strongly linked: their worst pushes correlate at 0.67 to 0.75 across heights, and all three are thin (slack under 2%) together at 2.5% of heights, against 0.16% if they were independent. One useful fact came out: a team does not have to be paid for by adding its members' failing shares. Since the smallest of three numbers is at most their geometric mean, Hölder's inequality bounds the team's share by the geometric mean of the members' shares, 0.878 here, instead of their sum, 2.63. The team's measured share is 0.870, close to a single facet's 0.85 to 0.89. So a team is provably no worse than one facet, but because its members move together it is barely better. Script: <code>mollify/overlap.py</code>.</p>
 
+<h2>Finding the valleys</h2>
+<p>Jason Viera Sr.: we have the static part; what we lack is the wave, its up and down, so find the valleys. Tracing the facet's room along its weak direction at 2,000 heights between 1,000 and 1,050, the valleys come about once per zero gap (37 in 41 gaps). A valley floor is typically half as deep as the room around it (0.009 against 0.018; the deepest 0.0018) and about 0.4 of a gap wide. The floors have two favourite places: right beside a zero (27%) or midway between two (30%), with the deepest ones further from the zeros. Their depth does not follow the size of the gap they sit in. So the wave keeps the zeros' rhythm: one floor per zero, each needing the primes to about one part in 600. Script: <code>densedensity/valleys.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
