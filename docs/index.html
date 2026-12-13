@@ -184,6 +184,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>The value passed between the gaps</h2>
 <p>Jason Viera Sr.'s idea: treat the wave as data handed from one zero gap to the next. Over 249 gaps between heights 1,000 and 1,300, each gap's valley depth was predicted from a small packet of numbers and checked on gaps the model had not seen. The previous gap's depth alone explains 28% of the variation; the sizes of the nearby gaps explain at most 12%; both together explain 36%. So a real value is passed along, but about two-thirds of each valley's depth is new in every gap, coming from farther zeros and the long primes, and a gap-by-gap proof would need a much larger state than a few numbers. Scripts: <code>densedensity/roomtrace.py</code>, <code>transfer.py</code>.</p>
 
+<h2>Primes over gaps as the packet</h2>
+<p>Jason Viera Sr.'s next step: capture the long primes by passing along the sum of each prime divided by its gap. At the middle of each zero gap, that sum (and, for comparison, the plain prime sum) was added to the packet. Neither predicts the valley depth on its own (R² below zero on unseen gaps), and adding them to the earlier packet does not improve it (0.30 to 0.34 against 0.36). The two sums move together (correlation 0.85). The valley depth is the small remainder left after the primes nearly cancel the pressure along the weak direction, which mixes the primes at many shifted frequencies, and a single prime sum at one height does not see that remainder. Script: <code>densedensity/transfer2.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
