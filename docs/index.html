@@ -127,6 +127,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>The atom of the problem</h2>
 <p>Jason Viera Sr.'s picture: a jigsaw of an atom, with the pieces that cause the problem taken out. Along its weakest direction a facet is like an atom: the pressure is the nucleus (+5.286 on average), the primes are shells that pull the other way (−3.192 for primes up to √T, −1.456 from √T to T^0.75, −0.578 from T^0.75 to T^0.9, +0.006 beyond), and the net charge is the room, +0.066. The problem pieces are the middle shells: too long for today's tools, and they swing 13 to 19 times the room from one height to the next. <a href="atom.html">Take the atom apart</a>. Script: <code>densedensity/shells.py</code>.</p>
 
+<h2>Breaking the red pieces with Vaughan's identity</h2>
+<p>To fit the red shells back into the atom, Vaughan's identity splits their prime sum exactly into short-variable pieces (type I) and a bilinear piece (type II). With the cut-offs at 16, the hard bilinear piece shrinks at heights 1,000 to 1,500 to a swing of only 1.9 times the room, but this is a short-range effect: at 2,500 to 3,500 it is 24 times, and with larger cut-offs it vanishes only because everything moves into the type I sums. Those contain no primes at all, they behave like ζ′ times a mollifier, and they swing 22 to 100 times the room, which itself shrinks with height (0.079 to 0.022). Splitting costs a further factor of 1.6 to 2.5. The red pieces turn into ζ′ pieces, and ζ′ on the line carries the zeros again. Script: <code>densedensity/vaughan.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
