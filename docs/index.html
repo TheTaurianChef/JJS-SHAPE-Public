@@ -121,6 +121,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>A spider-web net</h2>
 <p>Jason Viera Sr.'s refinement: shape the net like a spider's web, dense at the centre and wider at the edges. The real zeros do not sit near the centre of the fence: their offsets have median 0.19 of a zero gap and reach 0.45 at the 90th percentile. So a web packed at the centre hears no better than the even net (with 9 levels, 51% and 36% of zeros 0.1 off the line against 57%) and leaves the same slack, about 5%. The slack is fixed by what hearing requires, not by the shape of the net. Script: <code>fixeddir/web.py</code>.</p>
 
+<h2>Seismic activity along the seam</h2>
+<p>Jason Viera Sr.'s picture: the facet's pieces are like tectonic plates, calm inside, with the strain along the seams. Mapping the seam between the two halves at 300 heights, its slack has median 0.6%, falls to 0.19% at the thinnest tenth (the quakes) and to 0.06% at worst. The quakes sit where the zeros thin out right at the height (2.4 zeros within 1.5 instead of 2.6), not at unusually close or wide pairs. The primes, measured by size, look calm there: the push across the seam is slightly smaller in quakes (4.2 against 4.4) and the prime sum is quieter (0.73 against 1.03 times its mean). Setting the quakes aside buys no margin: even the calmer half of the heights has at most 0.6% slack. Script: <code>fixeddir/seismic.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
