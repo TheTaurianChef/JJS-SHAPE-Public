@@ -133,6 +133,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Using the gaps instead of the primes</h2>
 <p>Jason Viera Sr.'s idea: describe the red shells by the gaps between primes rather than the primes themselves. Summation by parts does this exactly: the red sum becomes a smooth ramp, with no primes in it, plus the debt left in each gap, the difference ψ(n) − n between the prime staircase and the ramp. The ramp swings 5.6 times the room at heights 1,000 to 1,500 (27 times at 2,500 to 3,500), and the debt carries the rest, 19.5 and 87 times. Bounding the debt by its size alone, even with the proved estimate |ψ(x) − x| ≤ 0.94√x, overshoots the room 2,000 to 17,000 times: the debt only stays small by cancelling against the facet's oscillation, and ψ(x) − x is itself a sum over the zeros. Script: <code>densedensity/gaps.py</code>.</p>
 
+<h2>Measuring what is left</h2>
+<p>Jason Viera Sr. asked for the secant of θ(x)/√x, with θ the sum of log p over primes up to x, to measure what is left once the known part is removed. θ(x)/√x is √x plus a leftover (θ(x) − x)/√x. Up to ten million, the secant blows up 1,003 times and exceeds 10 at 6.4% of x, exactly as for an evenly spread phase: the √x part sets the blow-ups and carries no prime information. The leftover stays bounded (between −1.92 and −0.41, mean −1.08 from the prime squares), and its frequencies in log x are the zeta zeros themselves: 14.14, 21.02, 25.01, 30.41, 32.94, 37.59, 43.32 and 40.92, each within 0.02 of the true zero. What is left after the ramp is the zeros' music. Script: <code>experiments/secant.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
