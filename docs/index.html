@@ -193,6 +193,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Steps beneath the bound</h2>
 <p>Jason Viera Sr.'s construction: subtract the facet's prime part from its bound (the pressure), make a series of the result at each valley floor, one per zero gap, and read off the steps. Each step says how precisely a proof must pin down the primes in that gap. At heights 1,000 to 1,300 the typical step is 0.092% of the pressure (1 part in about 1,100); covering 90% of gaps needs 1 part in about 3,100, and 99% needs 1 part in about 7,900. At 2,500 to 2,600 these become 1 in 1,260, 3,500 and 10,700. The steps shrink only slowly with height, about like T^−0.18 over this range, in line with the 1/log² T that the δ² law predicts. Script: <code>densedensity/steps.py</code>.</p>
 
+<h2>A ceiling: bumps tuned with the margin</h2>
+<p>Jason Viera Sr.'s idea: raise each bump where it needs it and lower it where it does not, using the margin as the marker. Raising and lowering heights changes nothing, since the weakest direction already picks the best combination, so the bump positions were tuned instead, at each height, to keep as much slack as possible while still hearing a zero 0.1 off the line. This uses the zeros and is circular, so it gives a ceiling, not a proof. At 10 heights the evenly spaced facet keeps a median 0.21% of slack while hearing far closer than needed (down to 0.01 to 0.06); tuned facets hear just to 0.1 and keep a median 6.7%, about 21 times more. Their trade-off constant is 6.4, right on the δ² law. A facet that hears only as close as it must would need precision about 1 in 15 instead of 1 in 500. Script: <code>mollify/tuned.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
