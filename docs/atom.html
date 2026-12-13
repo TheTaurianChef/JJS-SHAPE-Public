@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atom of the problem</title>
+<meta name="claude:search" content="A jigsaw picture of an atom standing for one facet of Weil's quadratic form. The nucleus is the positive pressure, the electron shells are the prime contributions grouped by the size of the prime, and the net charge is the facet's tiny room. A button pulls out the jigsaw pieces that cause the problem, the middle shells of primes between the square root of T and T, and sets them beside the atom with their numbers.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday explainer with real numbers
+   IDEA a jigsaw of an atom with the troublesome pieces lifted out and laid beside it
+   PICTURE the atom: gold nucleus (pressure), shells of puzzle pieces (primes by size), red pieces pulled out
+   COLOUR white, ink #14110f, gold #f2b705 nucleus, blue #1d2bd8 calm shells, red #d92b2b problem pieces
+   TYPE Spectral 600 + Inter
+   LAYOUT laptop: title, atom left 55%, pulled-out pieces as cards right; phone: title, atom, button, cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d5a57,#a7a6b8);--line:light-dark(#e4e2df,#2a2b3b);--gold:light-dark(#f2b705,#f5c542);--blue:light-dark(#1d2bd8,#7f8bff);--red:light-dark(#d92b2b,#ff6b6b);--grey:light-dark(#b9b5b0,#5d5c70);--card:light-dark(#faf9f8,#151626)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font:600 clamp(32px,4.4vw,50px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+.lead{max-width:68ch;margin:0;color:var(--mute)}.lead b{color:var(--ink)}
+.plate{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.atom{position:relative;aspect-ratio:1/1;max-height:620px;width:100%}
+.atom svg{position:absolute;inset:0;width:100%;height:100%}
+.piece{transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+@media(prefers-reduced-motion:reduce){.piece{transition:none}}
+button{font:600 15px Inter,sans-serif;padding:11px 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;margin-top:12px}
+button:hover{opacity:.88}
+.cards{display:grid;gap:12px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
+.card .sw{width:14px;height:14px;border-radius:3px;align-self:center}
+.card h3{margin:0;font:600 16px/1.3 Inter,sans-serif}
+.card .val{font:600 22px/1 Spectral,serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card p{grid-column:2 / 4;margin:2px 0 0;font-size:14px;color:var(--mute)}
+.card.prob{border-color:var(--red)}
+.total{border-top:2px solid var(--ink);padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.total b{font:600 30px/1 Spectral,serif;color:var(--red);white-space:nowrap}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.why h2{font:600 21px/1.2 Spectral,serif;margin:0 0 6px}.why p{margin:0;font-size:15px}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+@media(max-width:760px){.plate{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head><body>
+<div class="band">
+  <h1>Atom of the problem</h1>
+  <p class="lead">Seen along its weakest direction, a facet is like an atom. The <b>nucleus</b> is the pressure, positive. The <b>shells</b> are the primes, grouped by size, and together they pull almost exactly as hard the other way. What is left, the net charge, is the facet's room: about 1% of the nucleus. The red pieces are the ones that cause the problem.</p>
+  <div class="plate">
+    <div>
+      <div class="atom" id="atom"></div>
+      <button id="tog" aria-pressed="true">Put the pieces back</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+  <p class="note">Averages over 200 heights between 1,000 and 1,500, for the 8-bump facet (spacing 0.8, primes up to 1,998), along its closed-form weakest direction. "Swing" is how much a piece changes from one height to the next (standard deviation).</p>
+</div>
+<div class="band">
+  <div class="why">
+    <div><h2>Why the red pieces</h2><p>The inner shell, primes up to √T, is a short sum, and short sums are within reach of today's tools. The second and third shells, primes from √T to T^0.9, are too long for those tools, and they swing by 1.25 and 0.87 from one height to the next: 19 and 13 times the average room of 0.066. A proof has to pin them down to that precision at almost every height.</p></div>
+    <div><h2>Why it is still neutral</h2><p>With the zeros on the line, the shells never overshoot: the room stayed positive at every height measured, smallest 0.002. The atom balances because the primes and the zeros are two descriptions of one thing. The puzzle is to show the balance from the prime pieces alone.</p></div>
+  </div>
+</div>
+<script>
+{
+const S = [
+  {k:"nucleus", t:"Nucleus: the pressure", v:+5.286, sw:0.117, c:"--gold", p:false, d:"Pole, archimedean and log π terms. Smooth and certified; it barely changes with height."},
+  {k:"s1", t:"Inner shell: primes up to √T", v:-3.192, sw:1.534, c:"--blue", p:false, d:"Primes 2 to 31. A short sum: today's mean-value tools reach it."},
+  {k:"s2", t:"Second shell: √T to T^0.75", v:-1.456, sw:1.251, c:"--red", p:true, d:"Primes 32 to 177. Too long for the tools, and it swings 19 times the room."},
+  {k:"s3", t:"Third shell: T^0.75 to T^0.9", v:-0.578, sw:0.869, c:"--red", p:true, d:"Primes 178 to 501. Small on average but swings to −4.3; it decides the sign at the worst heights."},
+  {k:"s4", t:"Outer shell: T^0.9 to the reach", v:+0.006, sw:0.146, c:"--grey", p:false, d:"Primes 502 to 1,998. Nearly cancels itself."}
+];
+const fmt = v => (v > 0 ? "+" : "−") + Math.abs(v).toFixed(3);
+document.getElementById('cards').innerHTML = S.map(s=>`<div class="card${s.p?' prob':''}"><span class="sw" style="background:var(${s.c})"></span><h3>${s.t}</h3><span class="val">${fmt(s.v)}</span><p>${s.d} Swing ${s.sw.toFixed(2)}.</p></div>`).join('')
+  + `<div class="total"><span style="font-weight:600">Net charge: the room</span><b>+0.066</b></div>`;
+const atom = document.getElementById('atom'); let out = true;
+const ring = (r0, r1, a0, a1, tab) => {           // a jigsaw-like annular piece with a tab on its outer edge
+  const P = (r, a) => `${(r*Math.cos(a)).toFixed(2)},${(r*Math.sin(a)).toFixed(2)}`, am = (a0+a1)/2, w = (a1-a0)*0.18;
+  let d = `M${P(r0,a0)} L${P(r1,a0)} A${r1},${r1} 0 0 1 ${P(r1,am-w)}`;
+  d += tab ? ` C${P(r1+ (r1-r0)*0.55, am-w*1.4)} ${P(r1+(r1-r0)*0.55, am+w*1.4)} ${P(r1,am+w)}` : ` A${r1},${r1} 0 0 1 ${P(r1,am+w)}`;
+  return d + ` A${r1},${r1} 0 0 1 ${P(r1,a1)} L${P(r0,a1)} A${r0},${r0} 0 0 0 ${P(r0,a0)} Z`;
+};
+const draw = () => {
+  const shells = [{s:S[1], r0:70, r1:120, n:7}, {s:S[2], r0:126, r1:170, n:10}, {s:S[3], r0:176, r1:214, n:13}, {s:S[4], r0:220, r1:250, n:16}];
+  let g = '';
+  shells.forEach((sh, si)=>{
+    for (let i = 0; i < sh.n; i++){
+      const a0 = i/sh.n*2*Math.PI + si*0.2, a1 = (i+1)/sh.n*2*Math.PI + si*0.2 - 0.02, am = (a0+a1)/2;
+      const push = sh.s.p ? (si === 1 ? 158 : 125) : 0, dx = push*Math.cos(am), dy = push*Math.sin(am);
+      if (sh.s.p) g += `<path d="${ring(sh.r0, sh.r1, a0, a1, false)}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 4"/>`;
+      g += `<path class="piece${sh.s.p?' prob':''}" data-dx="${dx.toFixed(1)}" data-dy="${dy.toFixed(1)}" d="${ring(sh.r0, sh.r1, a0, a1, i%2===0)}" fill="var(${sh.s.c})" fill-opacity="${sh.s.p?0.9:0.75}" stroke="var(--bg)" stroke-width="2.5"/>`;
+    }
+  });
+  g += `<circle r="62" fill="var(--gold)" stroke="var(--ink)" stroke-width="1.5"/><text y="-4" text-anchor="middle" style="font:600 26px Spectral,serif;fill:#14110f">+5.29</text><text y="20" text-anchor="middle" style="font:600 14px Inter;fill:#14110f">pressure</text>`;
+  atom.innerHTML = `<svg viewBox="-370 -370 740 740" role="img" aria-label="Jigsaw atom: nucleus +5.29, shells of primes, problem pieces pulled out">${g}</svg>`;
+  place();
+};
+const place = () => atom.querySelectorAll('.piece.prob').forEach(p=>{ p.style.transform = out ? `translate(${p.dataset.dx}px,${p.dataset.dy}px)` : 'none'; });
+const tog = document.getElementById('tog');
+tog.onclick = () => { out = !out; tog.textContent = out ? 'Put the pieces back' : 'Take out the problem pieces'; tog.setAttribute('aria-pressed', String(out)); place(); };
+draw();
+}
+</script>
+</body></html>
