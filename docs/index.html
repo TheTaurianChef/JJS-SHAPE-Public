@@ -112,6 +112,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>The rain test</h2>
 <p>Jason Viera Sr.'s idea: like rain finding its way to the ground, let the weakest direction find its own path as the height moves, and ask whether it picks up speed. It moves at a steady 2 radians per unit of height, with no speed-up near the zeros. Most of that is the frame turning: riding along with it, the direction moves 20 times more slowly and really changes only about once per gap between zeros. But in that riding frame the prime sums stop oscillating, and the provable share over a stretch of 500 heights jumps from 0.28 to 12. Staying put keeps the cancellation but the direction moves too fast to cover. Speed and cancellation trade off, the same wall seen as an uncertainty principle. Scripts: <code>fixeddir/rain.py</code>, <code>rain2.py</code>.</p>
 
+<h2>Heavier drops</h2>
+<p>Next, collect the rain into heavier drops: average the weakest direction over a window of W heights and hold it fixed across the window. Heavier drops are easier to prove: the provable share falls from 186 for a window of 0.25 to 4.96 for 16, 1.35 for 64 and 0.46 for 256, finally under 1. But they go deaf straight away: from a window of 1 upward, a zero 0.1 off the line is never heard (the moving direction hears it 85 to 92% of the time). Mass buys cancellation and costs hearing. Script: <code>fixeddir/heavydrop.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
