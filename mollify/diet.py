@@ -39,20 +39,21 @@ class Facet:
     def stats(s, v, T, Md):
         q = lambda M: (np.conj(v) @ M @ v).real/(np.conj(v) @ s.K @ v).real
         M0 = s.form(T); room = q(M0); pres = room - q(s.P(T)); return room/pres, q(Md) < 0
-base = Facet(0.8*np.arange(8))
-rng = np.random.default_rng(6); Ts = rng.uniform(1100, 1400, 60); d = 0.1
-print(f"60 heights in 1100-1400, zero planted {d} off the line; slack = room/pressure (median), heard = share of heights")
-res = {}
-for T in Ts:
-    v = la.eigh(base.form(T), base.K)[1][:, 0]; r = base.stats(v, T, base.form(T, d)); res.setdefault('base (8 bumps)', []).append(r)
-for y in (6, 12, 30):
-    ms = [m for m in range(1, y + 1) if mu(m) != 0]; am = np.array([mu(m)/math.sqrt(m)*(1 - math.log(m)/math.log(y)) for m in ms])
-    X = (0.8*np.arange(8)[:, None] + np.log(ms)[None, :]).ravel(); fac = Facet(X)
+if __name__ == '__main__':
+    base = Facet(0.8*np.arange(8))
+    rng = np.random.default_rng(6); Ts = rng.uniform(1100, 1400, 60); d = 0.1
+    print(f"60 heights in 1100-1400, zero planted {d} off the line; slack = room/pressure (median), heard = share of heights")
+    res = {}
     for T in Ts:
-        v = la.eigh(base.form(T), base.K)[1][:, 0]
-        w = (v[:, None]*am[None, :]).ravel()*np.exp(1j*T*0)        # dephased weights; phases ride with the bumps
-        Md = fac.form(T, d); res.setdefault(f'mollified, y = {y} ({len(X)} bumps)', []).append(fac.stats(w, T, Md))
-        ev, V = la.eigh(fac.form(T), fac.K + 1e-10*np.eye(len(X))); res.setdefault(f'refit on that set, y = {y}', []).append(fac.stats(V[:, 0], T, Md))
-for k, r in res.items():
-    r = np.array(r, dtype=float); print(f"  {k:34s} slack {np.median(r[:,0])*100:7.3f}%   heard {np.mean(r[:,1]):.2f}")
-print("  reference curve (spacing designs): heard ~0.8 at slack ~5%, ~0.99 at slack ~1.6-4.7%")
+        v = la.eigh(base.form(T), base.K)[1][:, 0]; r = base.stats(v, T, base.form(T, d)); res.setdefault('base (8 bumps)', []).append(r)
+    for y in (6, 12, 30):
+        ms = [m for m in range(1, y + 1) if mu(m) != 0]; am = np.array([mu(m)/math.sqrt(m)*(1 - math.log(m)/math.log(y)) for m in ms])
+        X = (0.8*np.arange(8)[:, None] + np.log(ms)[None, :]).ravel(); fac = Facet(X)
+        for T in Ts:
+            v = la.eigh(base.form(T), base.K)[1][:, 0]
+            w = (v[:, None]*am[None, :]).ravel()*np.exp(1j*T*0)        # dephased weights; phases ride with the bumps
+            Md = fac.form(T, d); res.setdefault(f'mollified, y = {y} ({len(X)} bumps)', []).append(fac.stats(w, T, Md))
+            ev, V = la.eigh(fac.form(T), fac.K + 1e-10*np.eye(len(X))); res.setdefault(f'refit on that set, y = {y}', []).append(fac.stats(V[:, 0], T, Md))
+    for k, r in res.items():
+        r = np.array(r, dtype=float); print(f"  {k:34s} slack {np.median(r[:,0])*100:7.3f}%   heard {np.mean(r[:,1]):.2f}")
+    print("  reference curve (spacing designs): heard ~0.8 at slack ~5%, ~0.99 at slack ~1.6-4.7%")
