@@ -73,6 +73,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>The prime side along the weak direction</h2>
 <p>Along the weak direction, the prime part almost exactly cancels the pressure: 5.293 against −5.230 at heights 1,000 to 1,500, and 6.169 against −6.142 at 2,500 to 3,500. So the prime sum has to be right to about 1 part in 178 there, and 1 part in 625 higher up; the precision needed grows with T. Cutting the sum short does not help. With primes only up to about √T, the room is negative at 13% of heights; up to T^0.75, at 40 to 45%; only the full sum, up to about T, keeps it positive everywhere. This puts a number on the wall: a proof along this route needs a prime sum of length about T evaluated to very high relative precision at almost every height. Script: <code>densedensity/primealong.py</code>.</p>
 
+<h2>Facets with a fixed hearing direction</h2>
+<p>The last way around the precision problem was to fix the hearing direction in advance. Along one fixed combination of bumps the density proof holds (failing share 0.25 to 0.39), but the facet is nearly deaf: with the nearest zero moved off the line by δ = 0.05 or 0.1 it hears it at none of 300 heights, at δ = 0.2 at 5 to 10%, and at δ = 0.3 at 12 to 33%. The moving weakest direction hears 62 to 96% at δ = 0.05 and nearly all at δ = 0.1, but there the density proof fails. A family of two or three fixed directions keeps the proof (summed share 0.66 to 0.93) and still hears nothing at δ ≤ 0.1. Hearing near the line needs combinations set by the zeros themselves, so the two requirements do not overlap. Scripts: <code>fixeddir/</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
