@@ -15,7 +15,7 @@ kap = lambda u: np.where(np.abs(u) >= 2, 0.0, ((2 - np.abs(u))*(1 + np.cos(np.pi
 E = lambda a: np.where(np.abs(a) < 1e-12, 2.0, 2*np.sinh(a)/np.where(np.abs(a) < 1e-12, 1, a))
 Hc = lambda z, T: 0.5*E(z + 1j*T) + 0.25*E(z + 1j*T + 1j*np.pi) + 0.25*E(z + 1j*T - 1j*np.pi)
 n = 2
-while (n - 1)*sp + 2 < 1.10*math.log(Tlo): n += 1
+while (n - 1)*sp + 2 < float(__import__('os').environ.get('REACHF', '1.10'))*math.log(Tlo): n += 1
 x = sp*np.arange(n); reach = (n - 1)*sp + 2; D = x[:, None] - x[None, :]; K0 = kap(D)
 LN, WT = pside.primepowers(math.exp(reach) + 3); m = LN < reach; LN, WT = LN[m].copy(), WT[m].copy()
 A = kap(LN[None, None, :] - D[:, :, None]); B = kap(-LN[None, None, :] - D[:, :, None])
