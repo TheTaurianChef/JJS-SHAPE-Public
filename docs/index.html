@@ -79,6 +79,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>A net laid out evenly</h2>
 <p>Jason's idea: cover the possible weak directions with a net, like a fishnet, laid out evenly. Each knot is a polynomial whose roots are evenly spaced around the circle at the average zero spacing, the whole fence slid in 16 even steps. With the nearest zero moved off the line by δ = 0.3, some knot hears it at 81% of heights near 1,250 and at all heights near 3,000, far better than fixed directions (12 to 58%), and hearing improves as T grows. Zeros closer to the line, at δ ≤ 0.1, are still missed, because real zeros are not evenly spaced. Covering the net costs the density proof only about 2.5 times one knot in practice (net share about 0.8 to 0.97, just under 1), but the provable bound for that cost is still above 1. Script: <code>fixeddir/net.py</code>.</p>
 
+<h2>A net that follows the wobble</h2>
+<p>Real zeros are not evenly spaced, so the net was refined: each root of the fence may shift by its own small step, chosen from J evenly spaced levels within half a zero-gap. With 9 to 17 levels, some knot hears a zero moved 0.1 off the line at 59 to 87% of heights, close to the exact weak direction (79 to 96%). The cost to the density proof levels off instead of growing: the measured net share is about 1.1 to 1.2 for every refinement from 3 levels up, rising slowly as more knots are sampled (1.13, 1.18, 1.21 for 3,000, 10,000 and 30,000 knots). That is far below covering every direction (3.6 to 5.1) but still just above 1, and it is measured, not proved. Script: <code>fixeddir/wobble.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
