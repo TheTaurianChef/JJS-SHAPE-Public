@@ -52,6 +52,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>A prime-ordered tiling</h2>
 <p>Mark each tile prime or composite. The pattern never repeats: if it did with period q, any prime p far enough out would force p(1 + q) to be prime. It is still ordered, like a quasicrystal: its diffraction has sharp peaks at the fractions a/q with heights (μ(q)/φ(q))², for example 0.0627 at 1/5 against 0.0625 predicted, while a random pattern of the same density has none. But it cracks in every layout tried: in rows 30 wide, 22 of the 30 columns never hold a prime, because primes skip whole progressions such as the even numbers, and on a grid those are straight lines.</p>
 
+<h2>Do the prime sums avoid large values?</h2>
+<p>The wall between reach log T and every height is the large-values problem: how often a sum over primes of length up to T² can be unusually large. General theorems allow any coefficients, so a test was run on whether the facet's prime sums behave better. At 20,000 random heights in [T₀, 2T₀], the facet-weighted prime sum was compared with sums that have the same weights and frequencies but random signs. The prime sums exceeded four times their mean square 2 to 10 times less often: at length T², 0.52% against 2.13% (T₀ = 1,000) and 0.12% against 1.28% (T₀ = 300). The mean squares agree, as the mean-value theorem requires. This is a numerical observation at small heights with one random seed, not a proof; the likely source is that the explicit formula ties each sum to the zeros near t, whose spacing is rigid. Script: <code>largevalues/lv.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
