@@ -145,6 +145,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Loading the die</h2>
 <p>Jason Viera Sr.'s picture: the facets pass every saving throw we roll, but a proof has to show the die is loaded. The hope was Montgomery's pair-correlation range, frequencies up to log T (though his theorem assumes the Riemann Hypothesis, so it cannot be used directly). Splitting the worst-direction bound by frequency at heights 1,000 to 1,500 shows that all of its weight already sits inside that range. The trouble is crowding: its frequencies, differences log n − log m, pack as close as 5·10⁻⁷, while averaging over a stretch of 500 heights separates only about 1/500. That loses a factor of 164 and gives 25.8; with no loss it would be 2.0. The missing fact is a way to separate frequencies about 1/T² apart using heights only about T long. Script: <code>fixeddir/loaded.py</code>.</p>
 
+<h2>Sharpening the magnifying glass</h2>
+<p>Jason Viera Sr.'s idea: use the spacing of the zeros to shrink the field the average looks at. Averaging over heights with a smooth Fejér weight, whose frequency response cuts off sharply, removes the blurring entirely: the weighted average is the fourth moment itself. Around height 1,250 it comes out at 1.95 over 421 zero gaps, 1.83 over 50, 1.64 over 10 and 1.58 over one gap, against 25.8 for the blurred bound. So the blur is gone, but the true fourth moment is still above 1, because it counts every direction and both signs, while a facet can fail only in one direction and one sign (true worst case 0.98, 0.92 over the net). Script: <code>fixeddir/sharpen.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
