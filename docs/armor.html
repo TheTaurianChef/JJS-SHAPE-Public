@@ -1,0 +1,152 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Armored membrane</title>
+<meta name="claude:search" content="A 3D model of the facet membrane: one armor plate per certified facet spiralling over a sphere around the divisor cube of 2·3·5, each with a mirror twin on the opposite side. Plate thickness shows the facet's proved room, a rod shows its magnet strength read from the primes, and a zero travels the spiral lighting up the plates that hear it. Rotate, play, change the zero's distance from the line and the prime range. Resembles an armored sphere or geodesic dome model.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a lab model
+   IDEA an armored sphere on a test bench: plates bolted over a membrane
+   PICTURE the 3D sphere of facet plates with twins, rods and a travelling zero
+   COLOUR ice ground, ink, hot pink for the zero and thin plates, steel blue for thick plates
+   TYPE Space Grotesk + Inter
+   LAYOUT laptop: scene left wide, controls and readouts right; phone: scene, controls, notes */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#4b6b78,#8fb3c1);--panel:light-dark(#ffffff,#0b3040);--line:light-dark(#b7d6e1,#1d4a5c);--pink:#ff2e7e;--mem:light-dark(#1b6f8c,#5cc3e6);--strip:light-dark(#c9e7f1,#0f3a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{max-width:1240px;margin:0 auto;padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font:700 clamp(30px,4vw,46px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 10px;max-width:24ch}
+h2{font:700 21px/1.2 "Space Grotesk",sans-serif;margin:0 0 8px}
+.lede{color:var(--soft);max-width:72ch;margin:0}
+.rig{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.cap{font:600 14px/1.3 Inter,sans-serif;color:var(--soft);margin:0 0 6px}
+#scene{position:relative;height:min(70vh,640px);min-height:380px;border-radius:8px;overflow:hidden;background:var(--strip)}
+#scene canvas{display:block;width:100%;height:100%;touch-action:none}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+#tip{position:absolute;left:12px;bottom:10px;right:12px;font-size:13px;color:var(--soft)}
+.side{display:grid;gap:16px;align-content:start}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+#play{border:0;background:var(--pink);color:#fff}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mem);outline-offset:2px}
+input[type=range]{flex:1;accent-color:var(--pink);height:44px}
+label.sl{display:block;font-size:14px;color:var(--soft);margin-top:8px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.read div{border-top:1px solid var(--line);padding-top:6px}
+.read b{display:block;font:700 24px/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read span{font-size:13px;color:var(--soft)}
+#status{margin-top:12px;padding:10px 12px;border-radius:8px;font-weight:600;background:var(--strip)}
+#status.hit{background:var(--pink);color:#fff}
+.bars{display:grid;gap:8px;margin-top:6px}
+.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--line);position:relative}
+.bar i em{position:absolute;top:0;bottom:0;background:var(--mem);border-radius:6px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.notes p{margin:0}
+.src{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:900px){.rig{grid-template-columns:minmax(0,1fr)}.notes{grid-template-columns:minmax(0,1fr)}#scene{height:min(60vh,480px)}}
+</style>
+<div class="band">
+  <h1>The armored membrane</h1>
+  <p class="lede">Every plate is one certified facet: its window of heights, built from the primes alone, with a proved lower bound on its room. Plates spiral from height 17 at the pole to about 1,900 at the equator; each has its mirror twin on the opposite side. A zero travels the spiral off the line by δ, and the plates that can hear it light up.</p>
+  <div class="rig">
+    <div class="card"><p class="cap">Drag to turn, pinch or scroll to zoom, tap a plate to read it</p><div id="scene"><div id="loading">Loading the 3D model…</div><div id="tip">Thicker, bluer plates have more proved room; rods show magnet strength from the primes.</div></div></div>
+    <div class="side">
+      <div class="card">
+        <p class="cap">Run the zero along the plates</p>
+        <div class="row"><button id="play" type="button">Play</button><input id="pos" type="range" min="0" max="299" step="1" value="0" aria-label="Which plate the zero is under"></div>
+        <label class="sl" for="dl">Zero's distance from the line, δ = <span id="dv">0.10</span></label>
+        <input id="dl" type="range" min="1" max="40" step="1" value="10">
+        <div class="read"><div><b id="rh">20</b><span>height of this plate's window</span></div><div><b id="rr">0.141</b><span>proved room, at least</span></div><div><b id="rd">–</b><span>hears zeros farther than δ</span></div><div><b id="rm">–</b><span>magnet strength (primes to X)</span></div></div>
+        <div id="status">—</div>
+      </div>
+      <div class="card">
+        <p class="cap">Magnet rods read from primes up to</p>
+        <div class="row"><button type="button" class="rng" data-k="3" aria-pressed="false">X = T</button><button type="button" class="rng" data-k="4" aria-pressed="true">X = T²</button></div>
+        <p class="cap" style="margin-top:12px">Does magnet strength predict a plate's room? Correlation by prime range</p>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="band">
+  <div class="notes">
+    <div><h2>Every plate holds</h2><p id="n1">All plates are certified: their room is proved positive in ball arithmetic, from the primes, with no zeros used.</p></div>
+    <div><h2>The magnets live beyond T</h2><p>Read from primes up to T, the proved range of the mean-value theorems, magnet strength says nothing about a plate's room. A link appears only with primes out to T², the range no one has controlled.</p></div>
+    <div><h2>What the twin does</h2><p>Each plate's mirror twin is identical, forced by the functional equation. It doubles a plate's strength and its weakness alike; it does not cancel a thin plate.</p></div>
+  </div>
+  <p class="src">Facets: half-width 1, windows of ±π centred 2π apart from height 20, zero count plus one bump, gaps designed against aliasing; room certified with Arb ball arithmetic (JJS-SHAPE facets/certify). Magnet strength: mean square over the window of Σ Λ(n)/√n (1 − log n/log X) n^(−it), normalised. Hearing threshold: zero-side test with the nearest zero planted off the line (heights below 1,981).</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const D={"rows":[[20.0,0.141,2,0.894,0.569,0.181],[26.28,0.113,2,1.013,0.562,0.1385],[32.57,0.11,3,1.061,0.852,0.1653],[38.85,0.376,3,0.981,0.793,0.2491],[45.13,0.612,3,1.132,0.754,0.26],[51.42,0.479,3,0.883,0.764,0.3044],[57.7,0.557,3,0.941,0.792,0.1636],[63.98,0.788,3,1.094,0.782,0.1961],[70.27,0.149,3,0.94,0.797,0.1131],[76.55,1.85,3,0.956,0.845,0.2907],[82.83,0.318,4,0.976,0.727,0.1917],[89.12,0.449,4,1.133,0.756,0.1145],[95.4,1.1,4,1.013,0.835,0.1978],[101.68,0.252,4,0.834,0.8,0.1504],[107.96,0.763,4,1.25,0.865,0.1565],[114.25,1.17,4,1.162,0.831,0.2472],[120.53,0.114,4,0.794,0.794,0.0847],[126.81,0.683,4,1.056,0.817,0.2712],[133.1,1.76,4,0.904,0.809,0.2809],[139.38,0.536,4,0.813,0.777,0.1559],[145.66,0.405,4,0.917,0.794,0.1477],[151.95,0.492,4,1.337,0.807,0.1154],[158.23,1.11,4,0.856,0.888,0.2198],[164.51,0.945,4,0.796,0.804,0.2281],[170.8,0.43,4,1.48,0.818,0.0871],[177.08,1.11,4,0.58,0.851,0.1492],[183.36,1.08,4,1.462,0.822,0.1902],[189.65,0.47,4,0.988,0.784,0.1378],[195.93,0.767,4,0.912,0.893,0.2191],[202.21,0.529,4,0.813,0.773,0.1561],[208.5,1.07,5,0.978,0.801,0.1218],[214.78,0.122,5,0.762,0.802,0.065],[221.06,0.48,5,1.436,0.907,0.0892],[227.35,0.101,5,0.964,0.759,0.0934],[233.63,0.624,5,1.389,0.898,0.1378],[239.91,0.456,5,0.61,0.818,0.1556],[246.19,0.566,5,1.024,0.793,0.1162],[252.48,1.14,5,0.873,0.844,0.1324],[258.76,2.29,5,0.991,0.872,0.2144],[265.04,1.0,5,0.821,0.817,0.1122],[271.33,0.271,5,0.854,0.755,0.0765],[277.61,0.777,5,1.217,0.873,0.1242],[283.89,0.834,5,1.233,0.858,0.1217],[290.18,0.262,5,0.824,0.756,0.1142],[296.46,1.22,5,1.359,0.876,0.1319],[302.74,1.19,5,0.954,0.886,0.1536],[309.03,0.542,5,0.942,0.793,0.128],[315.31,0.719,5,0.761,0.818,0.1387],[321.59,0.969,5,0.731,0.833,0.1233],[327.88,0.466,5,1.0,0.827,0.1539],[334.16,0.472,5,1.562,0.905,0.1054],[340.44,0.556,5,0.782,0.811,0.1016],[346.73,0.676,5,0.936,0.831,0.1393],[353.01,0.985,5,0.919,0.828,0.1335],[359.29,0.763,5,0.888,0.813,0.1105],[365.58,0.827,5,0.715,0.814,0.1401],[371.86,0.557,5,1.258,0.843,0.1139],[378.14,0.837,5,1.408,0.916,0.1035],[384.42,1.24,5,0.76,0.883,0.1138],[390.71,0.676,5,1.098,0.842,0.1205],[396.99,2.19,5,1.092,0.807,0.1985],[403.27,1.37,5,0.903,0.837,0.2379],[409.56,0.37,5,0.667,0.79,0.121],[415.84,0.586,5,1.714,0.963,0.1514],[422.12,1.94,5,0.772,0.864,0.1878],[428.41,1.51,5,1.046,0.841,0.148],[434.69,0.701,5,1.013,0.824,0.1272],[440.97,0.89,5,0.534,0.787,0.1233],[447.26,0.712,5,1.371,0.913,0.1196],[453.54,1.03,5,0.871,0.822,0.1573],[459.82,1.86,5,1.28,0.833,0.2142],[466.11,1.15,5,1.067,0.822,0.1584],[472.39,0.662,5,0.778,0.834,0.1236],[478.67,0.743,5,1.031,0.849,0.16],[484.96,0.785,5,0.711,0.807,0.1119],[491.24,0.955,5,1.071,0.89,0.1463],[497.52,1.35,5,0.836,0.796,0.1371],[503.81,2.32,5,1.054,0.9,0.2073],[510.09,1.23,5,0.735,0.769,0.1106],[516.37,0.777,5,1.292,0.815,0.1968],[522.65,1.09,5,0.684,0.881,0.134],[528.94,0.409,5,1.497,0.843,0.1469],[535.22,1.67,5,0.667,0.818,0.2039],[541.5,0.662,5,1.601,0.981,0.0984],[547.79,2.18,5,0.633,0.81,0.2225],[554.07,0.944,5,0.883,0.826,0.1111],[560.35,1.03,5,1.121,0.801,0.1531],[566.64,1.11,6,1.4,1.067,0.0968],[572.92,0.524,6,1.037,0.869,0.1327],[579.2,1.06,6,0.831,0.804,0.0865],[585.49,0.379,6,0.732,0.864,0.048],[591.77,0.689,6,0.971,0.78,0.094],[598.05,0.677,6,1.249,0.807,0.079],[604.34,0.304,6,0.705,0.853,0.0654],[610.62,0.398,6,0.809,0.855,0.1035],[616.9,0.569,6,0.839,0.801,0.088],[623.19,1.63,6,1.075,0.866,0.1277],[629.47,1.44,6,1.423,1.065,0.1671],[635.75,1.68,6,1.245,0.83,0.1101],[642.04,0.763,6,0.8,0.834,0.108],[648.32,1.24,6,1.208,0.936,0.1223],[654.6,0.438,6,1.126,0.781,0.046],[660.88,0.88,6,0.827,0.794,0.089],[667.17,1.28,6,0.858,0.867,0.1018],[673.45,1.88,6,1.233,0.851,0.1264],[679.73,0.833,6,1.452,0.891,0.1122],[686.02,1.44,6,0.676,0.782,0.1338],[692.3,0.673,6,0.79,0.834,0.1132],[698.58,0.743,6,0.857,0.856,0.0897],[704.87,1.34,6,0.839,0.785,0.1328],[711.15,0.815,6,0.83,0.906,0.0812],[717.43,1.09,6,0.808,0.786,0.0818],[723.72,0.253,6,1.169,0.821,0.0675],[730.0,0.986,6,1.291,1.06,0.0727],[736.28,1.19,6,0.761,0.76,0.1258],[742.57,0.456,6,1.031,0.866,0.1157],[748.85,0.471,6,1.936,1.101,0.1275],[755.13,1.5,6,0.687,0.821,0.1292],[761.42,0.912,6,1.12,0.868,0.0974],[767.7,0.629,6,0.676,0.774,0.103],[773.98,0.264,6,0.635,0.829,0.0671],[780.27,0.98,6,1.36,0.908,0.1073],[786.55,1.33,6,1.134,0.784,0.0925],[792.83,1.07,6,1.231,0.981,0.1215],[799.11,0.943,6,0.875,0.774,0.0907],[805.4,1.05,6,1.02,0.848,0.1235],[811.68,2.28,6,0.541,0.821,0.1377],[817.96,0.921,6,0.96,0.84,0.1034],[824.25,0.982,6,1.354,0.9,0.1396],[830.53,1.43,6,0.609,0.816,0.1113],[836.81,0.468,6,1.03,0.849,0.0614],[843.1,0.944,6,1.051,0.81,0.1406],[849.38,0.91,6,1.459,0.839,0.0854],[855.66,0.902,6,0.688,0.86,0.0662],[861.95,1.15,6,0.861,0.816,0.1075],[868.23,1.04,6,0.803,0.841,0.1575],[874.51,0.965,6,1.006,0.858,0.131],[880.8,1.06,6,0.848,0.814,0.1144],[887.08,1.33,6,0.721,0.826,0.0892],[893.36,0.488,6,1.18,0.863,0.125],[899.65,0.8,6,1.187,0.853,0.0743],[905.93,0.811,6,0.987,0.849,0.1146],[912.21,1.22,6,1.206,0.865,0.1638],[918.5,1.12,6,1.026,0.834,0.0978],[924.78,0.815,6,0.87,0.825,0.1346],[931.06,1.17,6,0.954,0.818,0.1387],[937.35,1.24,6,1.037,0.872,0.1049],[943.63,1.21,6,1.076,0.876,0.1113],[949.91,0.961,6,1.249,0.997,0.122],[956.19,0.995,6,0.805,0.823,0.1054],[962.48,0.991,6,1.518,0.949,0.1596],[968.76,0.626,6,0.638,0.814,0.1213],[975.04,1.17,6,1.149,0.84,0.092],[981.33,0.97,6,0.835,0.829,0.0979],[987.61,1.41,6,1.064,0.847,0.1329],[993.89,0.541,6,1.101,0.846,0.0929],[1000.18,1.54,6,0.564,0.835,0.0954],[1006.46,1.12,6,1.013,0.828,0.1221],[1012.74,1.66,6,1.082,0.847,0.107],[1019.03,1.05,6,0.765,0.869,0.1182],[1025.31,0.714,6,1.62,0.907,0.0874],[1031.59,0.904,6,0.737,0.805,0.1159],[1037.88,1.56,6,0.611,0.816,0.1059],[1044.16,1.3,6,1.238,0.855,0.1393],[1050.44,1.11,6,0.654,0.809,0.1105],[1056.73,1.09,6,2.14,1.237,0.1243],[1063.01,1.32,6,0.596,0.798,0.1609],[1069.29,0.931,6,1.153,0.865,0.1044],[1075.58,1.5,6,0.85,0.849,0.1081],[1081.86,1.8,6,1.343,0.984,0.1495],[1088.14,0.522,6,0.647,0.806,0.0893],[1094.42,0.928,6,0.789,0.818,0.1019],[1100.71,2.19,6,1.14,0.886,0.1322],[1106.99,0.872,6,0.767,0.777,0.1066],[1113.27,1.04,6,0.696,0.8,0.0949],[1119.56,1.31,6,0.863,0.896,0.1011],[1125.84,0.369,6,1.586,0.901,0.1073],[1132.12,1.18,6,1.047,0.832,0.1038],[1138.41,1.21,6,1.02,0.889,0.0923],[1144.69,1.85,6,0.894,0.829,0.1237],[1150.97,2.2,6,0.696,0.8,0.1296],[1157.26,0.32,6,1.213,0.85,0.0692],[1163.54,2.1,6,1.03,0.827,0.1038],[1169.82,0.866,6,0.788,0.815,0.0984],[1176.11,1.15,6,1.293,0.848,0.121],[1182.39,1.77,6,0.844,0.887,0.131],[1188.67,1.93,6,0.867,0.821,0.1071],[1194.96,0.512,6,1.16,0.825,0.0721],[1201.24,2.75,6,0.793,0.882,0.1637],[1207.52,1.66,6,1.19,0.838,0.1284],[1213.81,1.58,6,0.899,0.82,0.1211],[1220.09,1.1,6,0.971,0.885,0.0874],[1226.37,1.11,6,1.003,0.836,0.1103],[1232.65,1.2,6,0.731,0.799,0.1033],[1238.94,0.851,6,1.14,0.831,0.1239],[1245.22,1.0,6,1.367,0.937,0.1157],[1251.5,0.735,6,0.873,0.819,0.1191],[1257.79,0.452,6,0.687,0.802,0.0771],[1264.07,0.834,6,0.572,0.832,0.0881],[1270.35,1.48,6,1.331,0.941,0.1434],[1276.64,0.638,6,0.712,0.804,0.1186],[1282.92,0.661,6,1.309,1.02,0.1079],[1289.2,0.889,6,1.52,0.992,0.1105],[1295.49,0.932,6,0.957,0.811,0.0852],[1301.77,0.4,6,0.669,0.782,0.0751],[1308.05,1.48,6,1.269,0.937,0.1157],[1314.34,1.56,6,0.717,0.815,0.1012],[1320.62,0.782,6,0.997,0.805,0.1286],[1326.9,1.63,6,1.504,1.273,0.1444],[1333.19,0.906,6,0.716,0.802,0.1338],[1339.47,1.33,6,0.701,0.828,0.0932],[1345.75,1.38,6,1.764,1.111,0.1444],[1352.04,0.975,6,1.49,0.895,0.0807],[1358.32,1.82,6,0.756,0.852,0.1191],[1364.6,1.69,6,0.868,0.835,0.1149],[1370.88,0.708,6,0.742,0.81,0.0901],[1377.17,1.05,6,1.258,0.893,0.1252],[1383.45,1.64,6,0.57,0.793,0.1257],[1389.73,1.91,6,0.876,0.865,0.1616],[1396.02,1.12,6,0.796,0.815,0.1633],[1402.3,1.14,6,1.549,0.894,0.114],[1408.58,1.87,6,0.641,0.838,0.1195],[1414.87,1.32,6,1.779,1.173,0.11],[1421.15,2.33,6,1.092,0.843,0.1753],[1427.43,1.78,6,0.764,0.845,0.1161],[1433.72,1.57,6,0.835,0.808,0.1187],[1440.0,1.63,6,0.979,0.889,0.1362],[1446.28,2.3,6,0.524,0.803,0.1298],[1452.57,2.36,6,1.034,0.864,0.1565],[1458.85,1.19,6,1.141,0.829,0.1178],[1465.13,2.28,6,0.754,0.863,0.1566],[1471.42,1.53,6,1.722,0.969,0.1069],[1477.7,1.03,6,0.786,0.778,0.1249],[1483.98,1.06,6,0.741,0.82,0.0701],[1490.27,1.38,6,0.889,0.857,0.1109],[1496.55,0.96,6,1.04,0.85,0.1109],[1502.83,0.975,6,0.916,0.827,0.0874],[1509.11,2.57,6,0.622,0.835,0.1397],[1515.4,0.779,6,0.973,0.859,0.1324],[1521.68,0.834,6,1.231,0.864,0.0694],[1527.96,1.06,6,1.489,0.978,0.09],[1534.25,1.08,6,0.667,0.814,0.1026],[1540.53,0.487,7,1.035,0.82,0.0999],[1546.81,0.984,7,1.075,0.895,0.1191],[1553.1,0.48,7,0.965,0.857,0.0607],[1559.38,0.416,7,0.714,0.817,0.0805],[1565.66,1.48,7,0.709,0.802,0.1073],[1571.95,1.5,7,1.555,0.931,0.1093],[1578.23,1.39,7,1.063,0.857,0.1375],[1584.51,0.877,7,0.773,0.832,0.0643],[1590.8,1.23,7,0.942,0.874,0.1054],[1597.08,1.13,7,1.229,0.894,0.0827],[1603.36,0.722,7,0.976,0.851,0.0745],[1609.65,0.879,7,1.405,1.058,0.1177],[1615.93,0.85,7,0.696,0.862,0.0967],[1622.21,0.454,7,0.902,0.81,0.0649],[1628.5,0.887,7,0.98,0.9,0.0642],[1634.78,1.26,7,0.74,0.817,0.1151],[1641.06,0.906,7,1.401,0.895,0.1079],[1647.34,1.17,7,0.759,0.818,0.1147],[1653.63,1.41,7,0.918,0.822,0.0866],[1659.91,1.08,7,1.561,0.944,0.0947],[1666.19,0.876,7,0.65,0.777,0.0735],[1672.48,1.04,7,0.667,0.848,0.071],[1678.76,1.95,7,1.085,0.88,0.1138],[1685.04,0.713,7,1.459,0.93,0.0551],[1691.33,1.21,7,0.947,0.885,0.0977],[1697.61,0.943,7,1.002,0.828,0.1048],[1703.89,0.988,7,1.296,0.964,0.1228],[1710.18,1.08,7,0.719,0.836,0.0994],[1716.46,1.29,7,0.605,0.791,0.103],[1722.74,1.55,7,1.0,0.879,0.1081],[1729.03,1.36,7,1.032,0.825,0.0681],[1735.31,1.34,7,1.201,0.901,0.0724],[1741.59,1.17,7,0.813,0.835,0.0892],[1747.88,1.32,7,1.285,0.88,0.1157],[1754.16,0.841,7,1.064,0.904,0.0668],[1760.44,0.947,7,0.756,0.814,0.0723],[1766.73,1.08,7,1.032,0.88,0.0738],[1773.01,1.37,7,1.164,1.017,0.1102],[1779.29,1.38,7,0.785,0.829,0.1031],[1785.58,1.08,7,0.966,0.844,0.1138],[1791.86,2.28,7,0.794,0.863,0.113],[1798.14,1.26,7,0.755,0.819,0.0817],[1804.42,0.341,7,1.351,1.028,0.0399],[1810.71,0.867,7,1.377,0.9,0.0714],[1816.99,1.2,7,0.972,0.895,0.1286],[1823.27,0.683,7,0.697,0.831,0.1053],[1829.56,0.361,7,1.387,0.894,0.0793],[1835.84,1.12,7,1.303,1.089,0.0723],[1842.12,1.11,7,0.754,0.783,0.0974],[1848.41,0.824,7,1.429,0.957,0.1132],[1854.69,1.04,7,0.582,0.857,0.0711],[1860.97,1.24,7,0.787,0.799,0.0909],[1867.26,1.09,7,0.934,0.849,0.1295],[1873.54,2.03,7,1.669,0.937,0.1104],[1879.82,0.987,7,0.869,0.866,0.0782],[1886.11,0.963,7,0.903,0.872,0.0716],[1892.39,0.984,7,1.393,1.047,0.094],[1898.67,1.74,7,0.726,0.843,0.1287]],"corr":{"0.5":-0.03,"1.0":-0.06,"1.5":0.06,"2.0":0.27}}, R=D.rows, N=R.length;
+const st={k:0,dl:0.10,mk:4,play:false,t:null};
+const $=id=>document.getElementById(id);
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function resolve(v){const s=document.createElement('span');s.style.color=v;document.body.appendChild(s);const c=getComputedStyle(s).color;s.remove();return c}
+const rooms=R.map(r=>r[1]),rmin=Math.min(...rooms),rmax=Math.max(...rooms);
+$('n1').textContent=`All ${N} plates are certified, covering heights ${(R[0][0]-Math.PI).toFixed(1)} to ${(R[N-1][0]+Math.PI).toFixed(1)}. The thinnest proved room is ${rmin.toFixed(3)}; the median is ${[...rooms].sort((a,b)=>a-b)[N>>1].toFixed(2)}. Computed from the primes in ball arithmetic, no zeros used.`;
+$('pos').max=N-1;
+$('bars').innerHTML=Object.entries(D.corr).map(([a,v])=>{const lab=a==='0.5'?'X = √T':a==='1.0'?'X = T':a==='1.5'?'X = T^1.5':'X = T²';const wv=Math.abs(v)*100;return `<div class="bar"><span>${lab}</span><i><em style="left:${v<0?50-wv/2:50}%;width:${wv/2}%"></em></i><b>${v>0?'+':v<0?'−':''}${Math.abs(v).toFixed(2)}</b></div>`}).join('');
+let three=null;
+function init(){
+  if(!window.THREE){$('loading').textContent='The 3D view could not load here; the readouts still work.';return}
+  const host=$('scene'),W=()=>host.clientWidth,H=()=>host.clientHeight;
+  const Rr=new THREE.WebGLRenderer({antialias:true,alpha:true});Rr.setPixelRatio(Math.min(2,devicePixelRatio));Rr.setSize(W(),H());host.prepend(Rr.domElement);$('loading').remove();
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,W()/H(),.1,100);cam.position.set(0,6.2,4.6);
+  const ctl=new THREE.OrbitControls(cam,Rr.domElement);ctl.enableDamping=true;ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotateSpeed=.6;
+  sc.add(new THREE.AmbientLight(0xffffff,.6));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(4,7,6);sc.add(dl);
+  const ink=new THREE.Color(resolve(col('--ink'))),pink=new THREE.Color('#ff2e7e'),mem=new THREE.Color(resolve(col('--mem')));
+  // core: divisor cube of 2·3·5
+  const core=new THREE.Group();const cp=[];for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++)cp.push(new THREE.Vector3(a-.5,b-.5,c-.5).multiplyScalar(.7));
+  cp.forEach(p=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.06,14,10),new THREE.MeshStandardMaterial({color:ink}));m.position.copy(p);core.add(m)});
+  const eg=[];cp.forEach(a=>cp.forEach(b=>{if(a.distanceTo(b)<.71&&a.x+a.y*3+a.z*9<b.x+b.y*3+b.z*9)eg.push(a,b)}));core.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(eg),new THREE.LineBasicMaterial({color:ink})));sc.add(core);
+  // membrane
+  const RM=2.2;sc.add(new THREE.Mesh(new THREE.SphereGeometry(RM,48,32),new THREE.MeshStandardMaterial({color:mem,transparent:true,opacity:.12,depthWrite:false,side:THREE.DoubleSide})));
+  // plate positions: spiral on upper hemisphere (pole = low heights), twins antipodal
+  const dirs=[];const ga=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<N;i++){const z=1-(i+.5)/N*0.98;const r=Math.sqrt(1-z*z);const th=i*ga;dirs.push(new THREE.Vector3(r*Math.cos(th),z,r*Math.sin(th)))}
+  const plateR=Math.min(.22,2.4/Math.sqrt(N));
+  const geo=new THREE.CylinderGeometry(plateR,plateR*0.92,1,6);
+  const mat=new THREE.MeshStandardMaterial({roughness:.45,metalness:.15});
+  const plates=new THREE.InstancedMesh(geo,mat,2*N);const rods=new THREE.InstancedMesh(new THREE.CylinderGeometry(.012,.012,1,6),new THREE.MeshStandardMaterial({color:ink,transparent:true,opacity:.45}),2*N);
+  const up=new THREE.Vector3(0,1,0),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3(),c=new THREE.Color();
+  const thick=r=>.03+.16*Math.log(1+r/rmin)/Math.log(1+rmax/rmin);
+  function layout(){
+    const mk=st.mk,ms=R.map(r=>r[mk]),mmax=Math.max(...ms);
+    for(let i=0;i<N;i++){for(const sg of [1,-1]){const d=dirs[i].clone().multiplyScalar(sg);const idx=sg>0?i:N+i;const th=thick(R[i][1]);
+      q.setFromUnitVectors(up,d);p.copy(d).multiplyScalar(RM+th/2);s.set(1,th,1);m4.compose(p,q,s);plates.setMatrixAt(idx,m4);
+      const t=Math.log(R[i][1]/rmin)/Math.log(rmax/rmin);c.copy(pink).lerp(mem,Math.max(0,Math.min(1,t)));
+      const dc=R[i][5],hear=st.k===i&&dc!=null&&st.dl>dc;if(hear)c.set(0xffffff);plates.setColorAt(idx,c);
+      const L=.03+.22*R[i][mk]/mmax;p.copy(d).multiplyScalar(RM+th+L/2);s.set(1,L,1);m4.compose(p,q,s);rods.setMatrixAt(idx,m4)}}
+    plates.instanceMatrix.needsUpdate=true;plates.instanceColor.needsUpdate=true;rods.instanceMatrix.needsUpdate=true}
+  sc.add(plates,rods);
+  const zero=new THREE.Mesh(new THREE.SphereGeometry(.16,24,16),new THREE.MeshStandardMaterial({color:pink,emissive:pink,emissiveIntensity:.8}));
+  const twin=new THREE.Mesh(new THREE.SphereGeometry(.16,24,16),new THREE.MeshStandardMaterial({color:pink,wireframe:true}));sc.add(zero,twin);
+  const beam=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]),new THREE.LineBasicMaterial({color:pink}));sc.add(beam);
+  const ray=new THREE.Raycaster(),mp=new THREE.Vector2();
+  Rr.domElement.addEventListener('pointerup',e=>{const b=Rr.domElement.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObject(plates);if(h.length){st.k=h[0].instanceId%N;draw()}});
+  function place(){const d=dirs[st.k],th=thick(R[st.k][1]);zero.position.copy(d).multiplyScalar(RM+th+.45+st.dl*3);twin.position.copy(zero.position).multiplyScalar(-1);beam.geometry.setFromPoints([d.clone().multiplyScalar(RM+th),zero.position.clone()])}
+  function loop(){ctl.update();Rr.render(sc,cam);requestAnimationFrame(loop)}
+  new ResizeObserver(()=>{Rr.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()}).observe(host);
+  three={update(){layout();place()}};three.update();loop();
+}
+function read(){const r=R[st.k];$('rh').textContent=Math.round(r[0]).toLocaleString();$('rr').textContent=r[1].toFixed(3);
+ $('rd').textContent=r[5]==null?'n/a':r[5].toFixed(3);$('rm').textContent=r[st.mk].toFixed(2);$('dv').textContent=st.dl.toFixed(2);
+ const el=$('status'),dc=r[5];el.className=dc!=null&&st.dl>dc?'hit':'';
+ el.textContent=dc==null?'Above the zero list: this plate is certified, but its hearing was not tested.':st.dl>dc?`Heard: this plate catches a zero ${st.dl.toFixed(2)} off the line.`:`Not heard: a zero only ${st.dl.toFixed(2)} off the line slips under this plate (it hears from ${dc.toFixed(3)}).`}
+function draw(){$('pos').value=st.k;read();three&&three.update()}
+$('pos').oninput=e=>{st.k=+e.target.value;draw()};$('dl').oninput=e=>{st.dl=+e.target.value/100;draw()};
+document.querySelectorAll('.rng').forEach(b=>b.onclick=()=>{st.mk=+b.dataset.k;document.querySelectorAll('.rng').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+$('play').onclick=()=>{st.play=!st.play;$('play').textContent=st.play?'Pause':'Play';if(st.play)st.t=setInterval(()=>{st.k=(st.k+1)%N;draw()},140);else clearInterval(st.t)};
+try{init()}catch(e){const l=$('loading');if(l)l.textContent='The 3D view could not start here; the readouts still work.'}
+draw();
+}
+</script>
+
+</body></html>
