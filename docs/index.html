@@ -154,6 +154,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Ignoring the weakest facets</h2>
 <p>Jason Viera Sr.'s idea: knowing where the weakest facets are (heights inside wide zero gaps), set them aside and work backwards from what is left. Dropping the heights in the widest half of the gaps raises the net's average slack only from 4.8% to 6.1% and its measured share from 0.908 to 0.884; the worst remaining slack stays at 0.28%, and hearing a zero 0.1 off the line falls from 59% to 47%. On the provable side it costs: a mean-value bound averages over all heights, so restricted to half of them it can double, and the choice of heights is made from the zeros, which a proof from the primes cannot see. Script: <code>fixeddir/ignoreweak.py</code>.</p>
 
+<h2>Counting gaps between the 5% lines</h2>
+<p>Jason Viera Sr. asked how many zero gaps lie between the heights where the net's slack drops below 5%. On 1,200 closely spaced heights between 1,000 and 1,060 the slack is usually below 5% (65% of heights, median 3.7%), so the 5% line flickers rather than marking rare events. At 1% (7% of heights) the thin moments come in bursts: each dip is about a tenth of a zero gap wide, dips follow each other about a quarter of a gap apart, and calm stretches of a few gaps separate the bursts. They show no link to where the zeros are (median distance to the nearest zero 0.29 gaps inside dips, 0.26 elsewhere). Their rhythm comes from the weak direction turning past the net's knots. Script: <code>fixeddir/fivepct.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
