@@ -157,6 +157,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Counting gaps between the 5% lines</h2>
 <p>Jason Viera Sr. asked how many zero gaps lie between the heights where the net's slack drops below 5%. On 1,200 closely spaced heights between 1,000 and 1,060 the slack is usually below 5% (65% of heights, median 3.7%), so the 5% line flickers rather than marking rare events. At 1% (7% of heights) the thin moments come in bursts: each dip is about a tenth of a zero gap wide, dips follow each other about a quarter of a gap apart, and calm stretches of a few gaps separate the bursts. They show no link to where the zeros are (median distance to the nearest zero 0.29 gaps inside dips, 0.26 elsewhere). Their rhythm comes from the weak direction turning past the net's knots. Script: <code>fixeddir/fivepct.py</code>.</p>
 
+<h2>The part that is not static</h2>
+<p>Jason Viera Sr.'s idea: every value along the strip has a static placement, so measure only the part that moves. Along the facet's weak direction, at 1,200 heights between 1,000 and 1,060, the split is clean. The pressure is static: it changes by 0.0012 per zero gap and remembers itself over about 8 gaps. All the motion is in the prime part, and the room moves with it: it changes by 0.163 per zero gap, 3.6 times the average room, and forgets itself within a third of a gap. It moves smoothly, not in steps when the nearest zeros change (3% of its change happens there). A proof has to follow a quantity that renews itself about three times per zero gap, which is the long primes again. Script: <code>densedensity/nonstatic.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
