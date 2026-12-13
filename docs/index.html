@@ -103,6 +103,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Cutting the facet in half</h2>
 <p>Jason Viera Sr.'s idea: cut the facet in half at its middle and work on each side. The full facet is positive exactly when both halves are positive and the coupling between them stays below 1. The halves are short facets, and for them the bound is provable: a failing share of 0.50 at heights 1,000 to 1,500 and 0.67 at 2,500 to 3,500, both below 1. But neither half hears an off-line zero on its own, and the coupling sits at 0.994 and 0.998, leaving only 0.6% and 0.2% of slack; its prime part has a provable share of 2.4 and 4.0. The cut proves the halves and moves the whole difficulty into the cross-talk between them, which is where the hearing happens. Script: <code>fixeddir/halves.py</code>.</p>
 
+<h2>Cutting into more pieces</h2>
+<p>Cutting the facet into 2, 4 or one piece per bump makes the pieces ever easier: their provable failing share falls from 0.50 to 0.06 to 0.004 at heights 1,000 to 1,500. But the coupling between the pieces never gains slack (0.63%, 0.44%, 0.46%), and its prime part grows (provable share 4.9, 6.0, 7.1). The cross-talk is not a shorter sum either: 41% of it comes from primes below √T, 44% from √T to T^0.75 and 16% from T^0.75 to T, and the long part grows with height (25% at 3,000). However the facet is cut, the whole difficulty sits in how the pieces talk to each other. Script: <code>fixeddir/pieces.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
