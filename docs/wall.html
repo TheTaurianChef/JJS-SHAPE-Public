@@ -11,7 +11,7 @@
    COLOUR white, ink #14110f, ultramarine #1d2bd8 for proved, grey hollow for measured, red #d92b2b for the wall
    TYPE Spectral 500 + Inter
    LAYOUT laptop: title, then chart 62% with numbered key beside; phone: title, chart, key */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d5a57,#a7a6b8);--line:light-dark(#e4e2df,#2a2b3b);--blue:light-dark(#1d2bd8,#7f8bff);--wall:light-dark(#d92b2b,#ff6b6b);--goal:light-dark(#eef7ee,#13261a);--grey:light-dark(#8b8783,#8d8ca0)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d5a57,#a7a6b8);--line:light-dark(#e4e2df,#2a2b3b);--blue:light-dark(#1d2bd8,#7f8bff);--wall:light-dark(#d92b2b,#ff6b6b);--goal:light-dark(#eef7ee,#13261a);--grey:light-dark(#8b8783,#8d8ca0);--gold:light-dark(#f2b705,#f5c542)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
@@ -53,9 +53,25 @@ p.cap{font-size:14px;color:var(--mute);margin:8px 0 0;max-width:70ch}
   <p class="lead">Every attempt from today, placed by <b>how close to the line it can hear a zero</b> (across) and <b>its provable failing share</b> (up). A proof needs a point in the green corner: hears close, share under 1. Proved results sit under the red line but are deaf; everything that hears sits above it. Only measurements, never proofs, reach the corner.</p>
   <div class="plate">
     <div><div class="fig" id="fig"></div>
-      <div class="legend"><span><span class="dot" style="width:12px;height:12px"></span> provable</span><span><span class="dot m" style="width:12px;height:12px"></span> measured only</span><span style="color:var(--wall)">━ the wall, share 1</span></div></div>
+      <div class="legend"><span><span class="dot" style="width:12px;height:12px"></span> provable</span><span><span class="dot m" style="width:12px;height:12px"></span> measured only</span><span style="color:var(--wall)">━ the wall, share 1</span><span>★ the value a proof needs</span></div></div>
     <ol class="key" id="key"></ol>
   </div>
+</div>
+<div class="band">
+  <h2>The value that would be the proof</h2>
+  <p class="cap" style="margin-top:0;font-size:16px;color:var(--ink)">Take the closest dot, the wobble net at heights 1,000 to 1,500 (dot 9). Its true share is 0.92. A proof means a bound on that same quantity, computed from the primes alone, that comes out <b>below 1</b>. That is the star: the measured 0.92 turned into a proved number under 1.</p>
+  <div class="scroll"><table style="border-collapse:collapse;width:100%;margin-top:14px;font-size:15px">
+    <tr style="text-align:left;border-bottom:2px solid var(--ink)"><th style="padding:6px 8px 6px 0">Number</th><th style="padding:6px 8px">Value</th><th style="padding:6px 0 6px 8px">Meaning</th></tr>
+    <tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 8px 8px 0">Measured truth</td><td style="padding:8px;font-weight:600;white-space:nowrap">0.92</td><td style="padding:8px 0 8px 8px">What the share really is at these heights, using the true zeros</td></tr>
+    <tr style="border-bottom:1px solid var(--line)"><td style="padding:8px 8px 8px 0">Best proved today</td><td style="padding:8px;font-weight:600;white-space:nowrap">5.76</td><td style="padding:8px 0 8px 8px">Above 1, so it proves nothing for the hearing facets</td></tr>
+    <tr style="border-bottom:1px solid var(--line);background:var(--goal)"><td style="padding:8px 8px 8px 0;font-weight:600">★ The proof needs</td><td style="padding:8px;font-weight:600;white-space:nowrap">under 1</td><td style="padding:8px 0 8px 8px">A bound from the primes alone that loses at most 8% against the truth (0.92 × 1.087 = 1); today's bound loses 6.3 times</td></tr>
+  </table></div>
+  <h3 style="font:600 19px Spectral,serif;margin:22px 0 6px">What the star would prove, and what it would not</h3>
+  <ol style="margin:0;padding-left:1.3em;max-width:72ch">
+    <li><b>Share under 1 at these heights:</b> at a positive proportion of heights between 1,000 and 1,500, no zero sits 0.1 or more off the line within the facet's reach, wherever the facet hears.</li>
+    <li><b>Share falling to 0 as T grows, with the distance shrinking like c/log T:</b> almost every height has no zero farther than c/log T from the line. That is a zero-density theorem, the kind of result the two-bump theorem gives for deaf facets, now for facets that hear.</li>
+    <li><b>The Riemann Hypothesis itself</b> needs share exactly 0 at every height and every distance. An average can never give that; it needs each facet proved positive on its own.</li>
+  </ol>
 </div>
 <div class="band">
   <div class="two">
@@ -116,6 +132,9 @@ const draw = () => {
   s += `<line x1="${lx(0.05)}" x2="${lx(0.05)}" y1="${ly(0.98)}" y2="${ly(25.8)}" stroke="var(--grey)" stroke-dasharray="3 3"/>`;
   pos.forEach(p=>{ s += p.q.p ? `<circle cx="${p.x}" cy="${p.y}" r="11" fill="var(--blue)"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:600;font-size:12px">${p.i+1}</text>`
                               : `<circle cx="${p.x}" cy="${p.y}" r="10" fill="var(--bg)" stroke="var(--grey)" stroke-width="2"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" style="stroke:none;font-weight:600;font-size:12px">${p.i+1}</text>`; });
+  const sx = lx(0.075), sy = ly(0.62), star = Array.from({length:10},(_,i)=>{const r = i%2 ? 6 : 15, a = Math.PI/5*i - Math.PI/2; return `${sx + r*Math.cos(a)},${sy + r*Math.sin(a)}`;}).join(' ');
+  s += `<line x1="${lx(0.1)}" x2="${sx}" y1="${ly(0.92)}" y2="${sy}" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 3"/><polygon points="${star}" fill="var(--gold)" stroke="var(--ink)" stroke-width="1"/>`;
+  s += `<text x="${sx}" y="${sy+30}" text-anchor="middle" style="font-weight:600">the proof</text>`;
   fig.innerHTML = `<svg>${s}</svg>`;
 };
 const ro1 = new ResizeObserver(draw); ro1.observe(fig);
