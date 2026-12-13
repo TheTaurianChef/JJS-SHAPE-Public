@@ -214,6 +214,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>The nines crawl like a caterpillar</h2>
 <p>Jason Viera Sr.'s idea: move the nines along like a caterpillar, the body carrying forward while the front adapts. The nine tiles trained near height 1,250 were carried unchanged up to 1,500 to 2,700: on unseen heights they keep typical margins of 4.3% to 7.0% and worst cases above 3%, covering 83 to 100% of heights, while evenly spaced facets hear at only 25 to 58% of them. One crawl step at 2,500 to 2,700, growing three new tiles at that stretch's weakest heights, lifted the worst unseen margin there from 3.1% to 4.8%. Up there a proof would need about 1 part in 13 at a typical height and 1 in 21 at the worst. Script: <code>mollify/caterpillar.py</code>.</p>
 
+<h2>Three sets of nines, rotated on their axis</h2>
+<p>Jason Viera Sr.'s next step: rotate the nines on their axis, so that every flip becomes a rotated flip, and use three sets. Rotating a tile cycles its sequence of gaps; unlike a flip it changes the facet. The nine plus their rotations by two and by four positions make 27 tiles, and flips come free. On unseen heights near 1,250 the 27 cover every height (the nine: 93%), with typical margin 6.7% and worst 1.6%; near 2,600 they also cover every height, with typical margin 10.0% (the nine: 7.9%) and worst 4.2% (3.1%). By the Hölder bound a library of 27 costs a proof no more than one facet. The precision needed is now about 1 part in 15 at a typical height near 1,250 and 1 in 10 near 2,600. Script: <code>mollify/rotnine.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
