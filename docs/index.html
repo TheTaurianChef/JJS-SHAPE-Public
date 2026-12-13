@@ -187,6 +187,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Primes over gaps as the packet</h2>
 <p>Jason Viera Sr.'s next step: capture the long primes by passing along the sum of each prime divided by its gap. At the middle of each zero gap, that sum (and, for comparison, the plain prime sum) was added to the packet. Neither predicts the valley depth on its own (R² below zero on unseen gaps), and adding them to the earlier packet does not improve it (0.30 to 0.34 against 0.36). The two sums move together (correlation 0.85). The valley depth is the small remainder left after the primes nearly cancel the pressure along the weak direction, which mixes the primes at many shifted frequencies, and a single prime sum at one height does not see that remainder. Script: <code>densedensity/transfer2.py</code>.</p>
 
+<h2>The floor as the base</h2>
+<p>Jason Viera Sr.'s recipe: start from the valley floor, feed in each gap as the facet takes it in, then the primes weighted by (prime − gap)·√prime. As a step from one floor to the next, the floor and the gap together predict about 28% of the next floor on unseen gaps. Adding the prime term, at that weight or at the critical-line weight (prime − gap)/√prime, leaves it at 28 to 29%, and the term's correlation with the change in floor depth is −0.03 (−0.09 for the critical weight). The floor is a 1-in-600 remainder that a single prime sum at one height cannot see. Script: <code>densedensity/floorbase.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
