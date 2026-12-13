@@ -169,6 +169,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>How often the exceptions happen</h2>
 <p>Among the 3,271 gaps between the zeros from height 400 to 4,000, measured in local mean gaps, a random height lies inside a gap wider than 1.5 with probability 18.4% and inside one wider than 2 with probability 2.6%; close pairs, closer than 0.4, are 4.2% of the gaps and hold 1.3% of the heights. These shares hold steady from 400 to 4,000 and are slightly smaller than the random-matrix prediction (22.0%, 3.7% and 6.1%): the real zeros are a little more regular. So the exceptional heights a proof would need to treat separately are about 4% at strict thresholds. Script: <code>experiments/exceptionmap.py</code>.</p>
 
+<h2>Using the map: ordinary heights</h2>
+<p>Splitting heights by the exception map (heights inside very wide gaps, or with a close pair among the eight nearest zeros, against the rest): ordinary heights are better on average, with the net's slack at a median of 4.4 to 4.9% against 2.6 to 2.8%, and they hear a zero 0.1 off the line more often (63 to 65% against 47 to 54%). But the thinnest height of all, 1005.02 with 0.28% slack, is an ordinary one: its gap is 0.70 of the average and its nearest pair 0.64. So the map explains the typical case, but taking out the exceptions does not raise the floor a proof needs. Script: <code>fixeddir/ordinary.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
