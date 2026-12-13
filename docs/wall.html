@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The wall</title>
+<meta name="claude:search" content="A visual map of the barrier the facet method meets. A scatter chart places every attempt by how close to the critical line it can hear an off-line zero and by its provable failing share, with a red line at share 1. Proved results sit below the line but are deaf; attempts that hear sit above it. Further charts show how thick the barrier is and the trade-off between hearing and slack.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, a journal figure page
+   IDEA a figure plate from a number theory paper: the attempts plotted against the line they must cross
+   PICTURE scatter: x = closest distance from the line heard, y = provable share (log); red wall at 1; empty goal corner
+   COLOUR white, ink #14110f, ultramarine #1d2bd8 for proved, grey hollow for measured, red #d92b2b for the wall
+   TYPE Spectral 500 + Inter
+   LAYOUT laptop: title, then chart 62% with numbered key beside; phone: title, chart, key */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d5a57,#a7a6b8);--line:light-dark(#e4e2df,#2a2b3b);--blue:light-dark(#1d2bd8,#7f8bff);--wall:light-dark(#d92b2b,#ff6b6b);--goal:light-dark(#eef7ee,#13261a);--grey:light-dark(#8b8783,#8d8ca0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font:600 clamp(32px,4.4vw,50px)/1.05 Spectral,Georgia,serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:600 clamp(22px,2.4vw,28px)/1.15 Spectral,Georgia,serif;margin:0 0 6px}
+.lead{max-width:68ch;margin:0;color:var(--mute)}
+.lead b{color:var(--ink)}
+.plate{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.fig{position:relative;height:clamp(380px,46vw,540px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.key{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:14px}
+.key li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.key .v{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.dot{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font:600 12px Inter;color:#fff;background:var(--blue)}
+.dot.m{background:transparent;color:var(--ink);border:2px solid var(--grey)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px}
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:18px;background:var(--line);border-radius:3px}
+.bar{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--blue)}
+.bar.m{background:var(--grey)}
+.bar.i{background:repeating-linear-gradient(45deg,var(--grey) 0 4px,transparent 4px 8px)}
+.wallmark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--wall)}
+.num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.sm{position:relative;height:300px;margin-top:12px}
+.sm>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:12px}
+.ways h3{font:600 19px/1.2 Spectral,serif;margin:0 0 4px}
+.ways p{margin:0;font-size:15px}
+p.cap{font-size:14px;color:var(--mute);margin:8px 0 0;max-width:70ch}
+@media(max-width:760px){.plate{grid-template-columns:minmax(0,1fr)}.fig{height:380px}}
+</style>
+</head><body>
+<div class="band">
+  <h1>The wall</h1>
+  <p class="lead">Every attempt from today, placed by <b>how close to the line it can hear a zero</b> (across) and <b>its provable failing share</b> (up). A proof needs a point in the green corner: hears close, share under 1. Proved results sit under the red line but are deaf; everything that hears sits above it. Only measurements, never proofs, reach the corner.</p>
+  <div class="plate">
+    <div><div class="fig" id="fig"></div>
+      <div class="legend"><span><span class="dot" style="width:12px;height:12px"></span> provable</span><span><span class="dot m" style="width:12px;height:12px"></span> measured only</span><span style="color:var(--wall)">━ the wall, share 1</span></div></div>
+    <ol class="key" id="key"></ol>
+  </div>
+</div>
+<div class="band">
+  <div class="two">
+    <div>
+      <h2>How thick the wall is</h2>
+      <p class="cap" style="margin-top:0">The same quantity for the dense facets that hear, from what is true to what can be proved (heights 1,000 to 1,500; log scale; red mark at 1).</p>
+      <div class="rows" id="rows"></div>
+      <p class="cap">Two losses make the thickness: measuring the prime part's total size instead of its worst direction (about ×4), and the mean-value theorem for sums of length T to T² (about ×1.7, or ×13 for the fourth moment).</p>
+    </div>
+    <div>
+      <h2>Hearing costs slack</h2>
+      <p class="cap" style="margin-top:0">Nine facet designs: the slack the net leaves against how often it hears a zero 0.1 off the line. Tuning to exactly 7 or 9 corners lands on the same curve (the cluster near 4.5%). No design escapes it; a zero δ off the line lowers the form by about δ², so hearing needs a knot within about 5δ² of failing.</p>
+      <div class="sm" id="sm"></div>
+    </div>
+  </div>
+</div>
+<div class="band">
+  <h2>Three ways past a wall</h2>
+  <div class="ways">
+    <div><h3>Make it thinner</h3><p>A sharper mean-value estimate for prime sums of length between T and T²: the large-values problem. Guth and Maynard moved it in 2024. Closing the gap from 5.8 to under 1 needs both losses above removed.</p></div>
+    <div><h3>Go around it</h3><p>A reason the form is positive that is not a sum over primes. Cutting the facet showed why this is hard: every piece is provable, but the hearing lives in the cross-talk between pieces, which never gains slack.</p></div>
+    <div><h3>Lower the bar</h3><p>To hear zeros at distance about 1/log T, the net needs precision only about 1/log² T, logarithmic, not a power of T. The missing step is one bound on the worst knot of the net, sharp to about 5%.</p></div>
+  </div>
+</div>
+<script>
+{
+const P = [
+ {t:"Two-bump short facets (the theorem)", d:null, y:0.405, p:1},
+ {t:"Half of a dense facet", d:null, y:0.50, p:1},
+ {t:"One fixed direction", d:0.5, y:0.36, p:1},
+ {t:"Two fixed directions", d:0.3, y:0.72, p:1},
+ {t:"Even net, 16 knots", d:0.3, y:5.2, p:1},
+ {t:"Coupling between halves", d:0.05, y:4.88, p:1},
+ {t:"Dense facet, Frobenius bound", d:0.05, y:5.76, p:1},
+ {t:"Dense facet, fourth moment", d:0.05, y:25.8, p:1},
+ {t:"Wobble net, downward pushes", d:0.1, y:0.92, p:0},
+ {t:"All directions, downward pushes", d:0.05, y:0.98, p:0}
+];
+document.getElementById('key').innerHTML = P.map((q,i)=>`<li><span class="dot${q.p?'':' m'}">${i+1}</span><span>${q.t}<br><span style="color:var(--mute);font-size:13px">${q.d?`hears zeros ${q.d} off the line`:'hears nothing'}</span></span><span class="v">${q.y}</span></li>`).join('');
+const fig = document.getElementById('fig');
+const draw = () => {
+  const W = fig.clientWidth, H = fig.clientHeight, m = {l:46, r:14, t:14, b:46};
+  const deafW = Math.max(56, W*0.12), x0 = m.l + deafW + 10, x1 = W - m.r, y0 = H - m.b, y1 = m.t;
+  const lx = d => x0 + (Math.log(0.6) - Math.log(d))/(Math.log(0.6) - Math.log(0.04))*(x1 - x0);
+  const ly = v => y0 - (Math.log(v) - Math.log(0.25))/(Math.log(40) - Math.log(0.25))*(y0 - y1);
+  let s = `<rect x="${lx(0.1)}" y="${ly(1)}" width="${x1-lx(0.1)}" height="${y0-ly(1)}" fill="var(--goal)"/>`;
+  s += `<text x="${x1-6}" y="${y0-10}" text-anchor="end" style="fill:var(--ink);font-weight:600">where a proof would be</text>`;
+  s += `<rect x="${m.l}" y="${y1}" width="${deafW}" height="${y0-y1}" fill="var(--line)" opacity=".55"/><text x="${m.l+deafW/2}" y="${y0+18}" text-anchor="middle">deaf</text>`;
+  [0.25,0.5,1,2,5,10,25].forEach(v=>{ s += `<line x1="${m.l}" x2="${x1}" y1="${ly(v)}" y2="${ly(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${ly(v)+4}" text-anchor="end">${v}</text>`; });
+  [0.5,0.3,0.2,0.1,0.05].forEach(d=>{ s += `<line x1="${lx(d)}" x2="${lx(d)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/><text x="${lx(d)}" y="${y0+18}" text-anchor="middle">${d}</text>`; });
+  s += `<line x1="${m.l}" x2="${x1}" y1="${ly(1)}" y2="${ly(1)}" stroke="var(--wall)" stroke-width="3"/>`;
+  s += `<text x="${x0+6}" y="${ly(1)-8}" style="fill:var(--wall);font-weight:600">the wall</text>`;
+  s += `<text x="${(x0+x1)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--mute)">hears zeros this close to the line →</text>`;
+  s += `<text transform="translate(12 ${(y0+y1)/2}) rotate(-90)" text-anchor="middle" style="fill:var(--mute)">provable failing share</text>`;
+  const pos = P.map((q,i)=>({x: q.d ? lx(q.d) : m.l + deafW/2 + (i===0?-12:12), y: ly(q.y), q, i}));
+  const g = {}; pos.forEach(p=>{ const k = p.q.d; if (k){ g[k] = g[k] || []; g[k].push(p); } });
+  Object.values(g).forEach(arr=>{ if (arr.length > 1) arr.forEach((p,j)=>{ p.x += (j - (arr.length-1)/2)*16; }); });
+  s += `<line x1="${lx(0.05)}" x2="${lx(0.05)}" y1="${ly(0.98)}" y2="${ly(25.8)}" stroke="var(--grey)" stroke-dasharray="3 3"/>`;
+  pos.forEach(p=>{ s += p.q.p ? `<circle cx="${p.x}" cy="${p.y}" r="11" fill="var(--blue)"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:600;font-size:12px">${p.i+1}</text>`
+                              : `<circle cx="${p.x}" cy="${p.y}" r="10" fill="var(--bg)" stroke="var(--grey)" stroke-width="2"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" style="stroke:none;font-weight:600;font-size:12px">${p.i+1}</text>`; });
+  fig.innerHTML = `<svg>${s}</svg>`;
+};
+const ro1 = new ResizeObserver(draw); ro1.observe(fig);
+const R = [
+ {t:"Wobble net, measured", v:0.92, k:"m"}, {t:"All directions, measured", v:0.98, k:"m"}, {t:"Worst direction, two-sided", v:1.28, k:"m"},
+ {t:"Fourth moment, no loss", v:2.01, k:"i"}, {t:"Total size, measured", v:3.63, k:"m"}, {t:"Total size, provable", v:5.76, k:""}, {t:"Fourth moment, provable", v:25.8, k:""}
+];
+const pc = v => (Math.log(v) - Math.log(0.5))/(Math.log(30) - Math.log(0.5))*100;
+document.getElementById('rows').innerHTML = R.map(r=>`<div class="row"><span>${r.t}</span><span class="track"><span class="bar ${r.k}" style="width:${pc(r.v).toFixed(1)}%"></span><span class="wallmark" style="left:${pc(1).toFixed(1)}%"></span></span><span class="num">${r.v}</span></div>`).join('');
+const D = [[17.0,4,"3 corners"],[9.2,20,"spacing 1.2"],[6.0,52,""],[5.8,57,"spacing 0.8 and 1.0"],[4.9,73,""],[4.6,74,""],[4.3,73,""],[4.7,76,""],[2.3,80,"long reach"],[1.6,82,""]];
+const sm = document.getElementById('sm');
+const draw2 = () => {
+  const W = sm.clientWidth, H = sm.clientHeight, m = {l:44, r:16, t:12, b:40};
+  const X = v => m.l + (Math.log(v) - Math.log(1))/(Math.log(20) - Math.log(1))*(W - m.l - m.r), Y = v => H - m.b - v/100*(H - m.t - m.b);
+  let s = '';
+  [0,25,50,75,100].forEach(v=>{ s += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`; });
+  [1,2,5,10,20].forEach(v=>{ s += `<text x="${X(v)}" y="${H-m.b+18}" text-anchor="middle">${v}%</text>`; });
+  s += `<text x="${(W+m.l)/2}" y="${H-4}" text-anchor="middle" style="fill:var(--mute)">slack left (log scale)</text>`;
+  const pts = D.slice().sort((a,b)=>a[0]-b[0]);
+  s += `<polyline fill="none" stroke="var(--blue)" stroke-opacity=".35" stroke-width="2" points="${pts.map(p=>`${X(p[0])},${Y(p[1])}`).join(' ')}"/>`;
+  D.forEach(p=>{ s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="var(--blue)"/>`; if (p[2] && W > 420) s += `<text x="${X(p[0])+8}" y="${Y(p[1])-7}">${p[2]}</text>`; });
+  s += `<text x="${m.l+6}" y="${m.t+12}" style="fill:var(--mute)">heard, zero 0.1 off the line</text>`;
+  sm.innerHTML = `<svg>${s}</svg>`;
+};
+const ro2 = new ResizeObserver(draw2); ro2.observe(sm);
+}
+</script>
+</body></html>

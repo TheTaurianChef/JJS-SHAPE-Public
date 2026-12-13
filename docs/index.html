@@ -106,6 +106,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>Cutting into more pieces</h2>
 <p>Cutting the facet into 2, 4 or one piece per bump makes the pieces ever easier: their provable failing share falls from 0.50 to 0.06 to 0.004 at heights 1,000 to 1,500. But the coupling between the pieces never gains slack (0.63%, 0.44%, 0.46%), and its prime part grows (provable share 4.9, 6.0, 7.1). The cross-talk is not a shorter sum either: 41% of it comes from primes below √T, 44% from √T to T^0.75 and 16% from T^0.75 to T, and the long part grows with height (25% at 3,000). However the facet is cut, the whole difficulty sits in how the pieces talk to each other. Script: <code>fixeddir/pieces.py</code>.</p>
 
+<h2>A picture of the wall</h2>
+<p>All of today's attempts on one chart: across, how close to the line each can hear an off-line zero; up, its provable failing share, with the wall at 1. Proved results sit under the line but are deaf; everything that hears sits above it, and only measurements reach the corner where a proof would be. <a href="wall.html">See the wall</a>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
