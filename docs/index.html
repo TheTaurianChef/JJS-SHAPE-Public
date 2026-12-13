@@ -142,6 +142,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>The inverse Euler product, primes over gaps, and the weight</h2>
 <p>Jason Viera Sr.'s combination: multiply the inverse of Euler's product (1/ζ, as a Möbius mollifier) by each prime divided by the gap to the next prime, with the 1/√p weight, over the red primes 32 to 501. Since gaps average about log p, primes over gaps is nearly the plain red sum with the gaps' own noise added (correlation 0.89; the factor log p / gap has mean 1.32 and spread 0.77). Its relative swing is 0.64 against 0.61 for the plain red shell, and multiplying by 1/ζ raises it to 0.68. None of the versions is calmer. Script: <code>densedensity/inverse.py</code>.</p>
 
+<h2>Loading the die</h2>
+<p>Jason Viera Sr.'s picture: the facets pass every saving throw we roll, but a proof has to show the die is loaded. The hope was Montgomery's pair-correlation range, frequencies up to log T (though his theorem assumes the Riemann Hypothesis, so it cannot be used directly). Splitting the worst-direction bound by frequency at heights 1,000 to 1,500 shows that all of its weight already sits inside that range. The trouble is crowding: its frequencies, differences log n − log m, pack as close as 5·10⁻⁷, while averaging over a stretch of 500 heights separates only about 1/500. That loses a factor of 164 and gives 25.8; with no loss it would be 2.0. The missing fact is a way to separate frequencies about 1/T² apart using heights only about T long. Script: <code>fixeddir/loaded.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
