@@ -97,6 +97,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>A shape that is almost there</h2>
 <p>Jason Viera Sr.'s idea: a heptagon, a nonagon and a triangle meeting at one corner add up to 328.6°, leaving a 31.4° gap, so the shape almost closes, like the proof. <a href="almost.html">Fold it in 3D</a>. The facets' own polygon has about 6.6 corners per turn at height 1,250 and 7.7 at 3,000, so facets tuned to exactly 3, 7 or 9 corners were tested: they sit on the same trade-off as every other spacing (7 corners: 4.3% slack, a zero 0.1 off the line heard 73% of the time; 3 corners: 17% slack, heard 4%).</p>
 
+<h2>Counting the primes by 757</h2>
+<p>757 is a palindromic prime, balanced around its middle like a pendulum. Sorting the 664,579 primes below ten million into the 756 remainder classes mod 757 gives counts from 832 to 927 around a mean of 879, with spread 15.8: more even than random counts would be (29.6), as the Montgomery–Hooley theorem predicts (about 19). Running the large-values test with each prime weighted by a character mod 757 shows the same mechanism as for zeta, shifted: at length T the twisted sums spike as often as random ones (ratio 0.9), because the zeros of the mod-757 L-functions are about 757 times as crowded; at length T² the shortfall returns (ratio 1.8 to 2.1). Counting by 757 behaves like the zeta function at much greater height. Script: <code>mod757/mod757.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
