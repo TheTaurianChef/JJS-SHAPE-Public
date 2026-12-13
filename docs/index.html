@@ -160,6 +160,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>The part that is not static</h2>
 <p>Jason Viera Sr.'s idea: every value along the strip has a static placement, so measure only the part that moves. Along the facet's weak direction, at 1,200 heights between 1,000 and 1,060, the split is clean. The pressure is static: it changes by 0.0012 per zero gap and remembers itself over about 8 gaps. All the motion is in the prime part, and the room moves with it: it changes by 0.163 per zero gap, 3.6 times the average room, and forgets itself within a third of a gap. It moves smoothly, not in steps when the nearest zeros change (3% of its change happens there). A proof has to follow a quantity that renews itself about three times per zero gap, which is the long primes again. Script: <code>densedensity/nonstatic.py</code>.</p>
 
+<h2>Spinning the facet</h2>
+<p>Jason Viera Sr.'s idea: spin the facet itself, at a speed between the turning frame (where the primes cancel but the weak direction races) and the co-moving frame (where the direction is slow but the primes stop cancelling). For each speed, the weak direction holds still for between 0.06 and 0.63 of a zero gap, and the provable share along a direction frozen over that stretch is 652 at best (the turning frame) and up to 78,000 at other speeds. No speed is a sweet spot: the stretches are far too short for an average to separate the prime frequencies, and spinning away from the turning frame removes cancellation. Script: <code>fixeddir/spin.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
