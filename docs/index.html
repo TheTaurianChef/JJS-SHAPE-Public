@@ -67,6 +67,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>The weak direction is set by the nearest zeros</h2>
 <p>Rebuilding the dense facet from only the zeros near the height shows where its weak direction comes from. The zeros within 5 of the height fix it completely (overlap 1.000 at heights 1,000 to 1,500, using 8 zeros for 8 bumps; 0.999 at 2,500 to 3,500, using 10 zeros for 10 bumps). With fewer zeros than bumps the room is exactly zero. The size of the room comes from the next ring of zeros, at distance 5 to 10. So the bumps are matched one-for-one by the local zeros, and the weak direction is the one they leave nearly uncovered. Across heights it ranges over about 5.5 effective dimensions, but it is a function of the few local zero positions, not an arbitrary direction. Script: <code>densedensity/isolate.py</code>.</p>
 
+<h2>A formula for the weak direction</h2>
+<p>Each zero on the line contributes a simple pattern across the bumps: the powers 1, ζ, ζ², … of the point ζ = e^{i(T − γ)·0.8} on the unit circle. So the direction that the nearest zeros leave uncovered has a closed form: its coefficients are those of the polynomial whose roots are the points ζ of the n − 1 nearest zeros. The room is then how far the remaining zeros sit from those roots, weighted by the bump. Against the true weakest direction, this formula matches with overlap 0.999 (median, heights 1,000 to 1,500, 8 bumps) and 0.993 (2,500 to 3,500, 10 bumps), and gives the room to within about 20% at the median. An off-line zero would move its point off the circle. Script: <code>densedensity/closedform.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
