@@ -190,6 +190,9 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>The floor as the base</h2>
 <p>Jason Viera Sr.'s recipe: start from the valley floor, feed in each gap as the facet takes it in, then the primes weighted by (prime − gap)·√prime. As a step from one floor to the next, the floor and the gap together predict about 28% of the next floor on unseen gaps. Adding the prime term, at that weight or at the critical-line weight (prime − gap)/√prime, leaves it at 28 to 29%, and the term's correlation with the change in floor depth is −0.03 (−0.09 for the critical weight). The floor is a 1-in-600 remainder that a single prime sum at one height cannot see. Script: <code>densedensity/floorbase.py</code>.</p>
 
+<h2>Steps beneath the bound</h2>
+<p>Jason Viera Sr.'s construction: subtract the facet's prime part from its bound (the pressure), make a series of the result at each valley floor, one per zero gap, and read off the steps. Each step says how precisely a proof must pin down the primes in that gap. At heights 1,000 to 1,300 the typical step is 0.092% of the pressure (1 part in about 1,100); covering 90% of gaps needs 1 part in about 3,100, and 99% needs 1 part in about 7,900. At 2,500 to 2,600 these become 1 in 1,260, 3,500 and 10,700. The steps shrink only slowly with height, about like T^−0.18 over this range, in line with the 1/log² T that the δ² law predicts. Script: <code>densedensity/steps.py</code>.</p>
+
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
