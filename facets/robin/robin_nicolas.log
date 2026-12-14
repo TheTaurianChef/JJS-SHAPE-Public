@@ -1,0 +1,22 @@
+Perfect numbers: sigma(n)/n = 2 always; Robin's bound e^gamma log log n:
+   n =            6: bound 1.039  (ratio sigma/bound = 1.925)
+   n =           28: bound 2.144  (ratio sigma/bound = 0.933)
+   n =          496: bound 3.252  (ratio sigma/bound = 0.615)
+   n =         8128: bound 3.914  (ratio sigma/bound = 0.511)
+   n =     33550336: bound 5.080  (ratio sigma/bound = 0.394)
+   n =   8589869056: bound 5.575  (ratio sigma/bound = 0.359)
+Colossally abundant numbers: Robin margin  e^gamma log log n - sigma(n)/n  (must stay > 0 past 5040)
+   log n =         19.7: sigma/n = 5.14159, bound 5.31072, margin 0.16914
+   log n =         29.9: sigma/n = 5.88862, bound 6.04961, margin 0.16099
+   log n =         52.0: sigma/n = 6.88611, bound 7.03643, margin 0.15032
+   log n =        112.4: sigma/n = 8.27584, bound 8.40958, margin 0.13375
+   log n =        192.3: sigma/n = 9.26078, bound 9.36693, margin 0.10616
+Primorials: Nicolas margin  N/phi(N) - e^gamma log log N  (must stay > 0)
+   k =      2 (p =       3): margin 1.961282   margin x sqrt(log N) = 2.6253
+   k =      5 (p =      11): margin 1.166560   margin x sqrt(log N) = 3.2465
+   k =     10 (p =      29): margin 0.778691   margin x sqrt(log N) = 3.7011
+   k =    100 (p =     541): margin 0.178355   margin x sqrt(log N) = 4.0113
+   k =   1000 (p =    7919): margin 0.043999   margin x sqrt(log N) = 3.8889
+   k =  10000 (p =  104729): margin 0.011604   margin x sqrt(log N) = 3.7492
+   k = 100000 (p = 1299709): margin 0.003189   margin x sqrt(log N) = 3.6344
+   k = 148933 (p = 1999993): margin 0.002543   margin x sqrt(log N) = 3.5945

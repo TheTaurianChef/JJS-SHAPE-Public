@@ -1,0 +1,13 @@
+drift fit: exact - zeros = -0.126/log x + 14.753/log^2 x; wiggle rms exact 0.0243, zeros 0.0086
+min margin m(x) at primes 3..2e6: 9.839e-05 (all positive: True)
+scaled margin sqrt(x) log x m(x): mean 2.145, range [2.013, 2.332]
+zero music 2 + sum(4 g sin(g log x)/|rho|^2), 1500 zeros: mean 1.999, range [1.978, 2.018]
+correlation between the exact wiggle and the zero music at 400 primes: 0.425
+   x =      547: exact  2.3294   drift-corrected  1.9781   zeros  2.0106
+   x =     1583: exact  2.2413   drift-corrected  1.9865   zeros  1.9857
+   x =     4637: exact  2.2369   drift-corrected  2.0447   zeros  2.0080
+   x =    13109: exact  2.1621   drift-corrected  2.0112   zeros  1.9950
+   x =    36739: exact  2.1255   drift-corrected  2.0040   zeros  1.9968
+   x =   101599: exact  2.1045   drift-corrected  2.0044   zeros  2.0067
+   x =   278353: exact  2.0798   drift-corrected  1.9960   zeros  2.0081
+   x =   756443: exact  2.0416   drift-corrected  1.9703   zeros  1.9927
