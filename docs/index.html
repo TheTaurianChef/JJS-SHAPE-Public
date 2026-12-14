@@ -246,6 +246,17 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>4</td><td>11.75</td><td>110.8</td><td><strong>0.86</strong></td><td>1.74</td><td>1.14 / 1.09 / 1.15</td></tr>
 <tr><td>8</td><td>15.24</td><td>(too large to run)</td><td>1.20</td><td>3.27</td><td>1.72 / 1.53 / 1.54</td></tr></table>
 <p>The matrix idea is right in truth: the 4-fin sink's whole-matrix cost is 0.86, under 1, while it hears a zero 0.2 off the line at 97% of heights. Squaring the matrix cuts the true overcount (1.74 to 1.14). But the provable bound gets worse when squared (11.75 to 111): the squared matrix has 4.2 million product-of-prime frequencies packed into a window of 300, and the mean-value bound cannot tell them apart. That is the large-values barrier again. Script: <code>mollify/matrixsink.py</code>.</p>
+<h2>Catching zeros at the edge of the wave</h2>
+<p>Jason Viera Sr.'s idea: watch the edge of each wave as it moves through the line, catch the zeros there, and measure how often it misses; then apply Euler's product to the misses. Hardy's Z function is a real wave along the critical line, and each time it crosses zero there is a zero on the line. Gram points are the places where the wave is expected to have a set sign; a miss is a Gram point where it does not.</p>
+<ul><li>Heights 402 to 3,999: the wave crosses 3,270 times, and the smooth count of all zeros predicts 3,270.4. Every zero is accounted for on the line (Turing's method).</li>
+<li>Of 3,271 Gram points, 231 are misses (7.1%), and 14% of the gaps between Gram points do not hold exactly one crossing.</li>
+<li>Every miss is repaired next door: all 228 blocks around misses hold exactly the right number of crossings (Rosser's rule, known to first fail near height 13 million).</li></ul>
+<table><tr><th>Euler product over primes up to</th><th>Misses predicted</th><th>False alarms</th><th>Agreement</th></tr>
+<tr><td>10</td><td>43%</td><td>2.6%</td><td>93.6%</td></tr>
+<tr><td>100</td><td>93%</td><td>2.5%</td><td>97.2%</td></tr>
+<tr><td>1,000</td><td>95%</td><td>1.3%</td><td>98.4%</td></tr>
+<tr><td>100,000</td><td>96%</td><td>0.6%</td><td>99.2%</td></tr></table>
+<p>Guessing "never a miss" scores 92.9%. So the misses are not random: the primes predict them. The Euler product does not converge on the line, so this is an observed fact, not a proof, and counting crossings checks the hypothesis height by height but cannot reach every height. Script: <code>experiments/crossings.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
