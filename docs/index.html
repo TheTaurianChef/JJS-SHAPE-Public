@@ -265,6 +265,14 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>Euler, primes up to 5 / 10 / 20</td><td>30 / 210 / 10 million</td><td>0.47 / 0.51 / 0.50</td></tr>
 <tr><td>Euler, primes up to 50 / 200 / 1,000</td><td>10<sup>18</sup> / 10<sup>82</sup> / 10<sup>415</sup></td><td>0.45 / 0.28 / 0.07</td></tr></table>
 <p>The Euler mollifier is no better than Levinson's at the same length, peaks with primes up to about 10, then gets worse as primes are added. Its length explodes far past what the mean-value theorems allow (a proof needs length at most about height<sup>4/7</sup>, here 80). The primes' prediction of the misses does not carry over into a larger proved share. Script: <code>experiments/levinson.py</code>.</p>
+<h2>The fifth fin</h2>
+<p>Jason Viera Sr.: "Let's find the fifth." The four-fin heat sink is the best object so far: true cost 0.86, under 1. The search looked for a fifth fin, any direction left over in the tile, that makes the sink hear better while its true cost stays under 1.</p>
+<table><tr><th>Heat sink</th><th>True cost</th><th>Hears a zero moved δ = 0.05 / 0.1 / 0.2 off the line</th></tr>
+<tr><td>4 fins</td><td>0.86</td><td>0 / 7% / 97%</td></tr>
+<tr><td>4 + the next weak direction</td><td>1.04 (over)</td><td>0 / 23% / 100%</td></tr>
+<tr><td>4 + other single directions</td><td>0.88 to 0.95</td><td>0 / 7–10% / 97–100%</td></tr>
+<tr><td><strong>4 + best mixed fifth fin</strong></td><td><strong>0.945</strong></td><td><strong>0 / 20% / 100%</strong></td></tr></table>
+<p>A fifth fin exists that keeps the true cost under 1, hears a zero 0.2 off the line at every height tested, and triples the hearing at 0.1. Nothing hears at 0.05 yet. These are true costs; the bound that can be proved today is still far above 1. Script: <code>mollify/fifth.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
