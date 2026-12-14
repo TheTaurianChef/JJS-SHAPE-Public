@@ -418,6 +418,16 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>120,000–240,000</td><td>0.79–0.90</td><td>0.156–0.162</td><td>0.152</td><td>0.98</td><td>97%</td></tr>
 <tr><td>960,000–1,920,000</td><td>0.67–0.80</td><td>0.155–0.160</td><td>0.152</td><td>0.97</td><td>94%</td></tr></table>
 <p>The sub-tiles miss the same zeros. Their values rise and fall together almost perfectly (rank correlation 0.97 to 0.98), and 94 to 97% of their misses are shared. Taking whichever sub-tile hears gains only about 0.004, and certifying that way costs the sum of their bounds (4 to 5). The misses are a property of the zeros themselves, their crowding, not of the tile's shape: every tile under the same ceiling has the same span and so the same resolution, about one zero spacing, and all of them are blind to the same clusters. Script: <code>mollify/tiles.py</code>.</p>
+<h2>Spend the margin on reach</h2>
+<p>Jason Viera Sr.: how do we increase our reach into the primes? The chain sat exactly at the ceiling, with its close-prime cost small and margin left in the bound. Here each window's tile reaches 2, 4 or 8 times past its height (the window stays as long as the height) and its fins are searched again, keeping the provable cost at or under 0.9. Distances are the closest heard off the line, on the same 60 fresh heights per window.</p>
+<table><tr><th>Window</th><th>Reach</th><th>Provable cost</th><th>Closest heard</th><th>Worst</th><th>Crowded</th><th>Isolated</th><th>Missed at 0.15</th></tr>
+<tr><td>120,000–240,000</td><td>1×</td><td>0.81</td><td>0.175</td><td>0.232</td><td>0.190</td><td>0.151</td><td>73%</td></tr>
+<tr><td></td><td>2×</td><td>0.88</td><td>0.165</td><td>0.215</td><td>0.176</td><td>0.141</td><td>67%</td></tr>
+<tr><td></td><td>8×</td><td>0.75</td><td>0.156</td><td>0.200</td><td>0.174</td><td>0.143</td><td>67%</td></tr>
+<tr><td>960,000–1,920,000</td><td>1×</td><td>0.61</td><td>0.151</td><td>0.193</td><td>0.163</td><td>0.136</td><td>52%</td></tr>
+<tr><td></td><td>2×</td><td>0.67</td><td>0.142</td><td>0.181</td><td>0.153</td><td>0.130</td><td>28%</td></tr>
+<tr><td></td><td><strong>4×</strong></td><td><strong>0.75</strong></td><td><strong>0.130</strong></td><td><strong>0.167</strong></td><td><strong>0.144</strong></td><td><strong>0.122</strong></td><td><strong>8%</strong></td></tr></table>
+<p>Reach is the first lever that moves the crowded zeros, as the span diagnosis predicted. In the higher window a reach of 4 times the height keeps the bound at 0.75, pulls the closest distance heard from 0.151 to 0.130, and cuts misses at 0.15 from 52% to 8%. The bound rises slowly with reach, so higher windows, with more margin, can afford more of it. The gain from a fixed reach factor shrinks slowly as the height grows, so this is a real improvement at the heights tested, not a way past the barrier. Script: <code>mollify/reach.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
