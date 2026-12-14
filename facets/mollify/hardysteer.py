@@ -33,21 +33,22 @@ Hd = {d: {T: f.form(T, d) for T in Th} for d in (0.05, 0.1, 0.2)}
 ideal = {T: la.eigh(M0[T], f.K)[1][:, :4] for T in Ts}
 lmin = lambda X: np.linalg.eigvalsh((X + X.conj().T)/2)[0]
 ref = gam_true[(gam_true > 1060) & (gam_true < 1440)]
-for N in (2, 4, 8, None):
-    gz = zeros_from_Z(1055, 1445, N); inner = gz[(gz > 1060) & (gz < 1440)]
-    err = np.median(np.abs(inner[:, None] - ref[None, :]).min(0)) if len(inner) else np.inf
-    W = {T: la.eigh(formz(T, gz), f.K)[1][:, :4] for T in np.unique(np.concatenate([Ts, Tf]))}
-    room = min(lmin(W[T].conj().T @ (M0[T] - Pf[T]) @ W[T]) for T in Ts)
-    cost = np.mean([np.max(np.linalg.eigvalsh(W[T].conj().T @ Pf[T] @ W[T])**2) for T in Tf])/room**2
-    match = np.mean([np.linalg.norm(ideal[T].conj().T @ f.K @ W[T])**2/4 for T in Ts])
-    hear = {d: np.mean([lmin(W[T].conj().T @ Hd[d][T] @ W[T]) < 0 for T in Th]) for d in Hd}
-    miss = {}
-    for d in Hd:
-        h = []
-        for T in Th:
-            g0 = gam_true[np.argmin(np.abs(gam_true - T))]; gm = gz[np.abs(gz - g0) > 0.05]          # the wave misses the moved zero
-            Wm = la.eigh(formz(T, gm), f.K)[1][:, :4]; h.append(lmin(Wm.conj().T @ Hd[d][T] @ Wm) < 0)
-        miss[d] = np.mean(h)
-    lab = f"Riemann-Siegel, all {int(math.sqrt(1250/(2*math.pi)))} terms + correction" if N is None else f"Hardy's wave with only {N} terms"
-    print(f"  {lab}: found {len(inner)} zeros (true {len(ref)}), median error {err:.1e} | match {match:.3f} | true cost {cost:.3f} | "
-          f"hears d=0.05/0.1/0.2: " + "/".join(f"{hear[d]:.0%}" for d in hear) + " | if the wave misses the moved zero: " + "/".join(f"{miss[d]:.0%}" for d in miss), flush=True)
+if __name__ == "__main__":
+    for N in (2, 4, 8, None):
+        gz = zeros_from_Z(1055, 1445, N); inner = gz[(gz > 1060) & (gz < 1440)]
+        err = np.median(np.abs(inner[:, None] - ref[None, :]).min(0)) if len(inner) else np.inf
+        W = {T: la.eigh(formz(T, gz), f.K)[1][:, :4] for T in np.unique(np.concatenate([Ts, Tf]))}
+        room = min(lmin(W[T].conj().T @ (M0[T] - Pf[T]) @ W[T]) for T in Ts)
+        cost = np.mean([np.max(np.linalg.eigvalsh(W[T].conj().T @ Pf[T] @ W[T])**2) for T in Tf])/room**2
+        match = np.mean([np.linalg.norm(ideal[T].conj().T @ f.K @ W[T])**2/4 for T in Ts])
+        hear = {d: np.mean([lmin(W[T].conj().T @ Hd[d][T] @ W[T]) < 0 for T in Th]) for d in Hd}
+        miss = {}
+        for d in Hd:
+            h = []
+            for T in Th:
+                g0 = gam_true[np.argmin(np.abs(gam_true - T))]; gm = gz[np.abs(gz - g0) > 0.05]          # the wave misses the moved zero
+                Wm = la.eigh(formz(T, gm), f.K)[1][:, :4]; h.append(lmin(Wm.conj().T @ Hd[d][T] @ Wm) < 0)
+            miss[d] = np.mean(h)
+        lab = f"Riemann-Siegel, all {int(math.sqrt(1250/(2*math.pi)))} terms + correction" if N is None else f"Hardy's wave with only {N} terms"
+        print(f"  {lab}: found {len(inner)} zeros (true {len(ref)}), median error {err:.1e} | match {match:.3f} | true cost {cost:.3f} | "
+              f"hears d=0.05/0.1/0.2: " + "/".join(f"{hear[d]:.0%}" for d in hear) + " | if the wave misses the moved zero: " + "/".join(f"{miss[d]:.0%}" for d in miss), flush=True)
