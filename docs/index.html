@@ -457,6 +457,16 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>Unfolded to width 1.5</td><td>1.146</td><td>0.854</td><td>0.959</td></tr>
 <tr><td>Unfolded to width 2</td><td>1.084</td><td>0.916</td><td>0.982</td></tr></table>
 <p>Hinged pieces inside one matrix add up to a single window of the combined shape, so they give nothing new. Unfolding into a longer rectangle helps a great deal, but a wider window is exactly reaching past the height into the primes, the same ceiling as before. Within the ceiling, refolding the shape does not improve the four-moment bound either: the plain square is already about the best (0.861). The gain from 2/3 to about 0.86 comes from the finer level, not from the shape. Scripts: <code>facets/moments/hinge.py</code>, <code>facets/moments/hinge_c.py</code>.</p>
+<h2>The mapped chain, version 2, on the workstation</h2>
+<p>The fixes from the first mapped chain (reach stepped up gradually, the map records how much hearing each reach bought, the fin search restarts when it stops short), run on a 20 GB workstation with the reach capped at 10 million. Nine windows from 30,000 to 15,360,000.</p>
+<table><tr><th>Window starts at</th><th>Reach</th><th>Provable cost</th><th>Closest heard</th><th>Worst</th><th>Crowded</th></tr>
+<tr><td>30,000</td><td>2×</td><td>0.90</td><td>0.167</td><td>0.226</td><td>0.195</td></tr>
+<tr><td>120,000</td><td>8×</td><td>0.89</td><td>0.143</td><td>0.185</td><td>0.152</td></tr>
+<tr><td>480,000</td><td>8×</td><td>0.78</td><td>0.137</td><td>0.176</td><td><strong>0.142</strong></td></tr>
+<tr><td>960,000</td><td>8×</td><td>0.68</td><td><strong>0.133</strong></td><td><strong>0.163</strong></td><td>0.146</td></tr>
+<tr><td>3,840,000</td><td>2×</td><td>0.50</td><td>0.144</td><td>0.175</td><td>0.154</td></tr>
+<tr><td>7,680,000</td><td>1×</td><td>0.43</td><td>0.150</td><td>0.179</td><td>0.155</td></tr></table>
+<p>An unbroken chain to 15.36 million with every window under 1. The gradual reach removed the swings, and the hearing reached its best yet (0.133 typical, 0.163 worst, crowded zeros 0.142). Above about 2 million the memory cap forces the reach back down, and the hearing slips back even though the bound has plenty of margin: there the machine, not the mathematics, is the limit. Script: <code>mollify/mapchain2.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
