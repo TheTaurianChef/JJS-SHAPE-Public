@@ -1,0 +1,16 @@
+primes <= 30,000,000: 1,857,859; pairs with gap <= 240: 27,526,117
+  wall W = X/6    =    5,000,000: X sits at alpha = 1.116; pairs resolved past the wall   139,406; V/prediction = 0.988 (vs plain random-model h log(X/h): 0.834)
+  wall W = X/12   =    2,500,000: X sits at alpha = 1.169; pairs resolved past the wall   428,665; V/prediction = 0.997 (vs plain random-model h log(X/h): 0.834)
+  wall W = X/24   =    1,250,000: X sits at alpha = 1.226; pairs resolved past the wall 1,034,731; V/prediction = 0.998 (vs plain random-model h log(X/h): 0.826)
+  wall W = X/50   =      600,000: X sits at alpha = 1.294; pairs resolved past the wall 2,394,379; V/prediction = 1.003 (vs plain random-model h log(X/h): 0.821)
+  wall W = X/100  =      300,000: X sits at alpha = 1.365; pairs resolved past the wall 5,044,708; V/prediction = 1.002 (vs plain random-model h log(X/h): 0.810)
+  wall W = X/200  =      150,000: X sits at alpha = 1.445; pairs resolved past the wall 10,385,305; V/prediction = 0.998 (vs plain random-model h log(X/h): 0.796)
+  wall W = X/240  =      125,000: X sits at alpha = 1.467; pairs resolved past the wall 12,527,089; V/prediction = 0.997 (vs plain random-model h log(X/h): 0.792)
+  gap table (first 10 and some large):
+    gap   2:  152,891 pairs, Hardy-Littlewood    152,806, ratio 1.001
+    gap   4:  152,577 pairs, Hardy-Littlewood    152,806, ratio 0.999
+    gap   6:  304,867 pairs, Hardy-Littlewood    305,611, ratio 0.998
+    gap   8:  152,838 pairs, Hardy-Littlewood    152,806, ratio 1.000
+    gap  10:  203,602 pairs, Hardy-Littlewood    203,741, ratio 0.999
+    gap  12:  305,559 pairs, Hardy-Littlewood    305,611, ratio 1.000
+    gap  14:  183,243 pairs, Hardy-Littlewood    183,367, ratio 0.999
