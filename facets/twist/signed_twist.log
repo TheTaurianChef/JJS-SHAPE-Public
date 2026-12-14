@@ -1,0 +1,6 @@
+A = 1.0, no far-zero constraint  : share bound 0.67241; 2nd/1st eigenvalue 9.3e-10; K^ ends +0.833 / +0.833; asymmetry 0.00
+A = 1.0, with far-zero safety    : share bound 0.67241; 2nd/1st eigenvalue 1.2e-10; K^ ends +0.833 / +0.833; asymmetry 0.00
+A = 1.5, no far-zero constraint  : share bound 0.68270; 2nd/1st eigenvalue 1.0e-02; K^ ends -0.001 / -0.001; asymmetry 0.69
+A = 1.5, with far-zero safety    : share bound 0.68270; 2nd/1st eigenvalue 3.0e-03; K^ ends -0.001 / -0.001; asymmetry 0.70
+A = 2.0, no far-zero constraint  : share bound 0.68310; 2nd/1st eigenvalue 1.9e-01; K^ ends +0.001 / +0.001; asymmetry 0.36
+A = 2.0, with far-zero safety    : share bound 0.68310; 2nd/1st eigenvalue 4.1e-01; K^ ends +0.002 / +0.002; asymmetry 0.56
