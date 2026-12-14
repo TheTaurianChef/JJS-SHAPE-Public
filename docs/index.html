@@ -392,6 +392,16 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>960,000–1,920,000</td><td>0.63</td><td><strong>0.61</strong></td><td>11.94 → 12.63</td><td>100 / 100 / 100%</td><td>100%</td></tr>
 <tr><td>1,920,000–3,840,000</td><td>0.58</td><td><strong>0.56</strong></td><td>12.63 → 13.32</td><td>100 / 100 / 100%</td><td>100%</td></tr></table>
 <p>An unbroken chain from 30,000 to 3,840,000. In every window the provable mean cost, with a window as long as the height, is under 1. A zero 0.3 off the line is heard at every fresh height tested, and hearing at 0.2 off climbs to 100% as the height grows. Each window inherits fins that already nearly work, and as the room grows the cost falls and the hearing rises. Nothing hears a zero 0.1 off. This is numerical, not a proof: the room and the hearing were sampled (bottom, middle and top of each window), the bound controls the push on average over each window rather than at every height, and the chain is checked to 3.84 million. Script: <code>mollify/chain.py</code>.</p>
+<h2>The trend and the tolerance</h2>
+<p>Jason Viera Sr.: check the trend, and measure the tolerance so that we can catch the errors and interpret the pattern that creates them. 630 fresh test heights, 90 per window.</p>
+<p><b>Trend.</b> The room at the bottom of every window is exactly log(T/2π). The prime bill is not fixed: it grows slowly, roughly like log T (64.6 at 30,000 to 89.5 at 1,920,000). So the provable cost falls like about 7.3 / log(T/2π): one power of the logarithm, not two.</p>
+<table><tr><th>Window starts at</th><th>Provable cost</th><th>Cost × log(T/2π)</th><th>Median distance heard</th><th>Worst</th><th>Misses at 0.2</th><th>Median distance × log(T/2π)</th></tr>
+<tr><td>30,000</td><td>0.90</td><td>7.63</td><td>0.194</td><td>0.258</td><td>43%</td><td>1.65</td></tr>
+<tr><td>120,000</td><td>0.81</td><td>7.97</td><td>0.176</td><td>0.228</td><td>17%</td><td>1.73</td></tr>
+<tr><td>480,000</td><td>0.66</td><td>7.36</td><td>0.159</td><td>0.197</td><td>0%</td><td>1.79</td></tr>
+<tr><td>1,920,000</td><td>0.56</td><td>7.09</td><td>0.146</td><td>0.192</td><td>0%</td><td>1.85</td></tr></table>
+<p><b>Tolerance.</b> The smallest distance off the line the fins hear shrinks as the height grows, like about 1.8 / log T: roughly 0.29 of the average gap between zeros. In those units it creeps up slowly (12% over a factor of 64 in height).</p>
+<p><b>The pattern behind the misses.</b> The misses come from the moved zero's neighbourhood, not from where the test height sits. A zero whose neighbours sit closer than the average spacing is hard to hear: with its nearer neighbour 0.5 to 0.8 spacings away, 24% are missed; 0.8 to 1.2 spacings, 2%; farther, none. A zero in a crowd hides its own move off the line, because the fins see at the resolution of about one zero spacing, and a small sideways move inside a tight cluster looks like an ordinary rearrangement of the cluster. Script: <code>mollify/tolerance.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>

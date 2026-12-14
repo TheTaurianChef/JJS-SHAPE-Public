@@ -65,18 +65,18 @@ def window(state, T0):
                room_bottom_mid_top=[float(rm[i*15:(i+1)*15].min()) for i in range(3)],
                inherited=dict(cost=float(c_in), hears02_search=float(h_in)), cost=float(cost),
                hears={str(k): v for k, v in hear.items()}, seconds=round(time.time() - t0))
-    state['fins'] = W; state['history'].append(rec)          # the state changes in place: the next window sees this
+    state['fins'] = W; state['history'].append(rec); state.setdefault('all_fins', []).append(W)          # the state changes in place: the next window sees this
     return rec
 
 state = {'base': merge((tile0[:, None] + tile0[None, :]).ravel(), 0.45), 'fins': None, 'history': []}
 print(f"one state passed through every window; base tile {len(state['base'])} bumps (product of sums)", flush=True)
 T0 = 30000
-while T0 < 2_000_000:
+while T0 < 3_000_000:
     rec = window(state, T0)
     h = rec['hears']; fmt = lambda dl: "/".join(f"{h[k][dl]:.0%}" for k in h)
     print(f"window {rec['window'][0]:,}-{rec['window'][1]:,}: {rec['primes']} prime powers | handed in: cost {rec['inherited']['cost']:.2f}, "
           f"hears 0.2 {rec['inherited']['hears02_search']:.0%} | after: provable {rec['cost']:.2f}, room {rec['room']:.2f} "
           f"(bottom/mid/top {'/'.join(f'{x:.2f}' for x in rec['room_bottom_mid_top'])}) | fresh, bottom/mid/top: hears 0.2 {fmt(0.2)}, "
           f"0.3 {fmt(0.3)}, 0.1 {fmt(0.1)} | {rec['seconds']}s", flush=True)
-    json.dump(state['history'], open('chain.json', 'w'), indent=1); np.save('chain_fins.npy', state['fins'])
+    json.dump(state['history'], open('chain.json', 'w'), indent=1); np.save('chain_fins.npy', state['fins']); np.save('chain_all_fins.npy', np.array(state['all_fins']))
     T0 *= 2
