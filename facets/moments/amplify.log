@@ -1,0 +1,29 @@
+(1) amplifier weight on real characters:
+  q = 2003, L =     50, pi(L) =    15: zeta share f = 0.0075  (formula 0.0075)
+  q = 2003, L =    500, pi(L) =    95: zeta share f = 0.0475  (formula 0.0475)
+  q = 2003, L =   2000, pi(L) =   303: zeta share f = 0.1513  (formula 0.1513)
+  q = 2003, L =   5000, pi(L) =   668: zeta share f = 0.3096  (L > q: collisions)
+  q = 2003, L =  20000, pi(L) =  2261: zeta share f = 0.6573  (L > q: collisions)
+(2) array (T = 10^12), ranked: zeta-dominated settings by reach, then the rest by zeta's weight
+ rank  a(Q=T^a)  b(L=T^b)  reach alpha  zeta weight  zeta dominates  past wall for zeta
+    1     0.00     0.00        1.00   10^-0.30           True         False
+    2     0.25     0.50        1.00   10^-0.30           True         False
+    3     0.50     1.00        1.00   10^-0.30           True         False
+    4     1.00     2.00        1.00   10^-0.30           True         False
+    5     0.00     0.10        0.90   10^-0.03           True         False
+    6     0.25     0.60        0.90   10^-0.03           True         False
+    7     0.50     1.10        0.90   10^-0.03           True         False
+    8     1.00     2.10        0.90   10^-0.03           True         False
+    9     0.00     0.50        0.50   10^-0.00           True         False
+   10     0.25     1.00        0.50   10^-0.00           True         False
+   11     0.50     1.50        0.50   10^-0.00           True         False
+   12     1.00     2.50        0.50   10^-0.00           True         False
+   13     0.25     0.40        1.10   10^-1.23          False         False
+   14     0.50     0.90        1.10   10^-1.23          False         False
+   15     1.00     1.90        1.10   10^-1.23          False         False
+   16     0.25     0.25        1.25   10^-3.00          False         False
+   17     0.25     0.00        1.50   10^-6.00          False         False
+   18     0.50     0.50        1.50   10^-6.00          False         False
+   19     0.50     0.00        2.00   10^-12.00         False         False
+   20     1.00     1.00        2.00   10^-12.00         False         False
+   21     1.00     0.00        3.00   10^-24.00         False         False
