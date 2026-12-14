@@ -1,0 +1,39 @@
+A = 1.0: share 0.67241 (C = 1.32759); margin over record -0.00112
+   v = 0.020: neg. mass D =    0.0000  partner R(2v) =      1.005  penalty P =     -0.005  max share off-line at this v: any
+   v = 0.050: neg. mass D =    0.0004  partner R(2v) =      1.031  penalty P =     -0.032  max share off-line at this v: any
+   v = 0.100: neg. mass D =    0.0032  partner R(2v) =      1.129  penalty P =     -0.135  max share off-line at this v: any
+   v = 0.159: neg. mass D =    0.0136  partner R(2v) =      1.351  penalty P =     -0.378  max share off-line at this v: any
+   v = 0.250: neg. mass D =    0.0572  partner R(2v) =      2.047  penalty P =     -1.162  max share off-line at this v: any
+   v = 0.400: neg. mass D =    0.2640  partner R(2v) =      5.414  penalty P =     -4.942  max share off-line at this v: any
+   v = 0.600: neg. mass D =    1.0712  partner R(2v) =     28.454  penalty P =    -29.596  max share off-line at this v: any
+   v = 0.800: neg. mass D =    3.3795  partner R(2v) =    189.919  penalty P =   -195.678  max share off-line at this v: any
+   v = 1.000: neg. mass D =    9.9493  partner R(2v) =   1457.198  penalty P =  -1476.097  max share off-line at this v: any
+   v = 1.250: neg. mass D =   38.1070  partner R(2v) =  21018.198  penalty P = -21093.412  max share off-line at this v: any
+   v = 1.500: neg. mass D =  149.2220  partner R(2v) = 331353.830  penalty P = -331651.275  max share off-line at this v: any
+   negative mass grows like exp(5.41 v) for v >= 0.8  (Selberg density decays like exp(-1.57 v))
+A = 1.5: share 0.67819 (C = 1.32181); margin over record +0.00466
+   v = 0.020: neg. mass D =    0.0000  partner R(2v) =      1.005  penalty P =     -0.005  max share off-line at this v: any
+   v = 0.050: neg. mass D =    0.0004  partner R(2v) =      1.031  penalty P =     -0.032  max share off-line at this v: any
+   v = 0.100: neg. mass D =    0.0033  partner R(2v) =      1.128  penalty P =     -0.134  max share off-line at this v: any
+   v = 0.159: neg. mass D =    0.0140  partner R(2v) =      1.348  penalty P =     -0.376  max share off-line at this v: any
+   v = 0.250: neg. mass D =    0.0586  partner R(2v) =      2.032  penalty P =     -1.149  max share off-line at this v: any
+   v = 0.400: neg. mass D =    0.2683  partner R(2v) =      5.278  penalty P =     -4.814  max share off-line at this v: any
+   v = 0.600: neg. mass D =    1.0847  partner R(2v) =     26.246  penalty P =    -27.415  max share off-line at this v: any
+   v = 0.800: neg. mass D =    3.4270  partner R(2v) =    155.144  penalty P =   -160.998  max share off-line at this v: any
+   v = 1.000: neg. mass D =   10.1419  partner R(2v) =    907.464  penalty P =   -926.748  max share off-line at this v: any
+   v = 1.250: neg. mass D =   39.3578  partner R(2v) =   3110.225  penalty P =  -3187.941  max share off-line at this v: any
+   v = 1.500: neg. mass D =  157.7454  partner R(2v) = -294667.990  penalty P = +294353.499  max share off-line at this v: 1.58e-08
+   negative mass grows like exp(5.47 v) for v >= 0.8  (Selberg density decays like exp(-1.57 v))
+A = 2.0: share 0.68064 (C = 1.31936); margin over record +0.00711
+   v = 0.020: neg. mass D =    0.0000  partner R(2v) =      1.005  penalty P =     -0.005  max share off-line at this v: any
+   v = 0.050: neg. mass D =    0.0004  partner R(2v) =      1.029  penalty P =     -0.030  max share off-line at this v: any
+   v = 0.100: neg. mass D =    0.0032  partner R(2v) =      1.121  penalty P =     -0.127  max share off-line at this v: any
+   v = 0.159: neg. mass D =    0.0134  partner R(2v) =      1.326  penalty P =     -0.352  max share off-line at this v: any
+   v = 0.250: neg. mass D =    0.0566  partner R(2v) =      1.941  penalty P =     -1.054  max share off-line at this v: any
+   v = 0.400: neg. mass D =    0.2601  partner R(2v) =      4.494  penalty P =     -4.014  max share off-line at this v: any
+   v = 0.600: neg. mass D =    1.0558  partner R(2v) =     11.858  penalty P =    -12.970  max share off-line at this v: any
+   v = 0.800: neg. mass D =    3.4015  partner R(2v) =   -153.212  penalty P =   +147.409  max share off-line at this v: 4.82e-05
+   v = 1.000: neg. mass D =   10.5831  partner R(2v) =  -7716.889  penalty P =  +7696.722  max share off-line at this v: 9.24e-07
+   v = 1.250: neg. mass D =   46.9980  partner R(2v) = -1054653.416  penalty P = +1054560.420  max share off-line at this v: 6.74e-09
+   v = 1.500: neg. mass D =  246.4394  partner R(2v) = -276725098.838  penalty P = +276724606.959  max share off-line at this v: 2.57e-11
+   negative mass grows like exp(6.11 v) for v >= 0.8  (Selberg density decays like exp(-1.57 v))
