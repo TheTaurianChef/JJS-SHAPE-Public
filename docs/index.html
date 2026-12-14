@@ -321,6 +321,12 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>Hardy's wave, 8 terms</td><td>263, error 0.14</td><td>0.71</td><td>0.75</td><td>0 / 3% / 73%</td></tr>
 <tr><td><strong>Full Riemann–Siegel, 14 terms</strong></td><td><strong>321, error 0.00004</strong></td><td><strong>1.000</strong></td><td><strong>0.95</strong></td><td><strong>10% / 70% / 100%</strong></td></tr></table>
 <p>With the full short sum, Hardy's wave steers the heat sink perfectly, and the sink hears just as well when the wave cannot see the moved zero. The steering length problem is solved: about √T terms instead of more than T. What remains is the same final gap: the fins still move with the height in a nonlinear way, and the push being measured along them is the full prime sum, so the mean-value bound does not yet apply. As it stands this is a certificate machine that checks one height at a time, steered by a short sum. Script: <code>mollify/hardysteer.py</code>.</p>
+<h2>All heights at once</h2>
+<p>Jason Viera Sr.: measure the Hardy-steered sink over all heights at once, not one height at a time. The fins are written as a smooth function of height. The push along them then becomes a short sum (the fins' own frequencies) times the long prime sum. One mean-value inequality bounds it over the whole stretch from 1,100 to 1,400. The inequality is rigorous and uses only the sizes of the terms.</p>
+<table><tr><th>Sink</th><th>True cost</th><th>Provable cost over all heights</th></tr>
+<tr><td>Fixed four fins</td><td>0.86</td><td>12.5 (plain mean-value bound: 11.75)</td></tr>
+<tr><td><strong>Hardy-steered four fins</strong></td><td><strong>0.95</strong></td><td><strong>about 700</strong></td></tr></table>
+<p>A proof needs a number under 1. The moving fins hear, but measured all at once the motion costs far more than it saves. The fins turn about as fast as the zeros pass, which smears each of the 2,888 prime frequencies over a band about 15 wide. The primes sit as close as 0.0001 apart, so every smeared prime overlaps thousands of others, and the bound pays for all of them. It is the same wall in a new form: fins slow enough to prove things about (fixed fins, wide rings) lose the hearing. Script: <code>mollify/allheights.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
