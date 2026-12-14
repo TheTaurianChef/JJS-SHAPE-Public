@@ -314,6 +314,13 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>0.3</td><td>spinning centre</td><td>3% / 23% / 77%</td><td>about 3,000</td><td>about 12,800</td></tr>
 <tr><td>0.6</td><td>spinning centre</td><td>0 / 13% / 50%</td><td>about 1,500</td><td>about 12,600</td></tr></table>
 <p>Borrowing from the six neighbours raises the provable cost instead of lowering it: the prime frequencies make the push change quickly, and reaching the centre's worst value from the cluster pays for that speed. Sharing the cluster's fins also costs hearing. The cluster is still too short for the bound to separate the primes. Script: <code>mollify/honeycomb.py</code>.</p>
+<h2>The heat sink steered by Hardy's wave</h2>
+<p>Jason Viera Sr.: steer the fins with Hardy's wave. The Riemann–Siegel formula computes Hardy's wave with only about the square root of the height in terms (14 near height 1,250, plus a small correction), far fewer than the 698 prime powers the prime steering needed. The wave's crossings locate the zeros on the line, and the four fins are set from them.</p>
+<table><tr><th>Steering</th><th>Zeros found (true: 321)</th><th>Match to the perfect fins</th><th>True cost</th><th>Hears δ = 0.05 / 0.1 / 0.2</th></tr>
+<tr><td>Hardy's wave, 2 terms</td><td>320, error 0.2</td><td>0.61</td><td>0.64</td><td>0 / 0 / 23%</td></tr>
+<tr><td>Hardy's wave, 8 terms</td><td>263, error 0.14</td><td>0.71</td><td>0.75</td><td>0 / 3% / 73%</td></tr>
+<tr><td><strong>Full Riemann–Siegel, 14 terms</strong></td><td><strong>321, error 0.00004</strong></td><td><strong>1.000</strong></td><td><strong>0.95</strong></td><td><strong>10% / 70% / 100%</strong></td></tr></table>
+<p>With the full short sum, Hardy's wave steers the heat sink perfectly, and the sink hears just as well when the wave cannot see the moved zero. The steering length problem is solved: about √T terms instead of more than T. What remains is the same final gap: the fins still move with the height in a nonlinear way, and the push being measured along them is the full prime sum, so the mean-value bound does not yet apply. As it stands this is a certificate machine that checks one height at a time, steered by a short sum. Script: <code>mollify/hardysteer.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
