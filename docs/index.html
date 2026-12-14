@@ -229,6 +229,16 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>5</td><td>1.20</td><td>0 / 0 / 0 / 90%</td><td>never</td></tr>
 <tr><td>8</td><td>1.33</td><td>0 / 0 / 0 / 90%</td><td>never</td></tr></table>
 <p>The fan is provable with one or two blades, but those blades hear nothing closer than half a unit from the line. More blades push the cost above 1, and the blades never hear together, so the geometric-mean saving cannot be used. It is the same wall as before (fixed directions are provable but deaf), now measured for a tile. Script: <code>mollify/fan.py</code>.</p>
+<h2>A heat sink over the facet</h2>
+<p>Jason Viera Sr.'s next step: make the fan a multifaceted heat sink, like the finned block over a CPU. The fins are a fixed block of directions on the prime side; at each height the best direction inside the block is used, so the block hears a moved zero if any mix of fins hears it. The provable cost is the mean-value (Montgomery–Vaughan, Frobenius) share of the whole block, which counts every pair of fins, and it must be below 1.</p>
+<table><tr><th>Fins</th><th>Provable cost</th><th>Hears a zero moved δ = 0.1 / 0.2 / 0.3 / 0.5 off the line</th></tr>
+<tr><td>1</td><td>0.49</td><td>0 / 0 / 0 / 37%</td></tr>
+<tr><td>2</td><td>7.15</td><td>0 / 33% / 100% / 100%</td></tr>
+<tr><td>3</td><td>9.42</td><td>0 / 63% / 100% / 100%</td></tr>
+<tr><td>4</td><td>11.75</td><td>7% / 97% / 100% / 100%</td></tr>
+<tr><td>6</td><td>14.44</td><td>37% / 100% / 100% / 100%</td></tr>
+<tr><td>8</td><td>15.24</td><td>70% / 100% / 100% / 100%</td></tr></table>
+<p>The sink hears far better than the fan: eight fins hear a zero 0.2 off the line at every height tested. But the provable cost jumps above 7 as soon as there are two fins, because the bound charges for the cross terms between fins. Same trade-off, and the gap is the known one between the Frobenius bound and the true size. Script: <code>mollify/heatsink.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
