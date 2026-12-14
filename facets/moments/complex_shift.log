@@ -1,0 +1,38 @@
+A = 1.0: share 0.67241; r(0) = 1.0002; negative mass of r^ past the edge 0.0000
+   v = 0.000: min_u Re r / r(0) = -0.0000 at u = 11.01   (u = 0: 1.000)
+   v = 0.050: min_u Re r / r(0) = -0.0020 at u = 1.05   (u = 0: 1.008)
+   v = 0.100: min_u Re r / r(0) = -0.0085 at u = 1.02   (u = 0: 1.031)
+   v = 0.159: min_u Re r / r(0) = -0.0246 at u = 0.99   (u = 0: 1.080)
+   v = 0.200: min_u Re r / r(0) = -0.0429 at u = 0.96   (u = 0: 1.129)
+   v = 0.300: min_u Re r / r(0) = -0.1243 at u = 0.89   (u = 0: 1.308)
+   v = 0.500: min_u Re r / r(0) = -0.5482 at u = 0.79   (u = 0: 2.047)
+   v = 0.750: min_u Re r / r(0) = -2.2276 at u = 0.71   (u = 0: 4.512)
+   v = 1.000: min_u Re r / r(0) = -7.8950 at u = 0.67   (u = 0: 11.933)
+   v = 1.500: min_u Re r / r(0) = -97.5911 at u = 0.61   (u = 0: 116.305)
+   first v with Re r < 0 somewhere: 0.005
+/home/claude/jjs-shape/facets/moments/complex_shift.py:22: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  pr = cp.Problem(cp.Minimize(cp.trace(obj@X)), cons); pr.solve(solver=cp.CLARABEL)
+A = 1.5: share 0.67819; r(0) = 1.0000; negative mass of r^ past the edge -0.0013
+   v = 0.000: min_u Re r / r(0) = -0.0000 at u = 10.94   (u = 0: 1.000)
+   v = 0.050: min_u Re r / r(0) = -0.0021 at u = 1.04   (u = 0: 1.008)
+   v = 0.100: min_u Re r / r(0) = -0.0091 at u = 1.02   (u = 0: 1.031)
+   v = 0.159: min_u Re r / r(0) = -0.0260 at u = 0.98   (u = 0: 1.079)
+   v = 0.200: min_u Re r / r(0) = -0.0453 at u = 0.96   (u = 0: 1.128)
+   v = 0.300: min_u Re r / r(0) = -0.1296 at u = 0.89   (u = 0: 1.305)
+   v = 0.500: min_u Re r / r(0) = -0.5627 at u = 0.79   (u = 0: 2.032)
+   v = 0.750: min_u Re r / r(0) = -2.2566 at u = 0.72   (u = 0: 4.417)
+   v = 1.000: min_u Re r / r(0) = -7.8739 at u = 0.69   (u = 0: 11.381)
+   v = 1.500: min_u Re r / r(0) = -92.0537 at u = 0.67   (u = 0: 98.839)
+   first v with Re r < 0 somewhere: 0.0
+A = 2.0: share 0.68064; r(0) = 1.0000; negative mass of r^ past the edge -0.0051
+   v = 0.000: min_u Re r / r(0) = -0.0000 at u = 5.96   (u = 0: 1.000)
+   v = 0.050: min_u Re r / r(0) = -0.0023 at u = 1.04   (u = 0: 1.007)
+   v = 0.100: min_u Re r / r(0) = -0.0100 at u = 1.02   (u = 0: 1.029)
+   v = 0.159: min_u Re r / r(0) = -0.0285 at u = 0.98   (u = 0: 1.075)
+   v = 0.200: min_u Re r / r(0) = -0.0494 at u = 0.96   (u = 0: 1.121)
+   v = 0.300: min_u Re r / r(0) = -0.1405 at u = 0.90   (u = 0: 1.286)
+   v = 0.500: min_u Re r / r(0) = -0.6071 at u = 0.81   (u = 0: 1.941)
+   v = 0.750: min_u Re r / r(0) = -2.4839 at u = 0.77   (u = 0: 3.868)
+   v = 1.000: min_u Re r / r(0) = -9.2887 at u = 0.76   (u = 0: 8.072)
+   v = 1.500: min_u Re r / r(0) = -170.7720 at u = 0.77   (u = 0: -41.766)
+   first v with Re r < 0 somewhere: 0.0
