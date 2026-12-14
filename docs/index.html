@@ -428,6 +428,17 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td></td><td>2×</td><td>0.67</td><td>0.142</td><td>0.181</td><td>0.153</td><td>0.130</td><td>28%</td></tr>
 <tr><td></td><td><strong>4×</strong></td><td><strong>0.75</strong></td><td><strong>0.130</strong></td><td><strong>0.167</strong></td><td><strong>0.144</strong></td><td><strong>0.122</strong></td><td><strong>8%</strong></td></tr></table>
 <p>Reach is the first lever that moves the crowded zeros, as the span diagnosis predicted. In the higher window a reach of 4 times the height keeps the bound at 0.75, pulls the closest distance heard from 0.151 to 0.130, and cuts misses at 0.15 from 52% to 8%. The bound rises slowly with reach, so higher windows, with more margin, can afford more of it. The gain from a fixed reach factor shrinks slowly as the height grows, so this is a real improvement at the heights tested, not a way past the barrier. Script: <code>mollify/reach.py</code>.</p>
+<h2>The mapped chain</h2>
+<p>Jason Viera Sr.: map it and hand the map off to the next routine so it knows what to look for; each new window maps its own area and passes it on, so it knows the base of its beginning reach. Each window reads the previous window's map (the reach it used, its cost at each reach, scaled to the new height, the gap between neighbouring zeros below which its misses piled up, and its hearing), predicts its starting reach, tests it and the next one up, maps its own stretch on 60 fresh heights and passes the map on. Reach is capped at 4 million by memory.</p>
+<table><tr><th>Window</th><th>Reach kept</th><th>Provable cost</th><th>Closest heard</th><th>Crowded</th><th>Isolated</th></tr>
+<tr><td>30,000–60,000</td><td>1×</td><td>0.90</td><td>0.184</td><td>0.198</td><td>0.165</td></tr>
+<tr><td>60,000–120,000</td><td>32×</td><td>0.90</td><td>0.159</td><td>0.166</td><td>0.153</td></tr>
+<tr><td>120,000–240,000</td><td>2×</td><td>0.77</td><td>0.150</td><td>0.176</td><td>0.131</td></tr>
+<tr><td>240,000–480,000</td><td>16×</td><td>0.52</td><td>0.159</td><td>0.168</td><td>0.145</td></tr>
+<tr><td>480,000–960,000</td><td>8×</td><td>0.74</td><td><strong>0.143</strong></td><td><strong>0.148</strong></td><td>0.128</td></tr>
+<tr><td>960,000–1,920,000</td><td>4×</td><td>0.59</td><td>0.142</td><td>0.152</td><td>0.136</td></tr>
+<tr><td>1,920,000–3,840,000</td><td>2×</td><td>0.49</td><td>0.155</td><td>0.158</td><td>0.145</td></tr></table>
+<p>Every window stays under 1, and the hand-off works: the best windows hear crowded zeros closer than any earlier version (0.148 at 480,000). Two weaknesses showed up. The cost curve in the map is nearly flat, because the fin search spends up to its budget whatever the reach, so the predicted reach swings from window to window. And after a big jump in reach the fin search often stops well short of its budget and hears worse than it could. The next run, on a 32 GB workstation, will step the reach up gradually, record in the map how much hearing each reach bought, and restart the search when it stops short. Script: <code>mollify/mapchain.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
