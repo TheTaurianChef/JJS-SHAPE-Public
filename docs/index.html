@@ -402,6 +402,16 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>1,920,000</td><td>0.56</td><td>7.09</td><td>0.146</td><td>0.192</td><td>0%</td><td>1.85</td></tr></table>
 <p><b>Tolerance.</b> The smallest distance off the line the fins hear shrinks as the height grows, like about 1.8 / log T: roughly 0.29 of the average gap between zeros. In those units it creeps up slowly (12% over a factor of 64 in height).</p>
 <p><b>The pattern behind the misses.</b> The misses come from the moved zero's neighbourhood, not from where the test height sits. A zero whose neighbours sit closer than the average spacing is hard to hear: with its nearer neighbour 0.5 to 0.8 spacings away, 24% are missed; 0.8 to 1.2 spacings, 2%; farther, none. A zero in a crowd hides its own move off the line, because the fins see at the resolution of about one zero spacing, and a small sideways move inside a tight cluster looks like an ordinary rearrangement of the cluster. Script: <code>mollify/tolerance.py</code>.</p>
+<h2>Going after the crowded zeros</h2>
+<p>Two remedies for the zeros that hide in crowds: a fifth fin searched with extra weight on crowded heights, and a finer tile built from the product of three sums (more bumps, same reach, so no extra cost from close primes). A fin switched on only in clusters would still be paid for over the whole window, because the bound averages over every height, so the fifth fin is simply part of the block. Distances are the closest heard off the line, typical value, on 60 fresh heights per window.</p>
+<table><tr><th>Window</th><th>Setup</th><th>Provable cost</th><th>Closest heard</th><th>Crowded</th><th>Isolated</th></tr>
+<tr><td>120,000–240,000</td><td>Chain fins</td><td>0.81</td><td>0.175</td><td>0.190</td><td>0.151</td></tr>
+<tr><td></td><td>Fifth fin</td><td>0.82</td><td>0.168</td><td>0.187</td><td>0.144</td></tr>
+<tr><td></td><td>Three-sum tile</td><td>0.90</td><td>0.156</td><td>0.177</td><td>0.137</td></tr>
+<tr><td>960,000–1,920,000</td><td>Chain fins</td><td>0.61</td><td>0.151</td><td>0.163</td><td>0.136</td></tr>
+<tr><td></td><td>Fifth fin</td><td>0.83</td><td>0.147</td><td>0.160</td><td>0.131</td></tr>
+<tr><td></td><td>Three-sum tile</td><td>0.78</td><td>0.155</td><td>0.163</td><td>0.142</td></tr></table>
+<p>Neither remedy fixes the crowded zeros: the fifth fin gains about 0.005, the finer tile about 0.02 lower down and nothing higher up, and both use up bound margin. The gap between crowded and isolated zeros stays the same within each window whatever the setup (it shrinks with height on its own). The reason: how finely the tile sees is set by its span, not by how many bumps or fins it has. The ceiling caps the span at about the logarithm of the height, which corresponds to about one zero spacing. Seeing inside a cluster needs a longer span, which means reaching into primes past the height: the same large-values barrier, now as a limit on resolution. Script: <code>mollify/cluster.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
