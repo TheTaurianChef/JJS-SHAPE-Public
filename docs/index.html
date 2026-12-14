@@ -371,6 +371,16 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>100,000</td><td>grown ×1.83</td><td>353,929</td><td>4.71</td><td>1.01</td><td>100%</td></tr>
 <tr><td>300,000</td><td>grown ×2.04</td><td>1,470,181</td><td>5.80</td><td><strong>0.86</strong></td><td>100%</td></tr></table>
 <p>Growing the tile brings the hearing back completely, and with an unlimited window the cost falls with height and crosses 1 near 300,000. With the window actually available (about as long as the height) the cost is 4 to 6. The grown tile reaches prime powers far past the height (about 23 million at 300,000), and a window only tells them apart when it is about that long: the large-values barrier in its plainest form. Script: <code>mollify/growtile.py</code>.</p>
+<h2>The accelerated scaler: product of its sums</h2>
+<p>Jason Viera Sr.: use an accelerated scaler when the tile starts to get bigger than it can grow, and use the product of its sums. The tile grows with the zero spacing until its reach into the primes hits the height (the ceiling: past it, a window as long as the height cannot tell the primes apart). Past the ceiling it grows by the product of its sums: the tile multiplied by itself puts bumps at every pairwise sum of positions, squeezed back under the ceiling. More bumps, same reach. The predicted difference is what the close primes cost: the bound with a window as long as the height minus the bound with an unlimited window.</p>
+<table><tr><th>Height</th><th>Tile</th><th>Provable cost, window = height</th><th>Predicted difference</th><th>Hears δ = 0.2 / 0.3</th></tr>
+<tr><td>30,000</td><td>full growth (past ceiling)</td><td>3.61</td><td>2.52</td><td>98% / 100%</td></tr>
+<tr><td>30,000</td><td>product of sums</td><td>1.13</td><td>0.10</td><td>82% / 100%</td></tr>
+<tr><td>100,000</td><td>product of sums</td><td><strong>0.78</strong></td><td>0.06</td><td>35% / 100%</td></tr>
+<tr><td>300,000</td><td>full growth (past ceiling)</td><td>5.63</td><td>4.79</td><td>100% / 100%</td></tr>
+<tr><td>300,000</td><td>product of sums</td><td><strong>0.80</strong></td><td>0.07</td><td>95% / 100%</td></tr>
+<tr><td>1,000,000</td><td>product of sums</td><td><strong>0.75</strong></td><td>0.05</td><td>75% / 100%</td></tr></table>
+<p>Capping the reach at the height all but removes the predicted difference, and the product of sums buys back hearing without raising the reach. From 100,000 to 1,000,000 the provable mean cost with a window as long as the height is under 1 (0.75 to 0.80), and a zero 0.3 off the line is heard at 95 to 100% of the heights tested, at both the bottom and the top of each window. A zero 0.2 off is heard unevenly (25 to 95%). This is numerical, not a proof: the bound controls the push on average over the window, the room was checked at the bottom and top of each window rather than throughout, and the hearing reaches about 0.3 off the line. Scripts: <code>mollify/accelgrow.py</code>, <code>mollify/accelgrow2.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
