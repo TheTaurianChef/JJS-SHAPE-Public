@@ -306,6 +306,14 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>5.9</td><td>0.59</td><td>0.52</td><td>408</td><td>0 / 0 / 37%</td></tr>
 <tr><td>29.7</td><td>0.55</td><td>0.42</td><td>90</td><td>0 / 0 / 50%</td></tr></table>
 <p>Thin rings keep almost all the hearing and stay under 1 in truth. But over a short stretch of height the mean-value bound cannot tell nearby prime frequencies apart, a kind of uncertainty principle, so the provable cost of a thin ring explodes. Wide rings are cheaper to prove but deaf. The same trade-off, now measured as ring width. Script: <code>mollify/rings.py</code>.</p>
+<h2>One ring in the centre, six around it</h2>
+<p>Jason Viera Sr.: one ring in the centre with six rings around it, all spinning. Along the height line, a thin centre ring does the hearing, with three neighbour rings on each side; every ring's fins are re-set from the primes. The neighbours lend their wider view: the centre's fins are bounded over the whole seven-ring cluster, and the worst value inside the centre is reached from there by a Sobolev step, which also pays for how fast the push changes. Provable costs below are divided by the room; below 1 is what a proof needs.</p>
+<table><tr><th>Ring width</th><th>Version</th><th>Hears δ = 0.05 / 0.1 / 0.2</th><th>Provable, thin ring alone</th><th>Provable, centre borrowing from the cluster</th></tr>
+<tr><td>0.12</td><td>spinning centre</td><td>3% / 40% / 100%</td><td>about 7,500</td><td>about 13,600</td></tr>
+<tr><td>0.12</td><td>shared fins</td><td>0 / 30% / 97%</td><td>about 7,800</td><td>about 14,000</td></tr>
+<tr><td>0.3</td><td>spinning centre</td><td>3% / 23% / 77%</td><td>about 3,000</td><td>about 12,800</td></tr>
+<tr><td>0.6</td><td>spinning centre</td><td>0 / 13% / 50%</td><td>about 1,500</td><td>about 12,600</td></tr></table>
+<p>Borrowing from the six neighbours raises the provable cost instead of lowering it: the prime frequencies make the push change quickly, and reaching the centre's worst value from the cluster pays for that speed. Sharing the cluster's fins also costs hearing. The cluster is still too short for the bound to separate the primes. Script: <code>mollify/honeycomb.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
