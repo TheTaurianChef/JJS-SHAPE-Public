@@ -1,0 +1,37 @@
+exact-value checks (expected: int K^2 = 1, int K^4 = 2/3, cyclic = 1, K^2K^2K^2 = 1/2, all-different = 0, m2 = 4/3, m3 = 2):
+  int_K2               1.000000
+  int_K4               0.666667
+  int3_cyclic          0.997476
+  int3_K2K2K2          0.500000
+  int3_all_different   0.000008
+  m2                   1.333333
+  m3                   2.000008
+dual form of the degree-3 bound (adversary average; must be <= 2/3):
+  certificate [2.0, -1.0, 0.0]: bound 0.6667 = (2/3) x 1.0000 - (1/6) x 0.0000
+  certificate [1.9908, -0.9862, -0.0046]: bound 0.6667 = (2/3) x 1.0000 - (1/6) x -0.0000
+re-sampling the long-run moments (CUE, 24 x 1,500):
+  CUE sample 1/24: m2 1.3284 m3 1.9865 m4 3.2241
+  CUE sample 2/24: m2 1.3261 m3 1.9723 m4 3.1709
+  CUE sample 3/24: m2 1.3225 m3 1.9584 m4 3.1305
+  CUE sample 4/24: m2 1.3238 m3 1.9691 m4 3.1740
+  CUE sample 5/24: m2 1.3378 m3 2.0130 m4 3.2762
+  CUE sample 6/24: m2 1.3400 m3 2.0178 m4 3.2826
+  CUE sample 7/24: m2 1.3311 m3 1.9931 m4 3.2328
+  CUE sample 8/24: m2 1.3313 m3 1.9915 m4 3.2257
+  CUE sample 9/24: m2 1.3303 m3 1.9877 m4 3.2080
+  CUE sample 10/24: m2 1.3201 m3 1.9572 m4 3.1413
+  CUE sample 11/24: m2 1.3449 m3 2.0338 m4 3.3261
+  CUE sample 12/24: m2 1.3417 m3 2.0324 m4 3.3498
+  CUE sample 13/24: m2 1.3262 m3 1.9748 m4 3.1860
+  CUE sample 14/24: m2 1.3345 m3 2.0022 m4 3.2557
+  CUE sample 15/24: m2 1.3321 m3 1.9952 m4 3.2336
+  CUE sample 16/24: m2 1.3390 m3 2.0203 m4 3.3042
+  CUE sample 17/24: m2 1.3120 m3 1.9317 m4 3.0793
+  CUE sample 18/24: m2 1.3411 m3 2.0244 m4 3.3084
+  CUE sample 19/24: m2 1.3345 m3 2.0058 m4 3.2701
+  CUE sample 20/24: m2 1.3415 m3 2.0262 m4 3.3112
+  CUE sample 21/24: m2 1.3386 m3 2.0296 m4 3.3525
+  CUE sample 22/24: m2 1.3494 m3 2.0534 m4 3.3926
+  CUE sample 23/24: m2 1.3383 m3 2.0162 m4 3.2929
+  CUE sample 24/24: m2 1.3266 m3 1.9788 m4 3.1941
+  m2 1.3330 +- 0.0018 (exact 4/3), m3 1.9988 +- 0.0060 (exact 2), m4 3.2468 +- 0.0158 (adversary 10/3 = 3.3333)
