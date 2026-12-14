@@ -448,6 +448,15 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>True zeros near 1,000,000</td><td>0.688</td><td>0.873</td></tr>
 <tr><td>Contrast: independent random points</td><td>0.011</td><td>0.619</td></tr></table>
 <p>The gain survives as the height grows: about 0.86 in the long run against two thirds, and the true zeros move toward that value. It comes from the zeros repelling each other. This is the potential, not a theorem: the third and fourth moments still have to be computed from the primes alone (3- and 4-point correlations of the zeros, where known results are more limited), and the key inequality has to be extended to four moments while still handling zeros off the line and repeated zeros. Scripts: <code>facets/moments/potential.py</code>, <code>facets/moments/longrun.py</code>.</p>
+<h2>Hinged windows</h2>
+<p>Jason Viera Sr.: their window has no hinges. Imagine a square that unfolds into a rectangle, refolds into an L and back into a square, keeping its area while changing shape to lower the cost. Three tests in the long-run model:</p>
+<table><tr><th>Test</th><th>Size R (lower is better)</th><th>Bound, 2 moments</th><th>Bound, 4 moments</th></tr>
+<tr><td>Two foldings hinged in one matrix</td><td>1.401</td><td>0.599</td><td>0.839</td></tr>
+<tr><td>One window of the same combined shape</td><td>1.401</td><td>0.599</td><td>0.839</td></tr>
+<tr><td>Square window, width 1 (the ceiling)</td><td>1.330</td><td>0.670</td><td>0.861</td></tr>
+<tr><td>Unfolded to width 1.5</td><td>1.146</td><td>0.854</td><td>0.959</td></tr>
+<tr><td>Unfolded to width 2</td><td>1.084</td><td>0.916</td><td>0.982</td></tr></table>
+<p>Hinged pieces inside one matrix add up to a single window of the combined shape, so they give nothing new. Unfolding into a longer rectangle helps a great deal, but a wider window is exactly reaching past the height into the primes, the same ceiling as before. Within the ceiling, refolding the shape does not improve the four-moment bound either: the plain square is already about the best (0.861). The gain from 2/3 to about 0.86 comes from the finer level, not from the shape. Scripts: <code>facets/moments/hinge.py</code>, <code>facets/moments/hinge_c.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>

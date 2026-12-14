@@ -37,25 +37,26 @@ def cue(n, rng):
     Q, R = np.linalg.qr(Z); Q = Q*(np.diag(R)/np.abs(np.diag(R)))[None, :]
     th = np.sort(np.angle(np.linalg.eigvals(Q))) % (2*np.pi); return np.sort(th)*n/(2*np.pi)
 
-rng = np.random.default_rng(1); out = []
-for name, psi in WINDOWS.items():
-    kap = kappa_fn(psi); rows = {}
-    ms = []; mx = 0
-    for _ in range(4):
-        m, lmx = moments(cue(2000, rng), kap, period=2000.0); ms.append(m); mx = max(mx, lmx)
-    rows['long run (GUE statistics, 4 samples of 2,000)'] = (np.mean(ms, 0).tolist(), mx, np.std(ms, 0).tolist())
-    for T in (5000.0, 100000.0, 1000000.0):
-        span = 2400.0*2*math.pi/math.log(T/(2*math.pi))
-        gz = zeros_from_Z(T, T + span); x = (gz/(2*math.pi))*np.log(gz/(2*math.pi*math.e))      # unfolded: N(t) ~ smooth count
-        m, lmx = moments(x - x[0], kap); rows[f'true zeros near {T:,.0f} ({len(gz)} zeros)'] = (m, lmx, None)
-    pm = []
-    for _ in range(4):
-        x = np.sort(rng.uniform(0, 2000, 2000)); m, lmx = moments(x, kap, period=2000.0); pm.append(m); mx = max(mx, lmx)
-    rows['contrast: independent (Poisson) points'] = (np.mean(pm, 0).tolist(), mx, None)
-    print(f"window: {name}", flush=True)
-    for lab, (m, lmx, sd) in rows.items():
-        b2 = 2*m[0] - m[1]; b4, g = best_poly(m, 4, max(3.0, 1.05*lmx))
-        out.append(dict(window=name, case=lab, m=m, sd=sd, lam_max=lmx, bound2=b2, bound4=b4, g4=list(map(float, g))))
-        print(f"  {lab:48s} ||G||^2/N {m[1]:.3f}, tr G^3/N {m[2]:.3f}, tr G^4/N {m[3]:.3f} | bound 2 moments {b2:.3f}, "
-              f"4 moments {b4:.3f}", flush=True)
-json.dump(out, open('longrun.json', 'w'), indent=1)
+if __name__ == "__main__":
+    rng = np.random.default_rng(1); out = []
+    for name, psi in WINDOWS.items():
+        kap = kappa_fn(psi); rows = {}
+        ms = []; mx = 0
+        for _ in range(4):
+            m, lmx = moments(cue(2000, rng), kap, period=2000.0); ms.append(m); mx = max(mx, lmx)
+        rows['long run (GUE statistics, 4 samples of 2,000)'] = (np.mean(ms, 0).tolist(), mx, np.std(ms, 0).tolist())
+        for T in (5000.0, 100000.0, 1000000.0):
+            span = 2400.0*2*math.pi/math.log(T/(2*math.pi))
+            gz = zeros_from_Z(T, T + span); x = (gz/(2*math.pi))*np.log(gz/(2*math.pi*math.e))      # unfolded: N(t) ~ smooth count
+            m, lmx = moments(x - x[0], kap); rows[f'true zeros near {T:,.0f} ({len(gz)} zeros)'] = (m, lmx, None)
+        pm = []
+        for _ in range(4):
+            x = np.sort(rng.uniform(0, 2000, 2000)); m, lmx = moments(x, kap, period=2000.0); pm.append(m); mx = max(mx, lmx)
+        rows['contrast: independent (Poisson) points'] = (np.mean(pm, 0).tolist(), mx, None)
+        print(f"window: {name}", flush=True)
+        for lab, (m, lmx, sd) in rows.items():
+            b2 = 2*m[0] - m[1]; b4, g = best_poly(m, 4, max(3.0, 1.05*lmx))
+            out.append(dict(window=name, case=lab, m=m, sd=sd, lam_max=lmx, bound2=b2, bound4=b4, g4=list(map(float, g))))
+            print(f"  {lab:48s} ||G||^2/N {m[1]:.3f}, tr G^3/N {m[2]:.3f}, tr G^4/N {m[3]:.3f} | bound 2 moments {b2:.3f}, "
+                  f"4 moments {b4:.3f}", flush=True)
+    json.dump(out, open('longrun.json', 'w'), indent=1)
