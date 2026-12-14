@@ -355,6 +355,14 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td><strong>Medium push</strong></td><td><strong>1.76</strong></td><td><strong>0.77</strong></td><td><strong>98 / 95 / 90 / 90 / 88 / 75%</strong></td></tr>
 <tr><td>Strong push</td><td>1.91</td><td>0.83</td><td>100 / 98 / 92 / 95 / 88 / 75%</td></tr></table>
 <p>The longer window cuts the wall from about 12 to about 2, the biggest single move so far, and fins that hear better than the old ones everywhere cost 1.76. It is still above 1. Most of what remains is the bound counting each fin-pair entry separately: the true worst-direction cost of the same fins is 0.77. Caveats: a window of 30,000 only fits at heights of about 30,000 and up, where the room has not yet been checked, and a mean below 1 bounds the push on average, not at every height. Scripts: <code>mollify/longwindow.py</code>, <code>mollify/lowbound3.py</code>.</p>
+<h2>The room high up</h2>
+<p>Jason Viera Sr.: check the room where the long window fits. A window of 30,000 needs heights of 30,000 and up. Zeros there come from Hardy's wave, and the counts match the Riemann–von Mangoldt formula (527 found against 526.1 expected at 30,000; 668 against 668.8 at 300,000).</p>
+<table><tr><th>Heights</th><th>Room</th><th>Provable cost, long-window fins (window 30,000)</th><th>Hears δ = 0.2 / 0.3</th></tr>
+<tr><td>1,100–1,400</td><td>5.16</td><td>1.76</td><td>95% / 100%</td></tr>
+<tr><td>30,000–30,300</td><td>8.47</td><td><strong>0.65</strong></td><td>5% / 100%</td></tr>
+<tr><td>100,000–100,300</td><td>9.68</td><td><strong>0.50</strong></td><td>5% / 98%</td></tr>
+<tr><td>300,000–300,300</td><td>10.77</td><td><strong>0.40</strong></td><td>0 / 78%</td></tr></table>
+<p>The room grows with height while the prime bill of a fixed tile does not change, so with a window of 30,000 the provable mean cost drops below 1 from height 30,000 on. The catch is the same trade-off again: the growing room also drowns the planted zero. The fins still hear a zero 0.3 off the line at every height tested near 30,000 and 100,000, but a zero 0.2 off only rarely, and by 300,000 even 0.3 off is heard about three times in four. This bounds the push on average over the window, not at every height. Script: <code>mollify/roomhigh.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
