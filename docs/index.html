@@ -283,6 +283,16 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>0.1 to 1</td><td>about 0.48</td><td>0 / 0 / about 25%</td></tr>
 <tr><td>Fins that follow the weakest directions at each height</td><td>0.95</td><td><strong>10% / 67% / 100%</strong></td></tr></table>
 <p>A steady spin lowers the cost but the sink stops hearing: the same trade-off. A spin that moves with the height in the right way, following the weakest directions, hears a zero 0.1 off the line at two thirds of heights and 0.05 off at 10%, still under 1. But following the weakest directions needs to know where the nearby zeros are, so that spin does not yet come from the primes alone. Script: <code>mollify/spinsink.py</code>.</p>
+<h2>The heat sink steered by the primes</h2>
+<p>Jason Viera Sr.: "Build it." The spinning heat sink that follows the weakest directions heard best, but seemed to need the zeros. It does not: the facet's form is a smooth background with no zeros in it plus a sum over prime powers (the explicit formula). So at each height the four fins can be set from the primes alone, using prime powers up to a cutoff.</p>
+<table><tr><th>Prime powers up to</th><th>How many</th><th>Match to the ideal fins</th><th>True cost</th><th>Hears δ = 0.05 / 0.1 / 0.2</th></tr>
+<tr><td>4</td><td>3</td><td>0.63</td><td>0.57</td><td>0 / 0 / 27%</td></tr>
+<tr><td>33</td><td>18</td><td>0.79</td><td>0.76</td><td>0 / 0 / 53%</td></tr>
+<tr><td>245</td><td>68</td><td>0.95</td><td>0.86</td><td>0 / 7% / 93%</td></tr>
+<tr><td>665</td><td>143</td><td>0.98</td><td>0.90</td><td>0 / 30% / 97%</td></tr>
+<tr><td>1,808</td><td>308</td><td>0.99</td><td>0.93</td><td>3% / 43% / 100%</td></tr>
+<tr><td><strong>4,915</strong></td><td><strong>698</strong></td><td><strong>1.00</strong></td><td><strong>0.95</strong></td><td><strong>10% / 67% / 100%</strong></td></tr></table>
+<p>With prime powers up to about 4,900 the primes steer the spin perfectly, with no zero known in advance, at true cost 0.95. Two catches remain. The steering sum has to run past the height (about height<sup>1.2</sup> near 1,250), which is the large-values range again. And the fins now depend on the primes in a nonlinear way, so the mean-value bound does not apply to them as it stands; a provable version needs a new bound for this steered object. Script: <code>mollify/steer.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
