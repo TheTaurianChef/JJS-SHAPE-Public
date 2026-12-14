@@ -296,6 +296,16 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <h2>The barbershop pole</h2>
 <p>Jason Viera Sr.'s question: does the perfect, prime-steered heat sink move like a barbershop pole, a steady spiral that repeats with the average spacing of the zeros (1.19 near height 1,250)? If it did, a steady spiral using fixed frequencies, which the mean-value bound can handle, could replace the steering.</p>
 <p>It does not repeat. Comparing the sink's fins at heights T and T + τ (1 = the same, about 0.5 = unrelated): τ = 0.3 gives 0.77, but by half a zero spacing it is down to 0.49 and it never comes back, at one, two, five or ten spacings (0.45 to 0.52). A barber-pole sink, the perfect motion averaged over one turn and repeated, matches it only about half the time (0.52 to 0.55), costs 0.42 to 0.47, and hears a zero 0.2 off the line at only 13 to 33% of heights and nothing at 0.1. The zeros are not evenly spaced, so the perfect spin is steered by their irregular spacing itself, and a regular spiral loses the hearing. Script: <code>mollify/barberpole.py</code>.</p>
+<h2>Rings instead of a spiral</h2>
+<p>Jason Viera Sr.: "Use rings instead." The heights are cut into rings. Inside each ring the four fins are held fixed, the kind of object the mean-value bound can handle, and at each new ring they are re-set from the primes. The average gap between zeros here is 1.19.</p>
+<table><tr><th>Ring width</th><th>Match to the perfect spin</th><th>True cost</th><th>Provable cost of one ring</th><th>Hears δ = 0.05 / 0.1 / 0.2</th></tr>
+<tr><td>0.12</td><td>0.99</td><td>0.94</td><td>about 9,000</td><td>3% / 43% / 100%</td></tr>
+<tr><td>0.30</td><td>0.97</td><td>0.85</td><td>about 3,600</td><td>3% / 30% / 83%</td></tr>
+<tr><td>0.59</td><td>0.92</td><td>0.70</td><td>about 2,000</td><td>0 / 3% / 50%</td></tr>
+<tr><td>1.19</td><td>0.76</td><td>0.57</td><td>694</td><td>0 / 0 / 23%</td></tr>
+<tr><td>5.9</td><td>0.59</td><td>0.52</td><td>408</td><td>0 / 0 / 37%</td></tr>
+<tr><td>29.7</td><td>0.55</td><td>0.42</td><td>90</td><td>0 / 0 / 50%</td></tr></table>
+<p>Thin rings keep almost all the hearing and stay under 1 in truth. But over a short stretch of height the mean-value bound cannot tell nearby prime frequencies apart, a kind of uncertainty principle, so the provable cost of a thin ring explodes. Wide rings are cheaper to prove but deaf. The same trade-off, now measured as ring width. Script: <code>mollify/rings.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
