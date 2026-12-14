@@ -476,6 +476,13 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>128,000–256,000</td><td>209,992</td><td>0.577</td><td>0.803</td></tr>
 <tr><td><strong>Whole run</strong></td><td><strong>391,095</strong></td><td><strong>0.569</strong></td><td><strong>0.797</strong></td></tr></table>
 <p>Over 391,095 zeros the four-moment count guarantees about 0.80 against about 0.57 for the two-moment count, and both climb tile by tile toward their long-run values (two thirds and about 0.86). The four-moment lead holds in every tile. These are the zero-side values; a theorem still needs the third and fourth moments from the primes. Script: <code>facets/moments/tiles_run.py</code>.</p>
+<h2>Which higher moments can the primes reach?</h2>
+<p>Jason Viera Sr.: get the third and fourth moments from the primes. Each moment is a pattern among the zeros (the k-th moment looks at k zeros at a time), and the primes can only supply such patterns when their frequencies stay within a fixed budget. For the full window the second and third moments land exactly at that budget, the same boundary the two-thirds proof already uses, while the fourth moment needs twice the budget. So the third moment is the one within reach.</p>
+<table><tr><th>Case</th><th>2 moments</th><th>3 moments</th><th>4 moments</th></tr>
+<tr><td>Long run</td><td>0.671</td><td><strong>0.798</strong></td><td>0.863</td></tr>
+<tr><td>True zeros near 1,000,000</td><td>0.688</td><td><strong>0.817</strong></td><td>0.873</td></tr>
+<tr><td>Window narrowed to stay strictly inside the budget (width 0.9)</td><td>0.592</td><td><strong>0.752</strong></td><td>–</td></tr></table>
+<p>The three-moment bound stays well above two thirds even with a narrower window and a generous cap on the largest eigenvalue (0.73 to 0.80). Still open: the prime-side calculation of the third moment itself, without assuming RH, and a three-moment version of the key inequality that handles zeros off the line and repeated zeros. Script: <code>facets/moments/reach_k.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
