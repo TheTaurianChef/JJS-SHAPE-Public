@@ -467,6 +467,15 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>3,840,000</td><td>2×</td><td>0.50</td><td>0.144</td><td>0.175</td><td>0.154</td></tr>
 <tr><td>7,680,000</td><td>1×</td><td>0.43</td><td>0.150</td><td>0.179</td><td>0.155</td></tr></table>
 <p>An unbroken chain to 15.36 million with every window under 1. The gradual reach removed the swings, and the hearing reached its best yet (0.133 typical, 0.163 worst, crowded zeros 0.142). Above about 2 million the memory cap forces the reach back down, and the hearing slips back even though the bound has plenty of margin: there the machine, not the mathematics, is the limit. Script: <code>mollify/mapchain2.py</code>.</p>
+<h2>Tiling the rank count over the whole run</h2>
+<p>Jason Viera Sr.: take the windows and tile them so they cover the entire run. Tiles [T, 2T] run back to back from 1,000 to 256,000. In each, the two-thirds matrix is built from the true zeros and both levels count the share of zeros guaranteed simple and on the line; the counts add up across tiles.</p>
+<table><tr><th>Tile</th><th>Zeros</th><th>2 moments (theirs)</th><th>4 moments (ours)</th></tr>
+<tr><td>1,000–2,000</td><td>868</td><td>0.448</td><td>0.729</td></tr>
+<tr><td>8,000–16,000</td><td>9,595</td><td>0.533</td><td>0.775</td></tr>
+<tr><td>64,000–128,000</td><td>97,935</td><td>0.569</td><td>0.797</td></tr>
+<tr><td>128,000–256,000</td><td>209,992</td><td>0.577</td><td>0.803</td></tr>
+<tr><td><strong>Whole run</strong></td><td><strong>391,095</strong></td><td><strong>0.569</strong></td><td><strong>0.797</strong></td></tr></table>
+<p>Over 391,095 zeros the four-moment count guarantees about 0.80 against about 0.57 for the two-moment count, and both climb tile by tile toward their long-run values (two thirds and about 0.86). The four-moment lead holds in every tile. These are the zero-side values; a theorem still needs the third and fourth moments from the primes. Script: <code>facets/moments/tiles_run.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>

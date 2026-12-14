@@ -40,23 +40,24 @@ def best_poly(m, deg, xmax):
     r = so.linprog(-np.array(m[:deg]), A_ub=A, b_ub=np.ones(len(xs)), bounds=bounds, method='highs')
     return -r.fun if r.success else np.nan, r.x
 
-out = []
-for T in (2000.0, 5000.0):
-    L = math.log(T/(2*math.pi)); d = int(L*T/(2*math.pi)); alpha = T + 2*math.pi*np.arange(d)/L
-    gz = zeros_from_Z(T - math.sqrt(T) - 5, 2*T + math.sqrt(T) + 5); gz = gz[(gz >= T - math.sqrt(T)) & (gz < 2*T + math.sqrt(T))]
-    N = int(np.sum((gz >= T) & (gz < 2*T)))
-    for name, psi in WINDOWS.items():
-        ph, a = make_phihat(L, psi)
-        V = ph(gz[:, None] - alpha[None, :])                    # zeros x d
-        G = (V.T @ V)/(a*L*L)
-        lam = np.linalg.eigvalsh(G); m = [float(np.sum(lam**k)/N) for k in range(1, 5)]
-        rank_true = int(np.sum(lam > 1e-6*lam.max()))
-        b2 = 2*m[0] - m[1]; b4, c4 = best_poly(m, 4, max(3.0, lam.max()*1.05))
-        rec = dict(T=T, window=name, L=L, d=d, N=N, zeros_used=len(gz), m=m, R_measured=m[1], R_exact=R_exact(psi),
-                   rank_true_over_N=rank_true/N, bound_deg2=b2, bound_deg4=float(b4), g4=list(map(float, c4)),
-                   lam_max=float(lam.max()), share_lam_gt_1p5=float(np.mean(lam[lam > 1e-6] > 1.5)))
-        out.append(rec)
-        print(f"T={T:.0f} {name:18s} d={d} N={N} | tr G/N {m[0]:.3f}, ||G||^2/N {m[1]:.3f} (R = {rec['R_exact']:.3f}), "
-              f"tr G^3/N {m[2]:.3f}, tr G^4/N {m[3]:.3f} | rank/N truth {rank_true/N:.3f} | bound from 2 moments {b2:.3f}, "
-              f"from 4 moments {b4:.3f} | largest eigenvalue {lam.max():.2f}", flush=True)
-json.dump(out, open('potential.json', 'w'), indent=1)
+if __name__ == "__main__":
+    out = []
+    for T in (2000.0, 5000.0):
+        L = math.log(T/(2*math.pi)); d = int(L*T/(2*math.pi)); alpha = T + 2*math.pi*np.arange(d)/L
+        gz = zeros_from_Z(T - math.sqrt(T) - 5, 2*T + math.sqrt(T) + 5); gz = gz[(gz >= T - math.sqrt(T)) & (gz < 2*T + math.sqrt(T))]
+        N = int(np.sum((gz >= T) & (gz < 2*T)))
+        for name, psi in WINDOWS.items():
+            ph, a = make_phihat(L, psi)
+            V = ph(gz[:, None] - alpha[None, :])                    # zeros x d
+            G = (V.T @ V)/(a*L*L)
+            lam = np.linalg.eigvalsh(G); m = [float(np.sum(lam**k)/N) for k in range(1, 5)]
+            rank_true = int(np.sum(lam > 1e-6*lam.max()))
+            b2 = 2*m[0] - m[1]; b4, c4 = best_poly(m, 4, max(3.0, lam.max()*1.05))
+            rec = dict(T=T, window=name, L=L, d=d, N=N, zeros_used=len(gz), m=m, R_measured=m[1], R_exact=R_exact(psi),
+                       rank_true_over_N=rank_true/N, bound_deg2=b2, bound_deg4=float(b4), g4=list(map(float, c4)),
+                       lam_max=float(lam.max()), share_lam_gt_1p5=float(np.mean(lam[lam > 1e-6] > 1.5)))
+            out.append(rec)
+            print(f"T={T:.0f} {name:18s} d={d} N={N} | tr G/N {m[0]:.3f}, ||G||^2/N {m[1]:.3f} (R = {rec['R_exact']:.3f}), "
+                  f"tr G^3/N {m[2]:.3f}, tr G^4/N {m[3]:.3f} | rank/N truth {rank_true/N:.3f} | bound from 2 moments {b2:.3f}, "
+                  f"from 4 moments {b4:.3f} | largest eigenvalue {lam.max():.2f}", flush=True)
+    json.dump(out, open('potential.json', 'w'), indent=1)
