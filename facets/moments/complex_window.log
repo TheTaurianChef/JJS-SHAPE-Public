@@ -1,0 +1,5 @@
+  Gabor, real Gaussian                    min transform / max = -1.18e-16
+  Gabor, chirped Gaussian e^{i 2 x^2}     min transform / max = -1.42e-16
+  Gabor, complex two-bump                 min transform / max = -1.19e-16
+  Gabor, odd complex                      min transform / max = -1.63e-16
+  random smooth complex families (20), most negative min/max = +2.05e-09

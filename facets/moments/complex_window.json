@@ -1,0 +1,7 @@
+{
+ "real Gaussian": -1.1817517818614144e-16,
+ "chirped Gaussian e^{i 2 x^2}": -1.4180379952018937e-16,
+ "complex two-bump": -1.1865862407239144e-16,
+ "odd complex": -1.633137509726824e-16,
+ "random complex families (20), worst": 2.0488244287394264e-09
+}
