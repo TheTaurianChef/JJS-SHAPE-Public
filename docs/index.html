@@ -343,6 +343,18 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>New fins, medium push</td><td>10.40</td><td>98 / 95 / 92 / 90 / 85 / 80%</td></tr>
 <tr><td>New fins, strong push</td><td>11.58</td><td>100 / 98 / 95 / 95 / 90 / 78%</td></tr></table>
 <p>The drop to 4.23 was mostly fitted to the search heights. Fins that hear as well as the old ones cost 8.4, about 30% less; fins that hear better everywhere cost 10.4 to 11.6. It is a clean trade-off between hearing and the provable bill, all well above 1: the remaining factor comes from the close prime powers, which no choice of fixed fins removes. Script: <code>mollify/lowbound2.py</code>.</p>
+<h2>Hail Mary: stretch the window</h2>
+<p>Jason Viera Sr.: we need a Hail Mary. The whole wall has been prime powers sitting as close as 0.0001 apart inside a window only 300 long, too short to tell them apart. Fixed fins give the same provable bill wherever the window sits, so the window can be stretched for free.</p>
+<table><tr><th>Fins</th><th>Window 300</th><th>3,000</th><th>30,000</th><th>Unlimited</th></tr>
+<tr><td>Old fins</td><td>11.77</td><td>2.86</td><td>1.97</td><td>1.87</td></tr>
+<tr><td>First low-bound fins</td><td>4.23</td><td>1.43</td><td>1.15</td><td>1.12</td></tr></table>
+<p>Fins searched again against a window of 30,000, with the same 200-height hearing test (fresh heights; the last stretch was never searched):</p>
+<table><tr><th>Fins</th><th>Provable cost</th><th>True cost</th><th>Hears δ = 0.2 (1,100 / 1,500 / 2,000 / 2,500 / 3,100 / 3,600)</th></tr>
+<tr><td>Old fins</td><td>1.97</td><td>0.86</td><td>95 / 82 / 80 / 90 / 78 / 65%</td></tr>
+<tr><td>Light hearing push</td><td>1.18</td><td>0.56</td><td>95 / 78 / 68 / 60 / 65 / 48%</td></tr>
+<tr><td><strong>Medium push</strong></td><td><strong>1.76</strong></td><td><strong>0.77</strong></td><td><strong>98 / 95 / 90 / 90 / 88 / 75%</strong></td></tr>
+<tr><td>Strong push</td><td>1.91</td><td>0.83</td><td>100 / 98 / 92 / 95 / 88 / 75%</td></tr></table>
+<p>The longer window cuts the wall from about 12 to about 2, the biggest single move so far, and fins that hear better than the old ones everywhere cost 1.76. It is still above 1. Most of what remains is the bound counting each fin-pair entry separately: the true worst-direction cost of the same fins is 0.77. Caveats: a window of 30,000 only fits at heights of about 30,000 and up, where the room has not yet been checked, and a mean below 1 bounds the push on average, not at every height. Scripts: <code>mollify/longwindow.py</code>, <code>mollify/lowbound3.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
