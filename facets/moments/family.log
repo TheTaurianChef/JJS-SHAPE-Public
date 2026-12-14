@@ -1,0 +1,3 @@
+support A = 1.0: optimal (Montgomery-Taylor) 0.6736   Fejer 0.6667
+support A = 1.5: optimal (Montgomery-Taylor) 0.8662   Fejer 0.8519
+support A = 2.0: optimal (Montgomery-Taylor) 0.9326   Fejer 0.9167
