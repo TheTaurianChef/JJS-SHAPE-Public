@@ -327,6 +327,13 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>Fixed four fins</td><td>0.86</td><td>12.5 (plain mean-value bound: 11.75)</td></tr>
 <tr><td><strong>Hardy-steered four fins</strong></td><td><strong>0.95</strong></td><td><strong>about 700</strong></td></tr></table>
 <p>A proof needs a number under 1. The moving fins hear, but measured all at once the motion costs far more than it saves. The fins turn about as fast as the zeros pass, which smears each of the 2,888 prime frequencies over a band about 15 wide. The primes sit as close as 0.0001 apart, so every smeared prime overlaps thousands of others, and the bound pays for all of them. It is the same wall in a new form: fins slow enough to prove things about (fixed fins, wide rings) lose the hearing. Script: <code>mollify/allheights.py</code>.</p>
+<h2>Low-bound fins</h2>
+<p>Jason Viera Sr.: find something that does what the four fins do, but better. Instead of taking the four weakest directions, four fixed fins are searched for directly against the provable bill, while they must still hear a zero 0.2 off the line.</p>
+<table><tr><th>Fins</th><th>Provable cost</th><th>True cost</th><th>Hears δ = 0.2 (search heights / new heights 1,100–1,400 / 1,500–1,800 / 2,500–2,800)</th></tr>
+<tr><td>Old fins (four weakest directions)</td><td>11.75</td><td>0.86</td><td>97% / – / – / –</td></tr>
+<tr><td>Low-bound fins, no hearing asked</td><td>0.22</td><td>0.11</td><td>0 (deaf)</td></tr>
+<tr><td><strong>Low-bound fins, hearing kept</strong></td><td><strong>4.23</strong></td><td><strong>0.59</strong></td><td><strong>100% / 75% / 50% / 22%</strong></td></tr></table>
+<p>The provable bill drops from 11.75 to 4.23, about 2.8 times lower, with fins that hear a zero 0.2 off the line at every search height. It is still above 1. Part of the hearing is fitted to the heights used in the search: on new heights it falls off, especially higher up, though a zero 0.3 off is heard everywhere tested. Fins that ask for no hearing cost almost nothing (0.22) but hear nothing. Script: <code>mollify/lowbound.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
