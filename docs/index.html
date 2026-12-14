@@ -363,6 +363,14 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>100,000–100,300</td><td>9.68</td><td><strong>0.50</strong></td><td>5% / 98%</td></tr>
 <tr><td>300,000–300,300</td><td>10.77</td><td><strong>0.40</strong></td><td>0 / 78%</td></tr></table>
 <p>The room grows with height while the prime bill of a fixed tile does not change, so with a window of 30,000 the provable mean cost drops below 1 from height 30,000 on. The catch is the same trade-off again: the growing room also drowns the planted zero. The fins still hear a zero 0.3 off the line at every height tested near 30,000 and 100,000, but a zero 0.2 off only rarely, and by 300,000 even 0.3 off is heard about three times in four. This bounds the push on average over the window, not at every height. Script: <code>mollify/roomhigh.py</code>.</p>
+<h2>Let the tile grow</h2>
+<p>Jason Viera Sr.: let it grow, replicate it over the height, then subtract the difference from the target. The tile is stretched in step with the zero spacing (which shrinks as the height grows), the facet and its four fins are rebuilt at each height, and each result is measured against the target: provable cost under 1 while hearing a zero 0.2 off the line.</p>
+<table><tr><th>Height</th><th>Tile</th><th>Prime powers</th><th>Provable cost, window = height</th><th>Provable cost, unlimited window</th><th>Hears δ = 0.2</th></tr>
+<tr><td>30,000</td><td>fixed</td><td>1,444</td><td>0.72</td><td>–</td><td>8%</td></tr>
+<tr><td>30,000</td><td>grown ×1.60</td><td>75,386</td><td>3.98</td><td>1.09</td><td>100%</td></tr>
+<tr><td>100,000</td><td>grown ×1.83</td><td>353,929</td><td>4.71</td><td>1.01</td><td>100%</td></tr>
+<tr><td>300,000</td><td>grown ×2.04</td><td>1,470,181</td><td>5.80</td><td><strong>0.86</strong></td><td>100%</td></tr></table>
+<p>Growing the tile brings the hearing back completely, and with an unlimited window the cost falls with height and crosses 1 near 300,000. With the window actually available (about as long as the height) the cost is 4 to 6. The grown tile reaches prime powers far past the height (about 23 million at 300,000), and a window only tells them apart when it is about that long: the large-values barrier in its plainest form. Script: <code>mollify/growtile.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
