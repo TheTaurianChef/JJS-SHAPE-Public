@@ -257,6 +257,14 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>1,000</td><td>95%</td><td>1.3%</td><td>98.4%</td></tr>
 <tr><td>100,000</td><td>96%</td><td>0.6%</td><td>99.2%</td></tr></table>
 <p>Guessing "never a miss" scores 92.9%. So the misses are not random: the primes predict them. The Euler product does not converge on the line, so this is an observed fact, not a proof, and counting crossings checks the hypothesis height by height but cannot reach every height. Script: <code>experiments/crossings.py</code>.</p>
+<h2>Can the primes raise the share of zeros on the line?</h2>
+<p>Counting crossings checks one height at a time, and covering every height is the Riemann Hypothesis itself. What has been proved is a share: Levinson showed at least a third of the zeros lie on the line, and the record today is just over 41%. His method tames the wave with a "mollifier", a short sum over whole numbers. Jason Viera Sr.'s question: since Euler's product predicts the wave's misses, does it make a better mollifier? Estimated share from Levinson's formula, measured at heights 2,000 to 2,300 (finite height, so these are indications, not the theorem):</p>
+<table><tr><th>Mollifier</th><th>Length</th><th>Estimated share</th></tr>
+<tr><td>none</td><td>1</td><td>below zero</td></tr>
+<tr><td>Levinson</td><td>10 / 46 / 80</td><td>0.40 / 0.54 / 0.56</td></tr>
+<tr><td>Euler, primes up to 5 / 10 / 20</td><td>30 / 210 / 10 million</td><td>0.47 / 0.51 / 0.50</td></tr>
+<tr><td>Euler, primes up to 50 / 200 / 1,000</td><td>10<sup>18</sup> / 10<sup>82</sup> / 10<sup>415</sup></td><td>0.45 / 0.28 / 0.07</td></tr></table>
+<p>The Euler mollifier is no better than Levinson's at the same length, peaks with primes up to about 10, then gets worse as primes are added. Its length explodes far past what the mean-value theorems allow (a proof needs length at most about height<sup>4/7</sup>, here 80). The primes' prediction of the misses does not carry over into a larger proved share. Script: <code>experiments/levinson.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
