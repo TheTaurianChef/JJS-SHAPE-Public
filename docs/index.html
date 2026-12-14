@@ -273,6 +273,16 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>4 + other single directions</td><td>0.88 to 0.95</td><td>0 / 7–10% / 97–100%</td></tr>
 <tr><td><strong>4 + best mixed fifth fin</strong></td><td><strong>0.945</strong></td><td><strong>0 / 20% / 100%</strong></td></tr></table>
 <p>A fifth fin exists that keeps the true cost under 1, hears a zero 0.2 off the line at every height tested, and triples the hearing at 0.1. Nothing hears at 0.05 yet. These are true costs; the bound that can be proved today is still far above 1. Script: <code>mollify/fifth.py</code>.</p>
+<h2>Spinning the heat sink</h2>
+<p>Jason Viera Sr.: spin the four-fin heat sink, passing the information from one fin to the next, and add the height. Turning the fins inside their own block changes nothing (they are still the same directions), so the spin passes each fin on to the next of the tile's eight directions, at a set rate per unit of height. True costs; below 1 is what a proof needs.</p>
+<table><tr><th>Spin rate per unit height</th><th>True cost</th><th>Hears δ = 0.05 / 0.1 / 0.2</th></tr>
+<tr><td>0 (no spin)</td><td>0.86</td><td>0 / 7% / 97%</td></tr>
+<tr><td>0.003</td><td>0.84</td><td>0 / 3% / 90%</td></tr>
+<tr><td>0.01</td><td>0.73</td><td>0 / 0 / 63%</td></tr>
+<tr><td>0.03</td><td>0.52</td><td>0 / 0 / 30%</td></tr>
+<tr><td>0.1 to 1</td><td>about 0.48</td><td>0 / 0 / about 25%</td></tr>
+<tr><td>Fins that follow the weakest directions at each height</td><td>0.95</td><td><strong>10% / 67% / 100%</strong></td></tr></table>
+<p>A steady spin lowers the cost but the sink stops hearing: the same trade-off. A spin that moves with the height in the right way, following the weakest directions, hears a zero 0.1 off the line at two thirds of heights and 0.05 off at 10%, still under 1. But following the weakest directions needs to know where the nearby zeros are, so that spin does not yet come from the primes alone. Script: <code>mollify/spinsink.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
