@@ -1,0 +1,22 @@
+baseline: Montgomery-Taylor 0.6725, record 0.6735; dip-at-top optimum 0.678 (A=1.5), 0.681 (A=2)
+A = 1.5, dip on (1, 1.2), F <= 1 past 1.2: share 0.67887; far zeros: damage e^(1.44 b), own term + e^(2.91 b)
+A = 1.5, dip on (1, 1.2), F <= 2 past 1.2: share 0.67883; far zeros: damage e^(1.23 b), own term + e^(2.93 b)
+A = 1.5, dip on (1, 1.2), F <= 3 past 1.2: share 0.67881; far zeros: damage e^(1.23 b), own term + e^(2.93 b)
+A = 1.5, dip on (1, 1.35), F <= 1 past 1.35: share 0.68116; far zeros: damage e^(1.43 b), own term + e^(2.91 b)
+A = 1.5, dip on (1, 1.35), F <= 2 past 1.35: share 0.68084; far zeros: damage e^(1.43 b), own term + e^(2.91 b)
+A = 1.5, dip on (1, 1.35), F <= 3 past 1.35: share 0.68055; far zeros: damage e^(1.43 b), own term + e^(2.91 b)
+A = 1.5, dip on (1, 1.45), F <= 1 past 1.45: share 0.67982; far zeros: damage e^(1.46 b), own term + e^(2.96 b)
+A = 1.5, dip on (1, 1.45), F <= 2 past 1.45: share 0.67977; far zeros: damage e^(1.46 b), own term + e^(2.96 b)
+A = 1.5, dip on (1, 1.45), F <= 3 past 1.45: share 0.67971; far zeros: damage e^(1.46 b), own term + e^(2.96 b)
+A = 2.0, dip on (1, 1.2), F <= 1 past 1.2: share 0.68170; far zeros: damage e^(1.91 b), own term + e^(3.85 b)
+A = 2.0, dip on (1, 1.2), F <= 2 past 1.2: share 0.67883; far zeros: damage e^(1.85 b), own term + e^(3.74 b)
+A = 2.0, dip on (1, 1.2), F <= 3 past 1.2: share 0.67879; far zeros: damage e^(1.80 b), own term + e^(3.86 b)
+A = 2.0, dip on (1, 1.35), F <= 1 past 1.35: share 0.68251; far zeros: damage e^(1.91 b), own term + e^(3.85 b)
+A = 2.0, dip on (1, 1.35), F <= 2 past 1.35: share 0.68142; far zeros: damage e^(1.82 b), own term + e^(3.68 b)
+A = 2.0, dip on (1, 1.35), F <= 3 past 1.35: share 0.68134; far zeros: damage e^(1.75 b), own term + e^(3.71 b)
+A = 2.0, dip on (1, 1.5), F <= 1 past 1.5: share 0.68409; far zeros: damage e^(1.91 b), own term + e^(3.85 b)
+A = 2.0, dip on (1, 1.5), F <= 2 past 1.5: share 0.68288; far zeros: damage e^(1.93 b), own term + e^(3.88 b)
+A = 2.0, dip on (1, 1.5), F <= 3 past 1.5: share 0.68276; far zeros: damage e^(1.93 b), own term + e^(3.88 b)
+A=1.5, dip (1,1.35), F <= 10 past 1.35: share 0.67963; tip mass 5.19e-05, dip mass -4.25e-03
+A=1.5, dip (1,1.35), F <= 100 past 1.35: share 0.67860; tip mass 4.04e-06, dip mass -2.39e-03
+A=1.5, dip (1,1.35), F <= 1000 past 1.35: share 0.67845; tip mass 3.18e-07, dip mass -1.66e-03
