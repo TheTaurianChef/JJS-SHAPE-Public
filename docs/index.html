@@ -439,6 +439,15 @@ footer{color:var(--mute);font-size:15px;border-top:1px solid var(--rule)}
 <tr><td>960,000–1,920,000</td><td>4×</td><td>0.59</td><td>0.142</td><td>0.152</td><td>0.136</td></tr>
 <tr><td>1,920,000–3,840,000</td><td>2×</td><td>0.49</td><td>0.155</td><td>0.158</td><td>0.145</td></tr></table>
 <p>Every window stays under 1, and the hand-off works: the best windows hear crowded zeros closer than any earlier version (0.148 at 480,000). Two weaknesses showed up. The cost curve in the map is nearly flat, because the fin search spends up to its budget whatever the reach, so the predicted reach swings from window to window. And after a big jump in reach the fin search often stops well short of its budget and hears worse than it could. The next run, on a 32 GB workstation, will step the reach up gradually, record in the map how much hearing each reach bought, and restart the search when it stops short. Script: <code>mollify/mapchain.py</code>.</p>
+<h2>Higher moments on the two-thirds matrix</h2>
+<p>Jason Viera Sr.: the higher moments are the way to go, measured against the sum of the primes as the whole, like a carpenter's level. The two-thirds argument of Alpöge and Furman (arXiv:2608.13637) reads only two numbers from its matrix, the trace and the squared size: a level that measures how far the eigenvalues spread around the centre value 1 (one simple zero on the line). Adding the third and fourth moments gives a finer level: which way the spread tilts, and how far the stragglers sit. The best polynomial bound on the share of simple zeros on the line was computed from the measured moments.</p>
+<table><tr><th>Case (plain window)</th><th>Bound from 2 moments</th><th>Bound from 4 moments</th></tr>
+<tr><td>Long run (zero statistics of random-matrix type)</td><td>0.671 (their 2/3)</td><td><strong>0.863</strong></td></tr>
+<tr><td>True zeros near 5,000</td><td>0.701</td><td>0.880</td></tr>
+<tr><td>True zeros near 100,000</td><td>0.691</td><td>0.875</td></tr>
+<tr><td>True zeros near 1,000,000</td><td>0.688</td><td>0.873</td></tr>
+<tr><td>Contrast: independent random points</td><td>0.011</td><td>0.619</td></tr></table>
+<p>The gain survives as the height grows: about 0.86 in the long run against two thirds, and the true zeros move toward that value. It comes from the zeros repelling each other. This is the potential, not a theorem: the third and fourth moments still have to be computed from the primes alone (3- and 4-point correlations of the zeros, where known results are more limited), and the key inequality has to be extended to four moments while still handling zeros off the line and repeated zeros. Scripts: <code>facets/moments/potential.py</code>, <code>facets/moments/longrun.py</code>.</p>
 <h2>What is proved</h2>
 <p class="note"><b>Theorem.</b> For every starting height T₀ ≥ 1,000, the two-bump short facet (reach log T) fails on at most the following share of heights in [T₀, 101·T₀]. The share tends to 1.18/log T₀.</p>
 <div style="overflow-x:auto"><table>
