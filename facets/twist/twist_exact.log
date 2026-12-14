@@ -1,0 +1,7 @@
+Published: Montgomery-Taylor 0.67250 (A = 1); CGdL 67.92% (best over the class, under RH)
+A = 1.0, no safety constraint: share 0.65122 (distinct >= 1/C = 0.7414); max r^ past 1 0.0e+00; far weight min +7.56e-03; K^ ends +0.059/+0.059
+A = 1.0, with far-zero safety: share 0.65122 (distinct >= 1/C = 0.7414); max r^ past 1 0.0e+00; far weight min +7.57e-03; K^ ends +0.059/+0.059
+A = 1.5, no safety constraint: share 0.67933 (distinct >= 1/C = 0.7572); max r^ past 1 2.6e-08; far weight min +5.87e-05; K^ ends -0.003/-0.003
+A = 1.5, with far-zero safety: share 0.67933 (distinct >= 1/C = 0.7572); max r^ past 1 2.8e-08; far weight min +5.83e-05; K^ ends -0.003/-0.003
+A = 2.0, no safety constraint: share 0.67883 (distinct >= 1/C = 0.7569); max r^ past 1 1.0e-07; far weight min -6.74e-05; K^ ends -0.003/-0.003
+A = 2.0, with far-zero safety: share 0.67882 (distinct >= 1/C = 0.7569); max r^ past 1 7.2e-08; far weight min -1.08e-10; K^ ends -0.000/-0.000
