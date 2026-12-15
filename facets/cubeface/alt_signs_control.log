@@ -1,0 +1,6 @@
+e  | Bernoulli: honest ratio | random same size: honest ratio
+ 2 | 0.178                   | 0.172 (mean of 5)
+ 4 | 0.278                   | 0.307 (mean of 5)
+ 6 | 0.427                   | 0.428 (mean of 5)
+ 8 | 0.479                   | 0.494 (mean of 5)
+10 | 0.525                   | 0.546 (mean of 5)

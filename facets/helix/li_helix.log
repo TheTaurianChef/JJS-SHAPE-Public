@@ -1,0 +1,14 @@
+ n | lambda_n (strand A) | oscillating part | v_5(B_2n/2n)  v_7(B_2n/2n) (strand B)
+ 1 |     0.0236          |  +0.1540         | +0            +0
+ 5 |     0.5783          |  +1.2063         | +0            +0
+ 9 |     1.8558          |  +1.1413         | +0            -1
+13 |     3.8243          |  +0.8464         | +0            +0
+17 |     6.4358          |  +0.5692         | +0            +0
+21 |     9.6294          |  +0.3989         | +0            -2
+25 |    13.3346          |  +0.3569         | +0            +0
+29 |    17.4758          |  +0.4296         | +0            +0
+33 |    21.9763          |  +0.5848         | +0            -1
+37 |    26.7625          |  +0.7827         | +0            +0
+all lambda_n positive for n <= 40: True  (RH -> all positive)
+p = 5: correlation(oscillating Li part, p-adic size of B_2n/2n) = -0.05; mean oscillation by Kummer class: +0.710, +0.681
+p = 7: correlation(oscillating Li part, p-adic size of B_2n/2n) = +0.01; mean oscillation by Kummer class: +0.713, +0.679, +0.696

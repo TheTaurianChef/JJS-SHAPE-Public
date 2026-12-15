@@ -1,0 +1,28 @@
+A. Lifts needed and allowed crudeness K (error must stay <= 3 sqrt x; error = x/m + K m^b + sqrt x)
+   b = cost-growth exponent (1 = fixed growth as in the proof; smaller = adaptive)
+   x = 1e+06, b = 1.00: lifts needed >= 1.0e+03 (always sqrt x); each lift may be up to 1.0e+00 times cruder than in the proof
+   x = 1e+06, b = 0.75: lifts needed >= 1.0e+03 (always sqrt x); each lift may be up to 5.6e+00 times cruder than in the proof
+   x = 1e+06, b = 0.50: lifts needed >= 1.0e+03 (always sqrt x); each lift may be up to 3.2e+01 times cruder than in the proof
+   x = 1e+06, b = 0.25: lifts needed >= 1.0e+03 (always sqrt x); each lift may be up to 1.8e+02 times cruder than in the proof
+   x = 1e+06, b = 0.00: lifts needed >= 1.0e+03 (always sqrt x); each lift may be up to 1.0e+03 times cruder than in the proof
+   x = 1e+12, b = 1.00: lifts needed >= 1.0e+06 (always sqrt x); each lift may be up to 1.0e+00 times cruder than in the proof
+   x = 1e+12, b = 0.75: lifts needed >= 1.0e+06 (always sqrt x); each lift may be up to 3.2e+01 times cruder than in the proof
+   x = 1e+12, b = 0.50: lifts needed >= 1.0e+06 (always sqrt x); each lift may be up to 1.0e+03 times cruder than in the proof
+   x = 1e+12, b = 0.25: lifts needed >= 1.0e+06 (always sqrt x); each lift may be up to 3.2e+04 times cruder than in the proof
+   x = 1e+12, b = 0.00: lifts needed >= 1.0e+06 (always sqrt x); each lift may be up to 1.0e+06 times cruder than in the proof
+   x = 1e+24, b = 1.00: lifts needed >= 1.0e+12 (always sqrt x); each lift may be up to 1.0e+00 times cruder than in the proof
+   x = 1e+24, b = 0.75: lifts needed >= 1.0e+12 (always sqrt x); each lift may be up to 1.0e+03 times cruder than in the proof
+   x = 1e+24, b = 0.50: lifts needed >= 1.0e+12 (always sqrt x); each lift may be up to 1.0e+06 times cruder than in the proof
+   x = 1e+24, b = 0.25: lifts needed >= 1.0e+12 (always sqrt x); each lift may be up to 1.0e+09 times cruder than in the proof
+   x = 1e+24, b = 0.00: lifts needed >= 1.0e+12 (always sqrt x); each lift may be up to 1.0e+12 times cruder than in the proof
+B. Spending heavy multiplicity only at the heights where the simple facet can fail (share from the proved theorem)
+   T0 = 1e+03: heavy work needed at  40.5% of heights -> average saving x  2.5 (only ~ log T0)
+   T0 = 4e+03: heavy work needed at  26.6% of heights -> average saving x  3.8 (only ~ log T0)
+   T0 = 4e+06: heavy work needed at  10.2% of heights -> average saving x  9.8 (only ~ log T0)
+   T0 = 1e+12: heavy work needed at   5.1% of heights -> average saving x 19.6 (only ~ log T0)
+   T0 = 1e+40: heavy work needed at   1.4% of heights -> average saving x 71.4 (only ~ log T0)
+Reading: adaptivity cannot lower the number of lifts (the multiplicity floor sqrt x comes from the shared-error
+term x/m), and it cannot beat the fixed sqrt x term. What it buys is SLACK: with cost growing like m^b, b < 1, each
+lift may be x^((1-b)/2) times cruder -- that is where a shorter proof could come from. Locality in height saves
+only a log factor, because the facet-failure share falls only like 1/log T0, and the hearing lemma still needs
+cheap multiplicity inside every facet window.

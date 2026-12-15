@@ -1,0 +1,6 @@
+mean zero spacing near T = 1000: 1.239
+   window +-0.5 spacings: best-mirror fidelity median 0.999 (worst 0.964); two facing mirrors give a total gain 1/(1-r) = 1187.17x
+   window +-  1 spacings: best-mirror fidelity median 0.989 (worst 0.774); two facing mirrors give a total gain 1/(1-r) = 92.52x
+   window +-  2 spacings: best-mirror fidelity median 0.906 (worst 0.569); two facing mirrors give a total gain 1/(1-r) = 10.59x
+   window +-  4 spacings: best-mirror fidelity median 0.718 (worst 0.279); two facing mirrors give a total gain 1/(1-r) = 3.55x
+   window +-  8 spacings: best-mirror fidelity median 0.510 (worst 0.203); two facing mirrors give a total gain 1/(1-r) = 2.04x

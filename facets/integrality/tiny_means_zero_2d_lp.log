@@ -1,0 +1,6 @@
+c in psi(x) >= c x, exact LP over exponents (one-variable ceiling ~0.864)
+   separable                         : c = 0.8412   factors used: ['y(1-y)', '2y-1', '5y^2-5y+1']
+   plus x-y                          : c = 0.8412   factors used: ['x(1-x)', '2x-1', '5x^2-5x+1']
+   plus 1-xy                         : c = 0.8412   factors used: ['y(1-y)', '2y-1', '5y^2-5y+1']
+   plus x+y-1, x+y-2xy, 1-x-y+2xy    : c = 0.8412   factors used: ['y(1-y)', '2y-1', '5y^2-5y+1']
+   all                               : c = 0.8412   factors used: ['x(1-x)', '2x-1', '5x^2-5x+1']

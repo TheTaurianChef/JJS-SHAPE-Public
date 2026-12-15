@@ -1,0 +1,5 @@
+1. 17 blow-up peaks (|1 - zeta M| > 1.2), 40 zeros. Zeros with a peak within 0.15: 0/40 (median distance 1.049); peaks with no zero within 0.15: 17
+2. facets tuned at the blow-up peaks  : room median 1.0316, min 0.6846, all positive True
+2. facets tuned at the true zeros     : room median 1.1281, min 0.4632, all positive True
+2. facets tuned midway between zeros  : room median 0.9957, min 0.4884, all positive True
+2. facets tuned at random heights     : room median 0.9737, min 0.5469, all positive True

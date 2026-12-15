@@ -1,0 +1,13 @@
+mollifier length T^0.30 (y = 8): mean |1 - zeta M|^2 = 1.991; |1 - zeta M| < 1 on 39.1% of the line, > 1 on 60.9%
+   Newton step 1: leftover median 1.22e+00, mean square 7.40e+00, polynomial length T^1.6
+   Newton step 2: leftover median 1.49e+00, mean square 2.12e+02, polynomial length T^4.2
+   Newton step 3: leftover median 2.23e+00, mean square 4.08e+05, polynomial length T^9.4
+mollifier length T^0.50 (y = 32): mean |1 - zeta M|^2 = 1.211; |1 - zeta M| < 1 on 44.5% of the line, > 1 on 55.5%
+   Newton step 1: leftover median 1.07e+00, mean square 2.08e+00, polynomial length T^2.0
+   Newton step 2: leftover median 1.15e+00, mean square 1.40e+01, polynomial length T^5.0
+   Newton step 3: leftover median 1.32e+00, mean square 4.49e+03, polynomial length T^11.0
+mollifier length T^0.57 (y = 52): mean |1 - zeta M|^2 = 1.081; |1 - zeta M| < 1 on 48.7% of the line, > 1 on 51.3%
+   Newton step 1: leftover median 1.01e+00, mean square 1.59e+00, polynomial length T^2.1
+   Newton step 2: leftover median 1.03e+00, mean square 8.10e+00, polynomial length T^5.3
+   Newton step 3: leftover median 1.05e+00, mean square 1.78e+03, polynomial length T^11.6
+at the 41 zeros in the window, zeta = 0 so the leftover is exactly 1 at every step (a fixed point)

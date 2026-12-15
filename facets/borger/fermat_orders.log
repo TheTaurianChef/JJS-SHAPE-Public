@@ -1,0 +1,6 @@
+share of integers x <= 100000 that are Frobenius-fixed to order k at p, i.e. p^k | x^p - x
+   p =  3: order 1: 1.000   order 2: 0.3333 (1/p = 0.3333)   order 3: 0.11110 (1/p^2 = 0.11111)
+   p =  5: order 1: 1.000   order 2: 0.2000 (1/p = 0.2000)   order 3: 0.04000 (1/p^2 = 0.04000)
+   p =  7: order 1: 1.000   order 2: 0.1429 (1/p = 0.1429)   order 3: 0.02040 (1/p^2 = 0.02041)
+   p = 11: order 1: 1.000   order 2: 0.0909 (1/p = 0.0909)   order 3: 0.00828 (1/p^2 = 0.00826)
+   p = 13: order 1: 1.000   order 2: 0.0769 (1/p = 0.0769)   order 3: 0.00591 (1/p^2 = 0.00592)
