@@ -1,0 +1,2 @@
+1100-1200: recall 0.83, precision 0.90, cost 5.16e+05, flagged 20, of which real failures 0.70
+1200-1300: recall 0.85, precision 0.91, cost 2.44e+05, flagged 6, of which real failures 0.67

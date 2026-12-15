@@ -1,0 +1,4 @@
+workflow sweep 1300-1500: 172 true zeros, 171 returned; recall 0.994, precision 1.000 (within 0.01), median error 0.0e+00; prime cost 9.00e+05, Hardy Z evaluations 3683
+failures recorded by the Z check: 28: 2 zeros under one dip, no sign change
+plain Hardy Z scan, step 0.1 (no primes): recall 1.000, Z evaluations 3377
+zero_near calls: 20/20 returned the true nearest zero

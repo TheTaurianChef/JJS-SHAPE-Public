@@ -1,0 +1,6 @@
+81 true zeros in (1000, 1100); segments of length 5
+uniform X =    1000: recall 0.51, precision 0.69, cost 1.93e+04
+uniform X =   10000: recall 0.78, precision 0.86, cost 1.28e+05
+uniform X =  100000: recall 0.93, precision 0.88, cost 9.70e+05
+uniform X = 1000000: recall 0.95, precision 0.86, cost 7.87e+06
+adaptive (self-calling): recall 0.88, precision 0.87, cost 2.88e+06; segments needing each X: {1000: 20, 10000: 17, 100000: 8, 1000000: 6}

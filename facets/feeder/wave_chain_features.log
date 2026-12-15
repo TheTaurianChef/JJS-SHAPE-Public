@@ -1,0 +1,7 @@
+depth fail mean 1.428 ok mean 0.833
+width fail mean 0.776 ok mean 0.607
+agree_1e3 fail mean 0.127 ok mean 0.207
+gap fail mean 1.31 ok mean 1.178
+shallow depth top 30%: failure rate 0.03 vs 0.21
+wide top 30%: failure rate 0.36 vs 0.21
+disagree 1e3 top 30%: failure rate 0.07 vs 0.21

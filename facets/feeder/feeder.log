@@ -1,0 +1,21 @@
+start: primes up to 50, zeros searched up to height 300
+  cycle 1: 65 zeros detected -> 7 primes kept up to 188; correct up to 1; false 0
+  cycle 2: 70 zeros detected -> 10 primes kept up to 148; correct up to 1; false 4
+  cycle 3: 74 zeros detected -> 10 primes kept up to 420; correct up to 1; false 4
+  cycle 4: 74 zeros detected -> 10 primes kept up to 420; correct up to 1; false 4
+  cycle 5: 74 zeros detected -> 10 primes kept up to 420; correct up to 1; false 4
+  cycle 6: 74 zeros detected -> 10 primes kept up to 420; correct up to 1; false 4
+start: primes up to 50, zeros searched up to height 1000
+  cycle 1: 212 zeros detected -> 7 primes kept up to 188; correct up to 1; false 0
+  cycle 2: 233 zeros detected -> 10 primes kept up to 148; correct up to 1; false 4
+  cycle 3: 258 zeros detected -> 13 primes kept up to 420; correct up to 1; false 7
+  cycle 4: 280 zeros detected -> 14 primes kept up to 924; correct up to 1; false 8
+  cycle 5: 284 zeros detected -> 14 primes kept up to 1092; correct up to 1; false 8
+  cycle 6: 284 zeros detected -> 14 primes kept up to 1092; correct up to 1; false 8
+start: primes up to 200, zeros searched up to height 1000
+  cycle 1: 291 zeros detected -> 13 primes kept up to 796; correct up to 1; false 0
+  cycle 2: 264 zeros detected -> 15 primes kept up to 388; correct up to 1; false 8
+  cycle 3: 295 zeros detected -> 14 primes kept up to 1092; correct up to 1; false 7
+  cycle 4: 291 zeros detected -> 14 primes kept up to 924; correct up to 1; false 7
+  cycle 5: 291 zeros detected -> 14 primes kept up to 924; correct up to 1; false 7
+  cycle 6: 291 zeros detected -> 14 primes kept up to 924; correct up to 1; false 7

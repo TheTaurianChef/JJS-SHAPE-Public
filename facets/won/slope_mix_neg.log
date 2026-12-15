@@ -1,0 +1,4 @@
+16 zeros in (1000, 1020), L = 5.080
+initial velocity d rho/dc: real part mean -1.000003, imag mean 7.11e-08 (prediction -1, 0)
+  k (c = k/L) | mean Re(rho) - 1/2 | min      | max      | zeros left of line | right of line
+    -0.10     | +0.0188           | +0.0188  | +0.0188  |  0                 | 16   (escaped strip: 0)

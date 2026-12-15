@@ -1,0 +1,67 @@
+{
+ "run1": {
+  "recall": 0.7777777777777778,
+  "precision": 0.8591549295774648,
+  "cost": 128000,
+  "flagged": 0,
+  "flagged_true_failures": 0
+ },
+ "run2": {
+  "no_library": {
+   "recall": 0.7349397590361446,
+   "precision": 0.8356164383561644,
+   "cost": 128000,
+   "flagged": 0,
+   "flagged_true_failures": 0
+  },
+  "with_library": {
+   "recall": 0.8554216867469879,
+   "precision": 0.9102564102564102,
+   "cost": 1098000,
+   "flagged": 50,
+   "flagged_true_failures": 10
+  },
+  "uniform_1e5": {
+   "recall": 0.8795180722891566,
+   "precision": 0.8690476190476191,
+   "cost": 970000
+  }
+ },
+ "run3": {
+  "no_library": {
+   "recall": 0.8333333333333334,
+   "precision": 0.8933333333333333,
+   "cost": 128000,
+   "flagged": 0,
+   "flagged_true_failures": 0
+  },
+  "with_library": {
+   "recall": 0.9285714285714286,
+   "precision": 0.9615384615384616,
+   "cost": 1583000,
+   "flagged": 75,
+   "flagged_true_failures": 14
+  },
+  "uniform_1e5": {
+   "recall": 0.9285714285714286,
+   "precision": 0.872093023255814,
+   "cost": 970000
+  }
+ },
+ "failure_record": {
+  "count": 45,
+  "mean_features": {
+   "depth": 1.428,
+   "width": 0.776,
+   "agree_1e3": 0.127,
+   "gap": 1.31
+  },
+  "cross_run_best_similarity": {
+   "1-2": 0.9071494858721796,
+   "1-3": 0.9431542522033154,
+   "2-3": 0.9943728254661212
+  }
+ },
+ "base_rate": 0.22297297297297297,
+ "flag_hit_rate": 0.192
+}

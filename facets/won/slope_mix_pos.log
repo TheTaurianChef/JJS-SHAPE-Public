@@ -1,0 +1,33 @@
+16 zeros in (1000, 1020), L = 5.080
+initial velocity d rho/dc: real part mean -1.000003, imag mean 7.11e-08 (prediction -1, 0)
+  k (c = k/L) | mean Re(rho) - 1/2 | min      | max      | zeros left of line | right of line
+     0.10     | -0.0207           | -0.0208  | -0.0207  | 16                 |  0   (escaped strip: 0)
+     0.25     | -0.0566           | -0.0569  | -0.0563  | 16                 |  0   (escaped strip: 0)
+     0.50     | -0.1364           | -0.1404  | -0.1316  | 16                 |  0   (escaped strip: 0)
+     1.00     | -0.4168           | -0.8278  | -0.1516  | 16                 |  0   (escaped strip: 0)
+Traceback (most recent call last):
+  File "/home/claude/jjs-shape/facets/won/slope_mix.py", line 37, in <module>
+    track = [newton(s, cc) if s is not None else None for s in track]
+             ~~~~~~^^^^^^^
+  File "/home/claude/jjs-shape/facets/won/slope_mix.py", line 17, in newton
+    step = G(s, c)/dG(s, c); s -= step
+           ~^^^^^^
+  File "/home/claude/jjs-shape/facets/won/slope_mix.py", line 12, in G
+    def G(s, c): return mp.zeta(s) + c*mp.zeta(s, derivative=1)
+                        ~~~~~~~^^^
+  File "/usr/local/lib/python3.13/site-packages/mpmath/functions/zeta.py", line 579, in zeta
+    return ctx.one + ctx.power(2, -s)
+                     ~~~~~~~~~^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/mpmath/ctx_base.py", line 429, in power
+    return ctx.convert(x) ** ctx.convert(y)
+           ~~~~~~~~~~~~~~~^^~~~~~~~~~~~~~~~
+  File "<string>", line 33, in __pow__
+  File "/usr/local/lib/python3.13/site-packages/mpmath/libmp/libmpc.py", line 244, in mpc_pow
+    return mpc_exp(mpc_mul(mpc_log(z, prec+10), w, prec+10), prec, rnd)
+  File "/usr/local/lib/python3.13/site-packages/mpmath/libmp/libmpc.py", line 438, in mpc_exp
+    mag = mpf_exp(a, prec+4, rnd)
+  File "/usr/local/lib/python3.13/site-packages/mpmath/libmp/libelefun.py", line 1173, in mpf_exp
+    t = man << offset
+        ~~~~^^~~~~~~~
+MemoryError
+done

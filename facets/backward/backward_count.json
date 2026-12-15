@@ -1,0 +1,107 @@
+[
+ {
+  "method": "facet line",
+  "X": 1000,
+  "recall": 0.5061728395061729,
+  "precision": 0.6896551724137931,
+  "n": 58
+ },
+ {
+  "method": "backward sigma=1.05",
+  "X": 1000,
+  "recall": 0.691358024691358,
+  "precision": 0.8461538461538461,
+  "n": 65
+ },
+ {
+  "method": "backward sigma=1.25",
+  "X": 1000,
+  "recall": 0.5679012345679012,
+  "precision": 0.8490566037735849,
+  "n": 53
+ },
+ {
+  "method": "backward sigma=1.5",
+  "X": 1000,
+  "recall": 0.4074074074074074,
+  "precision": 0.8205128205128205,
+  "n": 39
+ },
+ {
+  "method": "facet line",
+  "X": 10000,
+  "recall": 0.7777777777777778,
+  "precision": 0.8591549295774648,
+  "n": 71
+ },
+ {
+  "method": "backward sigma=1.05",
+  "X": 10000,
+  "recall": 0.8024691358024691,
+  "precision": 0.927536231884058,
+  "n": 69
+ },
+ {
+  "method": "backward sigma=1.25",
+  "X": 10000,
+  "recall": 0.6172839506172839,
+  "precision": 0.875,
+  "n": 56
+ },
+ {
+  "method": "backward sigma=1.5",
+  "X": 10000,
+  "recall": 0.41975308641975306,
+  "precision": 0.825,
+  "n": 40
+ },
+ {
+  "method": "facet line",
+  "X": 100000,
+  "recall": 0.9259259259259259,
+  "precision": 0.8795180722891566,
+  "n": 83
+ },
+ {
+  "method": "backward sigma=1.05",
+  "X": 100000,
+  "recall": 0.8395061728395061,
+  "precision": 0.9436619718309859,
+  "n": 71
+ },
+ {
+  "method": "backward sigma=1.25",
+  "X": 100000,
+  "recall": 0.6172839506172839,
+  "precision": 0.8909090909090909,
+  "n": 55
+ },
+ {
+  "method": "backward sigma=1.5",
+  "X": 100000,
+  "recall": 0.41975308641975306,
+  "precision": 0.8461538461538461,
+  "n": 39
+ },
+ {
+  "method": "exact backward sigma=1.05",
+  "X": "inf",
+  "recall": 0.8518518518518519,
+  "precision": 0.9444444444444444,
+  "n": 72
+ },
+ {
+  "method": "exact backward sigma=1.25",
+  "X": "inf",
+  "recall": 0.6172839506172839,
+  "precision": 0.8909090909090909,
+  "n": 55
+ },
+ {
+  "method": "exact backward sigma=1.5",
+  "X": "inf",
+  "recall": 0.3950617283950617,
+  "precision": 0.7948717948717948,
+  "n": 39
+ }
+]

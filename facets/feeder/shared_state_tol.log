@@ -1,0 +1,4 @@
+tol 0.5:
+shared-ledger self-calling: recall 0.90, precision 0.88, cost 3.78e+06; calls at each X: {1000: 20, 10000: 19, 100000: 10, 1000000: 8}
+tol 1.5:
+shared-ledger self-calling: recall 0.84, precision 0.82, cost 2.97e+06; calls at each X: {1000: 20, 10000: 16, 100000: 10, 1000000: 6}

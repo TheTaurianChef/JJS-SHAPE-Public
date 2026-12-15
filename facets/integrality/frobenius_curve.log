@@ -1,0 +1,14 @@
+baseline 2D factors: c = 0.8412  uses {'y(1-y)': 1.0, '2y-1': 0.411, '5y^2-5y+1': 0.184}
++ y - x^2                                      : c = 0.8412  uses {'x(1-x)': 1.0, '2x-1': 0.411, '5x^2-5x+1': 0.184}
++ y - x^3                                      : c = 0.8412  uses {'x(1-x)': 1.0, '2x-1': 0.411, '5x^2-5x+1': 0.184}
++ y - x^5                                      : c = 0.8412  uses {'x(1-x)': 1.0, '2x-1': 0.411, '5x^2-5x+1': 0.184}
++ x - y^2                                      : c = 0.8412  uses {'y(1-y)': 1.0, '2y-1': 0.411, '5y^2-5y+1': 0.184}
++ y - x^2 twisted (y-x)(y-x^2)                 : c = 0.8412  uses {'x(1-x)': 1.0, '2x-1': 0.411, '5x^2-5x+1': 0.184}
++ (x^2 - y)(y^2 - x)                           : c = 0.8412  uses {'y(1-y)': 1.0, '2y-1': 0.411, '5y^2-5y+1': 0.184}
+all curve factors together                   : c = 0.8412  uses {'y(1-y)': 1.0, '2y-1': 0.411, '5y^2-5y+1': 0.184}
+forced vanishing along y = x^2 (share of the degree spent on the curve factor):
+   share 0.00: c = 0.8412
+   share 0.10: c = 0.7714
+   share 0.25: c = 0.6667
+   share 0.50: c = 0.4922
+   share 0.75: c = 0.2977
