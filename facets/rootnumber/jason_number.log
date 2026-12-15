@@ -1,0 +1,13 @@
+n = 5, p = 7: N(x) = x exactly at x = [2, 7, 12, 17, 22, 27, 32, 37]  (x = p mod n)
+   norm of (y - 1)^2 = 25 = 5^2: (y - 1)^2 sits at the prime above 5 with multiplicity 2
+   average correction over all residues: 1.000000 -4.4e-17i
+   primes up to    1000: deviation of the prime average from equidistribution |dev| =    11.64  (sqrt X =    31.6)
+   primes up to   10000: deviation of the prime average from equidistribution |dev| =    12.98  (sqrt X =   100.0)
+   primes up to  100000: deviation of the prime average from equidistribution |dev| =    20.17  (sqrt X =   316.2)
+   primes up to 1000000: deviation of the prime average from equidistribution |dev| =   105.83  (sqrt X =  1000.0)
+n = 12, p = 7: N(x) = x exactly at x = [7, 19, 31]  (x = p mod n)
+   average correction over all residues: 1.000000 +4.6e-18i
+   primes up to    1000: deviation of the prime average from equidistribution |dev| =    22.52  (sqrt X =    31.6)
+   primes up to   10000: deviation of the prime average from equidistribution |dev| =    27.78  (sqrt X =   100.0)
+   primes up to  100000: deviation of the prime average from equidistribution |dev| =   101.13  (sqrt X =   316.2)
+   primes up to 1000000: deviation of the prime average from equidistribution |dev| =   208.54  (sqrt X =  1000.0)

@@ -1,0 +1,5 @@
+tower up to level Q =     10: rms error 1.708; detector calls 249 prime powers right, 108 false, 84 missed (of 333 prime powers <= 2000)
+tower up to level Q =    100: rms error 0.985; detector calls 308 prime powers right, 3 false, 25 missed (of 333 prime powers <= 2000)
+tower up to level Q =   1000: rms error 0.650; detector calls 302 prime powers right, 1 false, 31 missed (of 333 prime powers <= 2000)
+tower up to level Q =  10000: rms error 0.256; detector calls 302 prime powers right, 1 false, 31 missed (of 333 prime powers <= 2000)
+tower up to level Q =  40000: rms error 0.269; detector calls 302 prime powers right, 1 false, 31 missed (of 333 prime powers <= 2000)
