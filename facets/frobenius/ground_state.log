@@ -1,0 +1,16 @@
+T =    600, w = 0.6: 8 zeros in window, n =  9 bumps -> ground state vanishes (<10%) at  1 of them (median 0.375); room +0.7917
+T =    600, w = 0.6: 8 zeros in window, n =  8 bumps -> ground state vanishes (<10%) at  1 of them (median 0.407); room +1.2514
+T =    600, w = 0.6: 8 zeros in window, n =  6 bumps -> ground state vanishes (<10%) at  0 of them (median 0.691); room +2.6462
+T =    600, w = 0.6: 8 zeros in window, n =  5 bumps -> ground state vanishes (<10%) at  1 of them (median 0.656); room +3.2613
+T =    600, w = 0.4: 11 zeros in window, n = 12 bumps -> ground state vanishes (<10%) at  1 of them (median 0.318); room +1.0315
+T =    600, w = 0.4: 11 zeros in window, n = 11 bumps -> ground state vanishes (<10%) at  2 of them (median 0.472); room +1.3323
+T =    600, w = 0.4: 11 zeros in window, n =  9 bumps -> ground state vanishes (<10%) at  0 of them (median 0.579); room +1.4564
+T =    600, w = 0.4: 11 zeros in window, n =  7 bumps -> ground state vanishes (<10%) at  0 of them (median 0.530); room +2.0236
+T =   1200, w = 0.6: 9 zeros in window, n = 10 bumps -> ground state vanishes (<10%) at  0 of them (median 0.378); room +0.9704
+T =   1200, w = 0.6: 9 zeros in window, n =  9 bumps -> ground state vanishes (<10%) at  0 of them (median 0.376); room +1.1258
+T =   1200, w = 0.6: 9 zeros in window, n =  7 bumps -> ground state vanishes (<10%) at  0 of them (median 0.309); room +1.0279
+T =   1200, w = 0.6: 9 zeros in window, n =  5 bumps -> ground state vanishes (<10%) at  0 of them (median 0.520); room +2.9826
+T =   1200, w = 0.4: 13 zeros in window, n = 14 bumps -> ground state vanishes (<10%) at  2 of them (median 0.258); room +0.8957
+T =   1200, w = 0.4: 13 zeros in window, n = 13 bumps -> ground state vanishes (<10%) at  1 of them (median 0.320); room +0.8345
+T =   1200, w = 0.4: 13 zeros in window, n = 11 bumps -> ground state vanishes (<10%) at  2 of them (median 0.281); room +0.8712
+T =   1200, w = 0.4: 13 zeros in window, n =  8 bumps -> ground state vanishes (<10%) at  0 of them (median 0.469); room +2.6834
