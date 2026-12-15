@@ -1,4 +1,4 @@
-"""The square of the gaps (idea from Jason Viera Jr. via Jason Viera Sr.).
+"""The square of the gaps (idea passed on by Jason Viera Sr.).
  1. prime gaps: S(x) = sum_{p_{n+1} <= x} (p_{n+1} - p_n)^2, against x log x (random-model expectation about 2 x log x);
     under RH, Selberg: S(x) << x log^3 x; unconditionally only about x^{23/18} is known (Heath-Brown).
  2. zero gaps: does the dense facet's room follow the squared gaps of the zeros near each height?
