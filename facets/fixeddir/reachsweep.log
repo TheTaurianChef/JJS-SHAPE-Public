@@ -1,0 +1,56 @@
+T 1000-2000 reach 4.40 = 0.64 log T (primes to 81, 5 bumps) | moving hears 0.00/0.00/0.00
+   family  1: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.0422 m2=0.0117 m3=0.0145 m4=0.0378  -> score -0.01/-0.01/-0.01
+   family  4: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.257 m2=0.082 m3=0.142 m4=0.626  -> score -0.08/-0.08/-0.08
+   family 16: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.886 m2=0.258 m3=0.406 m4=1.63  -> score -0.26/-0.26/-0.26
+T 1000-2000 reach 5.00 = 0.72 log T (primes to 148, 6 bumps) | moving hears 0.00/0.00/0.00
+   family  1: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.0567 m2=0.0344 m3=0.115  -> score -0.03/-0.03/-0.03
+   family  4: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.299 m2=0.191 m3=0.813  -> score -0.19/-0.19/-0.19
+   family 16: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=1.25 m2=0.785 m3=3.23  -> score -0.78/-0.78/-0.78
+T 1000-2000 reach 5.60 = 0.81 log T (primes to 270, 7 bumps) | moving hears 0.00/0.00/0.19
+   family  1: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.0734 m2=0.131 m3=0.916  -> score -0.07/-0.07/-0.07
+   family  4: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.452 m2=0.723 m3=7.28  -> score -0.45/-0.45/-0.45
+   family 16: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=1.73 m2=2.65 m3=25.9  -> score -1.73/-1.73/-1.73
+T 1000-2000 reach 6.80 = 0.98 log T (primes to 898, 9 bumps) | moving hears 0.23/0.62/0.91
+   family  1: heard 0.00/0.00/0.05  true fail 0.00  bound by m: m1=0.155 m2=1.73  -> score -0.16/-0.16/-0.11
+   family  4: heard 0.00/0.02/0.07  true fail 0.00  bound by m: m1=0.681 m2=5.91  -> score -0.68/-0.66/-0.61
+   family 16: heard 0.00/0.02/0.28  true fail 0.07  bound by m: m1=2.87 m2=21.8  -> score -2.87/-2.85/-2.58
+T 1000-2000 reach 7.40 = 1.07 log T (primes to 1636, 10 bumps) | moving hears 0.94/1.00/1.00
+   family  1: heard 0.00/0.01/0.09  true fail 0.00  bound by m: m1=0.209 m2=6.76  -> score -0.21/-0.20/-0.12
+   family  4: heard 0.00/0.04/0.26  true fail 0.03  bound by m: m1=0.948 m2=21.2  -> score -0.95/-0.91/-0.69
+   family 16: heard 0.01/0.14/0.51  true fail 0.17  bound by m: m1=3.61 m2=66.4  -> score -3.61/-3.47/-3.11
+T 1000-2000 reach 8.00 = 1.16 log T (primes to 2981, 11 bumps) | moving hears 1.00/1.00/1.00
+   family  1: heard 0.00/0.02/0.17  true fail 0.00  bound by m: m1=0.292 m2=22.8  -> score -0.29/-0.28/-0.13
+   family  4: heard 0.01/0.07/0.31  true fail 0.07  bound by m: m1=1.18 m2=58.1  -> score -1.17/-1.11/-0.87
+   family 16: heard 0.02/0.37/0.78  true fail 0.27  bound by m: m1=4.39 m2=192  -> score -4.37/-4.02/-3.62
+T 1000-2000 reach 9.20 = 1.33 log T (primes to 9897, 13 bumps) | moving hears 1.00/1.00/1.00
+   family  1: heard 0.02/0.11/0.28  true fail 0.04  bound by m: m1=0.458  -> score -0.44/-0.35/-0.18
+   family  4: heard 0.05/0.35/0.57  true fail 0.15  bound by m: m1=1.82  -> score -1.77/-1.47/-1.26
+   family 16: heard 0.19/0.67/0.97  true fail 0.47  bound by m: m1=6.73  -> score -6.54/-6.06/-5.76
+T 2000-3900 reach 5.00 = 0.66 log T (primes to 148, 6 bumps) | moving hears 0.00/0.00/0.00
+   family  1: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.0358 m2=0.0102 m3=0.0202  -> score -0.01/-0.01/-0.01
+   family  4: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.223 m2=0.0733 m3=0.186  -> score -0.07/-0.07/-0.07
+   family 16: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.895 m2=0.291 m3=0.715  -> score -0.29/-0.29/-0.29
+T 2000-3900 reach 5.60 = 0.74 log T (primes to 270, 7 bumps) | moving hears 0.00/0.00/0.02
+   family  1: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.0465 m2=0.0357 m3=0.162  -> score -0.04/-0.04/-0.04
+   family  4: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.302 m2=0.216 m3=1.32  -> score -0.22/-0.22/-0.22
+   family 16: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=1.23 m2=0.86 m3=5.44  -> score -0.86/-0.86/-0.86
+T 2000-3900 reach 6.20 = 0.82 log T (primes to 493, 8 bumps) | moving hears 0.00/0.00/0.32
+   family  1: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.0547 m2=0.0924  -> score -0.05/-0.05/-0.05
+   family  4: heard 0.00/0.00/0.00  true fail 0.00  bound by m: m1=0.398 m2=0.583  -> score -0.40/-0.40/-0.40
+   family 16: heard 0.00/0.00/0.03  true fail 0.00  bound by m: m1=1.51 m2=2.01  -> score -1.51/-1.51/-1.47
+T 2000-3900 reach 7.40 = 0.97 log T (primes to 1636, 10 bumps) | moving hears 0.14/0.64/0.94
+   family  1: heard 0.00/0.00/0.03  true fail 0.00  bound by m: m1=0.0967 m2=1.47  -> score -0.10/-0.10/-0.07
+   family  4: heard 0.00/0.00/0.07  true fail 0.03  bound by m: m1=0.644 m2=5.24  -> score -0.64/-0.64/-0.57
+   family 16: heard 0.00/0.02/0.17  true fail 0.05  bound by m: m1=2.5 m2=19.7  -> score -2.50/-2.49/-2.33
+T 2000-3900 reach 8.00 = 1.05 log T (primes to 2981, 11 bumps) | moving hears 0.88/1.00/1.00
+   family  1: heard 0.00/0.01/0.17  true fail 0.00  bound by m: m1=0.158 m2=7.17  -> score -0.16/-0.15/+0.01
+   family  4: heard 0.00/0.01/0.18  true fail 0.02  bound by m: m1=0.783 m2=15.8  -> score -0.78/-0.77/-0.60
+   family 16: heard 0.00/0.08/0.42  true fail 0.07  bound by m: m1=2.99 m2=61.5  -> score -2.99/-2.91/-2.57
+T 2000-3900 reach 8.60 = 1.13 log T (primes to 5432, 12 bumps) | moving hears 1.00/1.00/1.00
+   family  1: heard 0.00/0.03/0.27  true fail 0.00  bound by m: m1=0.225 m2=25.1  -> score -0.22/-0.19/+0.04
+   family  4: heard 0.00/0.11/0.37  true fail 0.03  bound by m: m1=1.03 m2=56.4  -> score -1.03/-0.93/-0.67
+   family 16: heard 0.02/0.19/0.83  true fail 0.11  bound by m: m1=3.73 m2=204  -> score -3.71/-3.54/-2.90
+T 2000-3900 reach 9.80 = 1.29 log T (primes to 18034, 14 bumps) | moving hears 1.00/1.00/1.00
+   family  1: heard 0.00/0.14/0.37  true fail 0.01  bound by m: m1=0.378  -> score -0.38/-0.24/-0.01
+   family  4: heard 0.03/0.32/0.66  true fail 0.09  bound by m: m1=1.56  -> score -1.54/-1.25/-0.90
+   family 16: heard 0.09/0.59/0.97  true fail 0.27  bound by m: m1=5.75  -> score -5.65/-5.15/-4.78
