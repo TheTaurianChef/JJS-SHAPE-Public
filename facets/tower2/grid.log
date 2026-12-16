@@ -1,0 +1,10 @@
+p = 2, floor 1: R/(tau_1) = Z/4  (total p-length 2)
+p = 2, floor 2: R/(tau_2) = Z/4 x Z/4  (total p-length 4)
+p = 3, floor 1: R/(tau_1) = Z/9  (total p-length 2)
+p = 3, floor 2: R/(tau_2) = Z/9 x Z/9  (total p-length 4)
+p = 5, floor 1: R/(tau_1) = Z/25  (total p-length 2)
+p = 5, floor 2: R/(tau_2) = Z/25 x Z/25  (total p-length 4)
+Fermat x^p = x on whole numbers modulo tau_n: governed by the Z/p^2 piece -> holds for 1/p of x at every floor
+  archimedean size of tau_n for p = 2: 1.4142, 1.1892, 1.0905, 1.0443, 1.0219, 1.0109
+  archimedean size of tau_n for p = 3: 1.7321, 1.3161, 1.1472, 1.0711, 1.0349, 1.0173
+  archimedean size of tau_n for p = 5: 2.2361, 1.4953, 1.2228, 1.1058, 1.0516, 1.0255

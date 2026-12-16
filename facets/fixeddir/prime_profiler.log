@@ -1,0 +1,18 @@
+T 1000-1500, 332 prime powers up to 1997, min pressure 5.07
+provable (MV) share 5.76 = diagonal (true mean) 3.64 + frequency-collision 2.12
+empirical Frobenius mean 3.63; true worst one-sided push (all directions) 0.98
+biggest contributors (prime power: share of provable bound, of which collision part):
+   n =       5: 0.262  (collision 0.020)
+   n =       7: 0.232  (collision 0.029)
+   n =      11: 0.227  (collision 0.023)
+   n =      13: 0.206  (collision 0.021)
+   n =       3: 0.195  (collision 0.012)
+   n =      17: 0.182  (collision 0.043)
+   n =      31: 0.167  (collision 0.062)
+   n =      23: 0.162  (collision 0.030)
+   n =      19: 0.155  (collision 0.022)
+   n =      29: 0.146  (collision 0.032)
+   n in [1, 10):    7 prime powers, share 0.96 (collision 0.08)
+   n in [10, 100):   28 prime powers, share 2.54 (collision 0.64)
+   n in [100, 1000):  158 prime powers, share 2.26 (collision 1.40)
+   n in [1000, 1e+09):  139 prime powers, share 0.00 (collision 0.00)

@@ -1,0 +1,6 @@
+p =  2: R_p/(tau) = Z/4 (= Z/p^2: True); x^p = x mod tau holds for 2/4 = 0.500 of x (1/p = 0.500; free would be 1)
+p =  3: R_p/(tau) = Z/9 (= Z/p^2: True); x^p = x mod tau holds for 3/9 = 0.333 of x (1/p = 0.333; free would be 1)
+p =  5: R_p/(tau) = Z/25 (= Z/p^2: True); x^p = x mod tau holds for 5/25 = 0.200 of x (1/p = 0.200; free would be 1)
+p =  7: R_p/(tau) = Z/49 (= Z/p^2: True); x^p = x mod tau holds for 7/49 = 0.143 of x (1/p = 0.143; free would be 1)
+p = 11: R_p/(tau) = Z/121 (= Z/p^2: True); x^p = x mod tau holds for 11/121 = 0.091 of x (1/p = 0.091; free would be 1)
+archimedean side: complex embeddings kill eps, so |.| sees only Z[sqrt p]: the doubled part has no size.

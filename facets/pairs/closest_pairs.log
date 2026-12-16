@@ -1,0 +1,15 @@
+3271 normalised gaps, mean 1.000
+  s     share of gaps < s   GUE (surmise)   Poisson
+  0.1   0.0003             0.0011          0.0952
+  0.2   0.0037             0.0084          0.1813
+  0.3   0.0141             0.0273          0.2592
+  0.5   0.0874             0.1120          0.3935
+  1.0   0.5445             0.5331          0.6321
+
+smallest normalised gap by height band:
+  400-1300: 0.180 at t = 1054.89  (695 gaps; expected smallest under GUE ~ 0.109)
+  1300-2200: 0.089 at t = 1977.22  (805 gaps; expected smallest under GUE ~ 0.104)
+  2200-3100: 0.160 at t = 2941.34  (865 gaps; expected smallest under GUE ~ 0.102)
+  3100-4000: 0.125 at t = 3824.48  (906 gaps; expected smallest under GUE ~ 0.100)
+
+closest pairs (Lehmer-type): t 1977.174 & 1977.271, gap 0.089; t 3824.419 & 3824.541, gap 0.125; t 1329.044 & 1329.205, gap 0.138; t 3866.822 & 3866.972, gap 0.153; t 3682.419 & 3682.572, gap 0.155; t 2941.262 & 2941.425, gap 0.160

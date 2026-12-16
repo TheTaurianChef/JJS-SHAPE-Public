@@ -1,0 +1,10 @@
+T 1000-1500, facet dimension 8, pressure 5.07
+  Frobenius MV (provable today):            5.76
+  matrix Khintchine (if primes independent): 19.64   (2e log 2d = 15.07 x floor)
+  second-moment floor (provable, MV):        1.30   (without collision penalty 0.66)
+  truth: E||X||^2 two-sided 1.28; one-sided worst push 0.98
+T 2500-3500, facet dimension 10, pressure 5.99
+  Frobenius MV (provable today):            9.32
+  matrix Khintchine (if primes independent): 32.77   (2e log 2d = 16.29 x floor)
+  second-moment floor (provable, MV):        2.01   (without collision penalty 0.77)
+  truth: E||X||^2 two-sided 1.38; one-sided worst push 1.00

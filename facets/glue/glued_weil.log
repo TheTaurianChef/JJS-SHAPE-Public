@@ -1,0 +1,7 @@
+validation (L = 1): form diagonal vs sum over 1500 zeros: ['0.00000 vs 0.00000', '0.00002 vs 0.00002', '0.00048 vs 0.00048']
+
+  L   | min eigenvalue: plain Q / Jason glue (ramified floor 1, eps nilpotent) | eps counted as extra multiplicity at 2,3,5,7
+  0.5 | +1.730e-06 / +1.730e-06 (identical)  | delta 0.05: -2.023e-04, 0.25: -1.545e-03, 1.0: -9.288e-03
+  1.0 | -2.713e-07 / -2.713e-07 (identical)  | delta 0.05: -1.658e-02, 0.25: -8.291e-02, 1.0: -3.318e-01
+  1.5 | -3.627e-06 / -3.627e-06 (identical)  | delta 0.05: -6.572e-02, 0.25: -3.286e-01, 1.0: -1.314e+00
+  2.0 | -5.486e-06 / -5.486e-06 (identical)  | delta 0.05: -1.563e-01, 0.25: -7.814e-01, 1.0: -3.126e+00
