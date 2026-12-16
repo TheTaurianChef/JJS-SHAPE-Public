@@ -1,0 +1,15 @@
+T 2000-3900 reach 8.00 = 1.05 log T | moving hears 0.88/1.00/1.00
+   family  1: heard 0.00/0.01/0.17  true fail 0.00  whole MV 0.158 -> split 0.158 at whole  score -0.15 (0.2) / +0.01 (0.3)
+      single direction, small-part moment / large-part mean square by cut: c0.25: m1 0.005+0.153, m2 0.0000  c0.33: m1 0.005+0.153, m2 0.0001  c0.5: m1 0.007+0.151, m2 0.0001  c0.6: m1 0.007+0.150, m2 0.0002  c0.75: m1 0.043+0.115, m2 0.0322
+   family  4: heard 0.00/0.01/0.18  true fail 0.02  whole MV 0.783 -> split 0.783 at whole  score -0.77 (0.2) / -0.60 (0.3)
+   family 16: heard 0.00/0.08/0.42  true fail 0.07  whole MV 2.991 -> split 2.991 at whole  score -2.91 (0.2) / -2.57 (0.3)
+T 1000-2000 reach 8.00 = 1.16 log T | moving hears 0.71/0.97/1.00
+   family  1: heard 0.00/0.07/0.23  true fail 0.02  whole MV 0.334 -> split 0.334 at whole  score -0.26 (0.2) / -0.10 (0.3)
+      single direction, small-part moment / large-part mean square by cut: c0.25: m1 0.030+0.304, m2 0.0023  c0.33: m1 0.033+0.301, m2 0.0030  c0.5: m1 0.040+0.294, m2 0.0056  c0.6: m1 0.063+0.271, m2 0.0184  c0.75: m1 0.163+0.171, m2 0.3556
+   family  4: heard 0.00/0.12/0.50  true fail 0.06  whole MV 1.274 -> split 1.274 at whole  score -1.15 (0.2) / -0.77 (0.3)
+   family 16: heard 0.04/0.41/0.84  true fail 0.21  whole MV 4.472 -> split 4.472 at whole  score -4.06 (0.2) / -3.63 (0.3)
+T 2000-3900 reach 9.00 = 1.18 log T | moving hears 0.83/0.99/1.00
+   family  1: heard 0.00/0.12/0.37  true fail 0.01  whole MV 0.328 -> split 0.328 at whole  score -0.20 (0.2) / +0.04 (0.3)
+      single direction, small-part moment / large-part mean square by cut: c0.25: m1 0.025+0.303, m2 0.0015  c0.33: m1 0.028+0.300, m2 0.0022  c0.5: m1 0.033+0.295, m2 0.0036  c0.6: m1 0.041+0.286, m2 0.0073  c0.75: m1 0.116+0.211, m2 0.2025
+   family  4: heard 0.02/0.20/0.52  true fail 0.06  whole MV 1.302 -> split 1.302 at whole  score -1.10 (0.2) / -0.78 (0.3)
+   family 16: heard 0.02/0.47/0.97  true fail 0.19  whole MV 4.575 -> split 4.575 at whole  score -4.11 (0.2) / -3.61 (0.3)
