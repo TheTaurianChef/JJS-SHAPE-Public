@@ -1,0 +1,9 @@
+3177 orbits
+0 0 s
+500 77 s
+1000 176 s
+1500 276 s
+2000 385 s
+2500 499 s
+3000 621 s
+closed with margin > 1e-9: 3161 | ties |m|<=1e-9: 0 | open (UB > LB): 16

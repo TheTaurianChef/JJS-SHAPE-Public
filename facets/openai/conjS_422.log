@@ -1,0 +1,8 @@
+1055 orbits 20 s
+0 {'full': [1, 0], 'sub': [4, 0], 'light_full': [1, 0]} 20 s
+200 {'full': [201, 0], 'sub': [804, 0], 'light_full': [201, 0]} 96 s
+400 {'full': [401, 0], 'sub': [1602, 2], 'light_full': [400, 1]} 140 s
+600 {'full': [601, 0], 'sub': [2402, 2], 'light_full': [600, 1]} 201 s
+800 {'full': [800, 1], 'sub': [3199, 5], 'light_full': [799, 2]} 269 s
+1000 {'full': [1000, 1], 'sub': [3993, 11], 'light_full': [998, 3]} 321 s
+FINAL {'full': [1054, 1], 'sub': [4207, 13], 'light_full': [1051, 4]} | fails: 14

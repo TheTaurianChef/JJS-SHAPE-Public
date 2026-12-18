@@ -1,0 +1,12 @@
+{
+ "N": 10000000,
+ "pi(N)": 664579,
+ "lane(N)": 166104,
+ "lane share": 0.24993868298576993,
+ "max |pi-Li|/Schoenfeld ceiling (x>=2657)": 0.8833437153879369,
+ "max |lane-Li/4|/ (sqrt x log x /(8pi))": 0.4339163081837396,
+ "share of sample points with lane below Li/4": 1.0,
+ "share of sample points with pi below Li": 1.0,
+ "max |pi-Li|/sqrt(x)": 0.42002339875005673,
+ "max |lane-Li/4|/sqrt(x)": 0.25015721270291763
+}

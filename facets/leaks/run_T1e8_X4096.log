@@ -1,0 +1,20 @@
+T=1e+08 X=4096 primes=564 blocks=11 samples=100000 s^2=2.3820 mean|P|^2=2.3721
+
+Part 1: |P|^2 / sum|B_j|^2  (1 = leaks cancel, >1 = leaks add)
+  |P|^2 >  0 s^2: primes n=100000 ratio= 1.00 align=0.322 | independent-arrows model n=100000 ratio= 1.00 align=0.322
+  |P|^2 >  2 s^2: primes n= 13176 ratio= 2.46 align=0.567 | independent-arrows model n= 13411 ratio= 2.45 align=0.567
+  |P|^2 >  4 s^2: primes n=  1504 ratio= 3.60 align=0.684 | independent-arrows model n=  1483 ratio= 3.63 align=0.684
+  |P|^2 >  6 s^2: primes n=   128 ratio= 4.50 align=0.755 | independent-arrows model n=   142 ratio= 4.57 align=0.757
+  |P|^2 >  8 s^2: primes n=     9 ratio= 5.37 align=0.815 | independent-arrows model n=    11 ratio= 5.41 align=0.809
+
+Part 2: Prob(|P| > V), V^2 = v s^2
+     v      truth      gauss     whole2     wholeK     blocks      split      model
+     2   1.32e-01   1.35e-01   5.00e-01   5.00e-01   1.00e+00   1.00e+00   1.34e-01
+     3   4.59e-02   4.98e-02   3.33e-01   2.60e-01   1.00e+00   6.60e-01   4.61e-02
+     4   1.50e-02   1.83e-02   2.50e-01   1.46e-01   1.00e+00   4.09e-01   1.48e-02
+     5   4.51e-03   6.74e-03   2.00e-01   9.34e-02   1.00e+00   2.62e-01   4.73e-03
+     6   1.28e-03   2.48e-03   1.67e-01   6.49e-02   1.00e+00   1.82e-01   1.42e-03
+     7   3.50e-04   9.12e-04   1.43e-01   4.77e-02   1.00e+00   1.34e-01   3.10e-04
+     8   9.00e-05   3.35e-04   1.25e-01   3.65e-02   1.00e+00   1.02e-01   1.10e-04
+    10   2.00e-05   4.54e-05   1.00e-01   2.34e-02   1.00e+00   6.55e-02   1.00e-05
+    12   0.00e+00   6.14e-06   8.33e-02   1.62e-02   1.00e+00   4.55e-02   0.00e+00

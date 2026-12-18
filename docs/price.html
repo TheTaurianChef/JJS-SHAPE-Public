@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price, the split and the primes</title>
+<meta name="claude:search" content="A 3D lab model of the entropy-Crofton tensor price. At the centre, a small tensor drawn as threads between label beads on three posts; split its lightest or heaviest label and watch the price hold or rise. Around it, an armor shell with one plate per prime, whose thickness is the price at that prime, switchable between the plain and the repaired price. Resembles an armored sphere or geodesic dome model.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* IDEA the armored sphere, now with the tensor price inside: core = a tensor on three posts, shell = one plate per prime
+   COLOUR ice ground, ink, hot pink for shortfalls and price rises, steel blue for held prices, amber for the bad prime */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#dff1f7);--soft:light-dark(#4b6b78,#8fb3c1);--panel:light-dark(#ffffff,#0b3040);--line:light-dark(#b7d6e1,#1d4a5c);--pink:#ff2e7e;--steel:light-dark(#1b6f8c,#5cc3e6);--amber:#f0a020;--strip:light-dark(#c9e7f1,#0f3a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{max-width:1240px;margin:0 auto;padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1{font:700 clamp(30px,4vw,46px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 10px;max-width:24ch}
+h2{font:700 21px/1.2 "Space Grotesk",sans-serif;margin:0 0 8px}
+.lede{color:var(--soft);max-width:72ch;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.rig{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+#scene{position:relative;height:min(70vh,640px);min-height:380px;border-radius:8px;overflow:hidden;background:var(--strip)}
+#scene canvas{display:block;width:100%;height:100%;touch-action:none}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+#tip{position:absolute;left:12px;bottom:10px;right:12px;font-size:13px;color:var(--soft)}
+.side{display:grid;gap:16px;align-content:start}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.hot{border:0;background:var(--pink);color:#fff}
+button:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.read div{border-top:1px solid var(--line);padding-top:6px}
+.read b{display:block;font:700 24px/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.read span{font-size:13px;color:var(--soft)}
+.status{margin-top:12px;padding:10px 12px;border-radius:8px;font-weight:600;background:var(--strip)}
+.cap{font:600 14px/1.3 Inter,sans-serif;color:var(--soft);margin:0 0 6px}
+@media(max-width:860px){.rig{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band">
+<h1>The price, the split and the primes</h1>
+<p class="lede">Inside: a small tensor on three posts, its price set by how much the posts share. Outside: one armor plate per prime, as thick as the price of a cubic-built tensor at that prime. Split a label, or switch to the repaired price, and watch what holds.</p>
+<div class="rig">
+ <div class="card"><div id="scene"><div id="loading">Loading the 3D model…</div><div id="tip">Drag to turn · tap a plate to read its prime</div></div></div>
+ <div class="side">
+  <div class="card">
+   <p class="cap">The core tensor (3 × 2 × 2, W-shaped)</p>
+   <div class="row"><button class="hot" id="sl">Split the lightest label</button><button id="sh">Split the heaviest label</button><button id="rs">Reset</button></div>
+   <div class="read"><div><b id="p0">1.377</b><span>price before (bits)</span></div><div><b id="p1">–</b><span>price after the split</span></div></div>
+   <div class="status" id="cst">Label weights at the first post: 0.67, 0.33, 0. The empty bead is the lightest.</div>
+  </div>
+  <div class="card">
+   <p class="cap">The armor shell (primes below 500)</p>
+   <div class="row"><button id="mp" aria-pressed="true">Plain price</button><button id="mr" aria-pressed="false">Repaired price</button></div>
+   <div class="read"><div><b id="nS">0</b><span>plates that fall short</span></div><div><b id="sS">0</b><span>total shortfall (bits)</span></div></div>
+   <div class="status" id="pst">Tap a plate to read its prime.</div>
+  </div>
+ </div>
+</div>
+</div>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.notes h3{font:700 18px/1.2 "Space Grotesk",sans-serif;margin:0 0 6px}
+.notes p{margin:0;color:var(--soft);font-size:15px}
+.bar{height:10px;border-radius:5px;background:var(--line);margin:10px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--steel)}
+.bar i.pk{background:var(--pink)}
+.notes b.t{font-size:14px}
+@media(max-width:860px){.notes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="band">
+<h2>Where the three properties stand</h2>
+<div class="notes">
+ <div class="card"><h3>1. Never rises under restriction</h3><div class="bar"><i style="width:85%"></i></div><b class="t">Mostly done</b><p>Proved where a map acts label by label. The split case: lightest-label rule, 0 failures on every 3×2×2 and 3×3×2 tensor over two elements and 1,590 over three. Two pieces still rest on the computer.</p></div>
+ <div class="card"><h3>2. Adds up over products</h3><div class="bar"><i style="width:60%"></i></div><b class="t">Holding</b><p>In the best basis, the product's price was exactly the sum in all 150 random pairs, and a guided search of mixed bases found nothing cheaper for 6 pairs. Evidence, not proof.</p></div>
+ <div class="card"><h3>3. Same price at every prime</h3><div class="bar"><i class="pk" style="width:45%"></i></div><b class="t">Fails plain, holds repaired</b><p>The plain price drops at primes where the cubic splits, about one in six, forever. Priced with the missing roots allowed, every prime except 23 gives 2.057.</p></div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const box = $('scene');
+if (!window.THREE) { $('loading').textContent = 'The 3D library did not load.'; }
+else {
+$('loading').remove();
+const R = new THREE.WebGLRenderer({antialias: true, alpha: true});
+R.setPixelRatio(Math.min(devicePixelRatio, 2)); box.prepend(R.domElement);
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+cam.position.set(0, 2.2, 10); cam.lookAt(0, 0, 0);
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(4, 6, 8); scene.add(sun);
+const world = new THREE.Group(); scene.add(world);
+const col = n => new THREE.Color(css(n) || '#1b6f8c');
+const PINK = new THREE.Color('#ff2e7e'), AMBER = new THREE.Color('#f0a020'), GREY = new THREE.Color('#9fb4bd');
+
+// ---- core: three posts, label beads, support cells as closed threads
+const core = new THREE.Group(); world.add(core);
+const post = i => { const a = Math.PI / 2 + i * 2 * Math.PI / 3; return [1.25 * Math.cos(a), 1.25 * Math.sin(a)]; };
+for (let i = 0; i < 3; i++) {
+  const [x, z] = post(i), m = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 1.8, 8), new THREE.MeshStandardMaterial({color: col('--soft')}));
+  m.position.set(x, 0, z); core.add(m);
+}
+const beadY = (n, k) => n === 3 ? [-0.55, 0, 0.55][k] : [-0.3, 0.3][k];
+const pos = (site, n, k) => { const [x, z] = post(site); return new THREE.Vector3(x, beadY(n, k), z); };
+let coreItems = [];
+function clearCore() { coreItems.forEach(o => core.remove(o)); coreItems = []; }
+function drawCore(n0, cells, P, wts, hot) {
+  clearCore();
+  const steel = col('--steel');
+  for (let k = 0; k < n0; k++) {
+    const empty = wts && wts[k] < 1e-6, c = hot === k ? PINK : empty ? GREY : steel;
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 14), new THREE.MeshStandardMaterial({color: c, transparent: empty, opacity: empty ? 0.45 : 1}));
+    b.position.copy(pos(0, n0, k)); core.add(b); coreItems.push(b);
+  }
+  for (const s of [1, 2]) for (let k = 0; k < 2; k++) {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 14), new THREE.MeshStandardMaterial({color: steel}));
+    b.position.copy(pos(s, 2, k)); core.add(b); coreItems.push(b);
+  }
+  cells.forEach((c, i) => {
+    const pts = [pos(0, n0, c[0]), pos(1, 2, c[1]), pos(2, 2, c[2])];
+    const mid = pts.reduce((a, p) => a.add(p.clone()), new THREE.Vector3()).multiplyScalar(1 / 3);
+    const ctrl = pts.map(p => p.clone().lerp(mid, 0.12));
+    const curve = new THREE.CatmullRomCurve3(ctrl, true);
+    const w = P[i], r = w > 1e-6 ? 0.012 + 0.05 * Math.sqrt(w) : 0.006;
+    const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 60, r, 8, true),
+      new THREE.MeshStandardMaterial({color: w > 1e-6 ? (hot != null && hot >= 0 ? PINK : steel) : GREY, transparent: true, opacity: w > 1e-6 ? 0.9 : 0.35}));
+    core.add(m); coreItems.push(m);
+  });
+}
+const T0 = {n0: 3, cells: [[0,0,0],[0,0,1],[0,1,0],[1,0,0]], P: [0, 1/3, 1/3, 1/3], w: [2/3, 1/3, 0]};
+const SPL = {
+  light: {cells: [[0,0,0],[0,0,1],[0,1,0],[1,0,0]], P: [0, 1/3, 1/3, 1/3], price: 1.3774},
+  heavy: {cells: [[0,0,1],[0,1,0],[1,0,0],[1,0,1],[1,1,0]], P: [0.5, 0, 0, 0, 0.5], price: 1.5}
+};
+drawCore(3, T0.cells, T0.P, T0.w, null);
+function split(kind) {
+  const s = SPL[kind], j = kind === 'light' ? 2 : 0;
+  drawCore(3, T0.cells, T0.P, T0.w, j);
+  setTimeout(() => {
+    drawCore(2, s.cells, s.P, null, s.price > 1.3775 ? 1 : null);
+    $('p1').textContent = s.price.toFixed(3);
+    $('p1').style.color = s.price > 1.3775 ? '#ff2e7e' : '';
+    $('cst').textContent = kind === 'light'
+      ? 'Lightest split: the empty label folds into the other two and the price holds at 1.377.'
+      : 'Heaviest split: the heavy label is copied into two, the threads can carry more, and the price rises to 1.5. Not allowed.';
+  }, 700);
+}
+$('sl').onclick = () => split('light'); $('sh').onclick = () => split('heavy');
+$('rs').onclick = () => { drawCore(3, T0.cells, T0.P, T0.w, null); $('p1').textContent = '–'; $('p1').style.color = '';
+  $('cst').textContent = 'Label weights at the first post: 0.67, 0.33, 0. The empty bead is the lightest.'; };
+
+// ---- shell: one plate per prime, f(x) = x^3 - x - 1
+const primes = []; for (let n = 2; n < 500; n++) { let ok = true; for (let d = 2; d * d <= n; d++) if (n % d === 0) { ok = false; break; } if (ok) primes.push(n); }
+const roots = p => { let r = 0; for (let x = 0; x < p; x++) if (((x * x * x - x - 1) % p + p) % p === 0) r++; return r; };
+const info = primes.map(p => { const r = p === 23 ? -1 : roots(p);
+  return {p, kind: r === -1 ? 'repeated root' : r === 3 ? 'three roots' : r === 1 ? 'root + quadratic' : 'no roots'}; });
+const shell = new THREE.Group(); world.add(shell); const plates = [];
+const GA = Math.PI * (3 - Math.sqrt(5)), RS = 3.5;
+info.forEach((d, i) => {
+  const y = 1 - 2 * (i + 0.5) / info.length, rr = Math.sqrt(1 - y * y), th = GA * i;
+  const nrm = new THREE.Vector3(Math.cos(th) * rr, y, Math.sin(th) * rr);
+  const g = new THREE.CylinderGeometry(0.34, 0.34, 1, 6); g.rotateX(Math.PI / 2);
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color: 0xffffff, transparent: true, opacity: 0.92, roughness: 0.5}));
+  m.position.copy(nrm.clone().multiplyScalar(RS)); m.lookAt(0, 0, 0); m.userData = d; shell.add(m); plates.push(m);
+});
+let mode = 'plain';
+// plain: global price = K-rational value 2.0703; split primes measured <= 2.0573; root+quadratic not priced yet
+// repaired: every prime except 23 equivalent to the canonical form, 2.0573
+function priceAt(d) {
+  if (d.kind === 'repeated root') return null;
+  if (mode === 'repaired') return 2.0573;
+  return d.kind === 'three roots' ? 2.0573 : d.kind === 'no roots' ? 2.0703 : null;
+}
+function paint() {
+  const steel = col('--steel'), glob = mode === 'plain' ? 2.0703 : 2.0573; let n = 0, s = 0;
+  plates.forEach(m => {
+    const d = m.userData, v = priceAt(d), mat = m.material;
+    if (d.kind === 'repeated root') { mat.color.copy(AMBER); mat.opacity = 0.95; m.scale.z = 0.12; return; }
+    if (v == null) { mat.color.copy(GREY); mat.opacity = 0.35; m.scale.z = 0.08; return; }
+    const short = glob - v > 1e-6; if (short) { n++; s += glob - v; }
+    mat.color.copy(short ? PINK : steel); mat.opacity = 0.92; m.scale.z = 0.06 + (v - 2.05) * 16;
+  });
+  $('nS').textContent = n; $('sS').textContent = s.toFixed(3);
+  $('pst').textContent = mode === 'plain'
+    ? 'Plain price: pink plates fall 0.013 bit short at every prime where the cubic splits. They never stop coming, so the total grows without end. Grey plates are not priced yet.'
+    : 'Repaired price: every plate is 2.057 except the amber one at 23, where the cubic has a repeated root. Nothing falls short.';
+}
+paint();
+$('mp').onclick = () => { mode = 'plain'; $('mp').setAttribute('aria-pressed', 'true'); $('mr').setAttribute('aria-pressed', 'false'); paint(); };
+$('mr').onclick = () => { mode = 'repaired'; $('mr').setAttribute('aria-pressed', 'true'); $('mp').setAttribute('aria-pressed', 'false'); paint(); };
+
+// ---- interaction: drag to turn, tap a plate
+let drag = null, rotY = 0.4, rotX = 0.25, moved = 0;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+R.domElement.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; moved = 0; R.domElement.setPointerCapture(e.pointerId); });
+R.domElement.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+  moved += Math.abs(dx) + Math.abs(dy); rotY += dx * 0.008; rotX = Math.max(-1.2, Math.min(1.2, rotX + dy * 0.008)); drag = [e.clientX, e.clientY]; });
+R.domElement.addEventListener('pointerup', e => { drag = null; if (moved > 6) return;
+  const r = R.domElement.getBoundingClientRect(), v = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  const ray = new THREE.Raycaster(); ray.setFromCamera(v, cam); const hit = ray.intersectObjects(plates)[0];
+  if (hit) { const d = hit.object.userData, v2 = priceAt(d);
+    $('pst').textContent = `p = ${d.p}: ${d.kind}. ` + (v2 == null ? (d.kind === 'repeated root' ? 'The one bad prime for this cubic.' : 'Not priced yet in the plain version.') : `Price ${v2.toFixed(4)} bits.`); } });
+function size() { const w = box.clientWidth, h = box.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+const ro = new ResizeObserver(size); ro.observe(box); size();
+(function loop() { if (!drag && !still) rotY += 0.0025; world.rotation.set(rotX, rotY, 0); shell.rotation.y = still ? 0 : shell.rotation.y - 0.001;
+  R.render(scene, cam); requestAnimationFrame(loop); })();
+}
+}
+</script>
+</body></html>
