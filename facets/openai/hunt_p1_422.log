@@ -1,0 +1,14 @@
+236 3x2x2 orbits priced 90 s
+1055 4x2x2 orbits 104 s
+0 orbits, 15 pairs, 0 flags, worst 0.0 104 s
+100 orbits, 1515 pairs, 0 flags, worst 0.0 136 s
+200 orbits, 3015 pairs, 0 flags, worst 0.0 183 s
+300 orbits, 4515 pairs, 0 flags, worst 0.0 236 s
+400 orbits, 6015 pairs, 0 flags, worst 0.0 297 s
+500 orbits, 7515 pairs, 0 flags, worst 0.0 367 s
+600 orbits, 9015 pairs, 0 flags, worst 0.0 445 s
+700 orbits, 10515 pairs, 0 flags, worst 0.0 528 s
+800 orbits, 12015 pairs, 0 flags, worst 0.0 614 s
+900 orbits, 13515 pairs, 0 flags, worst 0.0 709 s
+1000 orbits, 15015 pairs, 0 flags, worst 0.0 823 s
+FINAL: 15825 (T, B) pairs; 0 flagged; max Hm(BT) - Hc(T) = 0.0

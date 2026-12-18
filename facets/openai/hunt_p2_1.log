@@ -1,0 +1,1 @@
+{'pair': 'WxW', 'target': 2.7548875021634682, 'best_fast': np.float64(2.7548874815546913), 'best_strong': np.float64(2.7548874922941713), 'n_cells': 15, 'secs': 209}

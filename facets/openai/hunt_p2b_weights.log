@@ -1,0 +1,8 @@
+weights (0.9, 0.3, 0.6) Hm(W) 1.6780 Hm(GHZ) 1.8000
+{'case': 'WxW', 'w': [0.9, 0.3, 0.6], 'target': np.float64(3.356068670927444), 'best': np.float64(3.356049270025251), 'cells': 13, 'secs': 29, 'hard': np.float64(3.356068670805959)}
+{'case': 'WxGHZ', 'w': [0.9, 0.3, 0.6], 'target': np.float64(3.4780343354637218), 'best': np.float64(3.4601853901143027), 'cells': 17, 'secs': 29, 'hard': np.float64(3.4780343339379707)}
+{'case': 'GHZxGHZ', 'w': [0.9, 0.3, 0.6], 'target': np.float64(3.5999999999999996), 'best': np.float64(3.525492452795902), 'cells': 24, 'secs': 38, 'hard': np.float64(3.5999999892988797)}
+weights (0.2, 1.0, 0.45) Hm(W) 1.5584 Hm(GHZ) 1.6500
+{'case': 'WxW', 'w': [0.2, 1.0, 0.45], 'target': np.float64(3.1167649215300637), 'best': np.float64(3.116284519269957), 'cells': 14, 'secs': 32, 'hard': np.float64(3.116764920825113)}
+{'case': 'WxGHZ', 'w': [0.2, 1.0, 0.45], 'target': np.float64(3.2083824607650318), 'best': np.float64(3.1631469303186233), 'cells': 17, 'secs': 30, 'hard': np.float64(3.2083824605050433)}
+{'case': 'GHZxGHZ', 'w': [0.2, 1.0, 0.45], 'target': np.float64(3.3000000000000003), 'best': np.float64(3.2506747712277972), 'cells': 20, 'secs': 36, 'hard': np.float64(3.299999994335217)}

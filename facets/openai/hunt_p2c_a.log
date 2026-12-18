@@ -1,0 +1,10 @@
+A1 best-basis price 1.7356
+A2 best-basis price 1.7356
+W best-basis price 1.3774
+GHZ best-basis price 1.5000
+start value (product of best bases): 3.1457 target 3.113
+{'case': 'A1xW', 'w': [0.5, 0.5, 0.5], 'target': np.float64(3.1130478168601843), 'best': np.float64(3.1349470971328444), 'cells': 28, 'secs': 81}
+start value (product of best bases): 3.1457 target 3.113
+{'case': 'A2xW', 'w': [0.5, 0.5, 0.5], 'target': np.float64(3.1130478168601843), 'best': np.float64(3.1349470971328444), 'cells': 28, 'secs': 72}
+start value (product of best bases): 3.5722 target 3.4712
+{'case': 'A1xA2', 'w': [0.5, 0.5, 0.5], 'target': np.float64(3.471208184112586), 'best': np.float64(3.4611672607853405), 'cells': 49, 'secs': 88, 'hard': np.float64(3.57372809428818)}
