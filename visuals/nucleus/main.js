@@ -105,3 +105,14 @@ function svCards(list, id, col) { const box = B(id); list.forEach(d => { const o
   const c = document.createElement('div'); c.style.cssText = 'background:#0d1a14;border-radius:10px;padding:8px;text-align:center'; c.appendChild(glyph(hexBits(d.k), col));
   c.insertAdjacentHTML('beforeend', `<div style="font-size:24px;line-height:1.2">${d.name.slice(0, sp)}</div><div style="font-size:13px;line-height:1.25">${d.k}. ${d.name.slice(sp + 1)}</div><div class="note" style="font-size:12px">${o} times, chance ${e.toFixed(0)}</div>`); box.appendChild(c) }) }
 svCards(SV.zeros.up, 'svup', '#ffd166'); svCards(SV.zeros.dn, 'svdn', '#9aa7a0');
+
+// ---- primes vs zeros scatter ----
+function psc() { const [x, W, Hh] = ctx('psc'), ups = new Set(SV.zeros.up.map(d => d.k)), dns = new Set(SV.zeros.dn.map(d => d.k));
+  const zx = PH.zz.slice(1), py = PH.pz.slice(1), ax = Math.max(...zx.map(Math.abs)) * 1.1, ay = Math.max(...py.map(Math.abs)) * 1.1;
+  const X = v => 50 + (v + ax) / (2 * ax) * (W - 70), Y = v => 20 + (ay - v) / (2 * ay) * (Hh - 60);
+  x.strokeStyle = '#1f3a2d'; x.beginPath(); x.moveTo(X(0), 20); x.lineTo(X(0), Hh - 40); x.moveTo(50, Y(0)); x.lineTo(W - 20, Y(0)); x.stroke();
+  x.fillStyle = '#9db3a6'; x.font = '12px Hanken Grotesk, sans-serif'; x.fillText('zeros avoid ←   → zeros favour', W / 2 - 80, Hh - 18); x.save(); x.translate(16, Hh / 2 + 60); x.rotate(-Math.PI / 2); x.fillText('primes avoid ←   → primes favour', 0, 0); x.restore();
+  for (let k = 1; k <= 64; k++) { const c = ups.has(k) ? '#ffd166' : dns.has(k) ? '#9aa7a0' : '#58b7ff'; x.fillStyle = c; x.beginPath(); x.arc(X(PH.zz[k]), Y(PH.pz[k]), 5, 0, 7); x.fill();
+    if (Math.abs(PH.pz[k]) > 33 || Math.abs(PH.zz[k]) > 7.5) { const nm = IC.names[k - 1]; x.fillStyle = '#eef3ee'; x.fillText(nm.slice(0, nm.indexOf(' ')), X(PH.zz[k]) + 8, Y(PH.pz[k]) + 4) } }
+  B('pnote').textContent = `The two line up: the correlation across all 64 hexagrams is ${PH.r.toFixed(2)} (1 would be a perfect match). All 13 of the zeros' favourites are favoured by the primes too, and 16 of the 19 they avoid are avoided by the primes too. Only Modesty flips. Controls: fake primes built from the 6k±1 rule alone, and fake primes with no rule, do not reproduce it (correlation with the real primes −0.47 and +0.21, and strongest pattern about 10 and 27 times weaker). The primes' version is weaker per gap than the zeros' (neighbouring prime gaps correlate at −0.035, the zeros at −0.45) and less symmetric: primes care more about tight runs than wide ones.` }
+const oldBin2 = charts; charts = function () { oldBin2(); psc() }; psc();
