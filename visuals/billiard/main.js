@@ -154,48 +154,79 @@ document.getElementById('tabS').addEventListener('click', () => setTable('stadiu
 
 
 
+
+// ---------- marble sets: the zeros, random values in the same range, or the elements ----------
+let mset = 'zeros', rseed = 1;
+const hueCol = f => { const c = new THREE.Color(); c.setHSL((0.5 + 0.55 * f) % 1, 1, 0.66); return c };
+const BLK = {s: 0xff6a4d, p: 0xffd166, d: 0x58b7ff, f: 0xc77dff};
+function rng(seed) { let x = (seed * 2654435761) >>> 0; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296) }
+function marbles(n) {
+  if (mset === 'elements') return D.el.map(e => ({v: e.e, c: new THREE.Color(BLK[e.b] || 0xffffff), s: e.s, name: e.n, z: e.z}));
+  const zs = D.zeros.slice(0, n);
+  if (mset === 'zeros') return zs.map((v, i) => ({v, c: hueCol(i / n), s: ''}));
+  const r = rng(rseed), lo = zs[0], hi = zs[n - 1];
+  return zs.map(() => lo + (hi - lo) * r()).sort((a, b) => a - b).map((v, i) => ({v, c: hueCol(i / n), s: ''}));
+}
+const MNAME = {zeros: 'the zeros', random: 'random values (same range as the zeros)', elements: 'the elements (first ionization energy)'};
+// symbol labels for element marbles
+const ELN = 120, elLab = [];
+for (let i = 0; i < ELN; i++) { const c = document.createElement('canvas'); c.width = 64; c.height = 64; const t = new THREE.CanvasTexture(c);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({map: t, transparent: true, depthWrite: false})); sp.scale.set(1.5, 1.5, 1); sp.visible = false; scene.add(sp); elLab.push({c, t, sp}) }
+function paintLabels(M) { M.forEach((m, i) => { if (i >= ELN) return; const L = elLab[i], x = L.c.getContext('2d'); x.clearRect(0, 0, 64, 64);
+  x.fillStyle = '#' + m.c.getHexString(); x.beginPath(); x.arc(32, 32, 28, 0, 7); x.fill(); x.fillStyle = '#0a1410'; x.font = 'bold 26px Hanken Grotesk, sans-serif';
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(m.s, 32, 34); L.t.needsUpdate = true }) }
+function hideEl() { elLab.forEach(l => l.sp.visible = false) }
+let M1 = marbles(120), N1 = M1.length;
+
 // ---------- view 3: the paths of the first 100 zeros, kept on the felt ----------
-const ZP = 100; let zrule = 'angle', zbounce = 5, zpaths = [], zshown = 0, zlast = 0;
+let ZP = 100, MS = []; let zrule = 'angle', zbounce = 5, zpaths = [], zshown = 0, zlast = 0;
 const zgrp = new THREE.Group(); scene.add(zgrp);
 function simPath(i) {
-  const g = D.zeros[i], p = [-1.5, 0.2]; let v, sp = 1; const keepMag = magnet, keepCb = onB; let nb = 0;
+  const g = MS[i].v, vmin = MS.reduce((m, o) => Math.min(m, o.v), Infinity), p = [-1.5, 0.2]; let v, sp = 1; const keepMag = magnet, keepCb = onB; let nb = 0;
   if (zrule === 'angle') { const a = g % (2 * Math.PI); v = [Math.cos(a), Math.sin(a)]; magnet = false }
-  else { sp = 0.9 * Math.sqrt(g / D.zeros[0]); v = [Math.cos(0.62) * sp, Math.sin(0.62) * sp]; magnet = true }
+  else { sp = 0.9 * Math.sqrt(g / vmin); v = [Math.cos(0.62) * sp, Math.sin(0.62) * sp]; magnet = true }
   onB = () => { nb++ }; const pts = [[p[0], p[1]]]; const dt = 0.004 / sp; let guard = 0;
   while (nb < zbounce && guard++ < 400000) { const before = nb; step(p, v, dt, -2); if (nb !== before || guard % 6 === 0) pts.push([p[0], p[1]]) }
   magnet = keepMag; onB = keepCb; return pts;
 }
 function buildZeroPaths() {
-  zgrp.children.slice().forEach(c => { c.geometry.dispose(); zgrp.remove(c) }); zpaths = [];
+  zgrp.children.slice().forEach(c => { c.geometry.dispose(); zgrp.remove(c) }); zpaths = []; MS = marbles(100); ZP = MS.length;
   for (let i = 0; i < ZP; i++) { const pts = simPath(i), arr = new Float32Array(pts.length * 3);
     pts.forEach((q, k) => { const w = toW(q, 0.08 + i * 0.004); arr.set([w.x, w.y, w.z], 3 * k) });
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(arr, 3)); geo.setDrawRange(0, 0);
-    const c = new THREE.Color(); c.setHSL((0.5 + 0.55 * i / ZP) % 1, 1, 0.66);
+    const c = MS[i].c;
     const line = new THREE.Line(geo, new THREE.LineBasicMaterial({color: c, transparent: true, opacity: 0.95})); zgrp.add(line); zpaths.push({line, n: pts.length, t: null}) }
   zshown = 0; zlast = clockT;
 }
 function runZeroPaths() {
   const every = 0.45 / speed; if (zshown < ZP && clockT - zlast > every) { zpaths[zshown].t = clockT; zshown++; zlast = clockT }
   zpaths.forEach(z => { if (z.t === null) return; const f = Math.min(1, (clockT - z.t) * speed / 1.2); z.line.geometry.setDrawRange(0, Math.max(2, Math.floor(z.n * f))) });
-  hs.textContent = (zrule === 'angle' ? 'Each zero leaves from the same spot, aimed at its own height read as an angle (14.13 radians, 21.02, …). ' : 'Magnet on. Each zero leaves the same spot in the same direction, with energy set by its height: higher zeros curl wider. ')
-    + `${zshown} of ${ZP} zeros drawn, ${zbounce} bounces each.`;
+  hs.textContent = `Marbles: ${MNAME[mset]}. ` + (zrule === 'angle' ? 'Same start; each aimed at its own value read as an angle. ' : 'Magnet on. Same start and direction; each value sets the energy, so larger values curl wider. ')
+    + `${zshown} of ${ZP} drawn, ${zbounce} bounces each.`;
 }
+
+const msB = document.getElementById('mset'), rdB = document.getElementById('redraw');
+function msRefresh() { msB.textContent = 'Marbles: ' + {zeros: 'the zeros', random: 'random (same range)', elements: 'the elements'}[mset]; rdB.hidden = mset !== 'random' || (view !== 1 && view !== 3); msB.hidden = view !== 1 && view !== 3 }
+msB.addEventListener('click', () => { mset = {zeros: 'random', random: 'elements', elements: 'zeros'}[mset]; msRefresh(); if (view === 3) buildZeroPaths(); else reset() });
+rdB.addEventListener('click', () => { rseed++; if (view === 3) buildZeroPaths(); else reset() });
+
 document.getElementById('zr').addEventListener('click', e => { zrule = zrule === 'angle' ? 'energy' : 'angle'; e.target.textContent = zrule === 'angle' ? 'Rule: direction from the zero' : 'Rule: energy from the zero (magnet)'; buildZeroPaths() });
 document.getElementById('zb').addEventListener('change', e => { zbounce = +e.target.value; document.getElementById('zbv').textContent = zbounce; buildZeroPaths() });
 document.getElementById('zall').addEventListener('click', () => { zpaths.forEach((z, i) => { z.t = clockT - 99 }); zshown = ZP });
 
 // views
 let view = 0; const ht = document.getElementById('ht'), hs = document.getElementById('hs');
-const TXT = ['One ball', 'One particle per zero', 'The table vibrating', 'Paths of the first 100 zeros'];
+const TXT = ['One ball', 'Marbles', 'The table vibrating', 'Lasting paths'];
 function reset() {
   bp = [-1.4, 0.3]; bv = [Math.cos(0.7) * 1.6, Math.sin(0.7) * 1.6]; tr = [];
-  for (let i = 0; i < NZ; i++) { zp[i] = [-1.5, 0.2]; const sp = 0.9 * Math.sqrt(D.zeros[i] / D.zeros[0]), a = 0.62 + i * 0.0006; zv[i] = [Math.cos(a) * sp, Math.sin(a) * sp] }
+  M1 = marbles(NZ); N1 = Math.min(NZ, M1.length); const vmin1 = M1.reduce((m, o) => Math.min(m, o.v), Infinity); zG.setDrawRange(0, N1); if (mset === 'elements') paintLabels(M1); hideEl();
+  for (let i = 0; i < N1; i++) { zp[i] = [-1.5, 0.2]; const sp = 0.9 * Math.sqrt(M1[i].v / vmin1), a = 0.62 + i * 0.0006; zv[i] = [Math.cos(a) * sp, Math.sin(a) * sp] }
   gPos.fill(0); T0 = clockT; if (typeof clearLayer === 'function') clearLayer();
 }
 let clockT = 0, T0 = 0;
 function setView(v) { view = v; [0, 1, 2, 3].forEach(k => document.getElementById('v' + k).setAttribute('aria-pressed', k === v));
   ball.visible = trail.visible = v === 0; zPts.visible = ghosts.visible = v === 1; mem.visible = v === 2; felt.visible = base.visible = v !== 2;
-  document.getElementById('ml').hidden = v !== 2; zgrp.visible = v === 3; document.getElementById('zctl').hidden = v !== 3; if (v === 3) { if (tshape !== 'stadium') setTable('stadium'); buildZeroPaths() } ht.textContent = TXT[v]; reset() }
+  document.getElementById('ml').hidden = v !== 2; zgrp.visible = v === 3; document.getElementById('zctl').hidden = v !== 3; if (v === 3) { if (tshape !== 'stadium') setTable('stadium'); buildZeroPaths() } ht.textContent = TXT[v]; reset(); msRefresh() }
 [0, 1, 2, 3].forEach(k => document.getElementById('v' + k).addEventListener('click', () => setView(k)));
 const magB = document.getElementById('mag'); magB.addEventListener('click', () => { magnet = !magnet; magB.setAttribute('aria-pressed', magnet); magB.textContent = magnet ? 'Magnet on' : 'Magnet off'; reset() });
 document.getElementById('rs').addEventListener('click', reset);
@@ -223,11 +254,12 @@ function frame(now) {
     trailG.attributes.position.needsUpdate = trailG.attributes.color.needsUpdate = true; ball.position.copy(toW(bp));
     hs.textContent = magnet ? 'The magnet curls every path. Run it backwards and it no longer fits the table.' : 'Rounded ends make the bounces unstable: the path never repeats and covers the whole felt.';
   } else if (view === 1) {
-    for (let i = 0; i < NZ; i++) { for (let k = 0; k < sub; k++) step(zp[i], zv[i], h, i); const w = toW(zp[i], 0.35), c = zc(i);
+    for (let i = 0; i < N1; i++) { for (let k = 0; k < sub; k++) step(zp[i], zv[i], h, i); const w = toW(zp[i], 0.35), c = M1[i].c;
+      if (mset === 'elements') { const L = elLab[i]; L.sp.visible = true; L.sp.position.set(w.x, 1.2, w.z) }
       zPos[3 * i] = w.x; zPos[3 * i + 1] = w.y; zPos[3 * i + 2] = w.z; zCol[3 * i] = c.r; zCol[3 * i + 1] = c.g; zCol[3 * i + 2] = c.b;
       const g = (Math.floor(clockT * 12) % ghostN) * NZ + i; gPos[3 * g] = w.x; gPos[3 * g + 1] = 0.15; gPos[3 * g + 2] = w.z; gCol[3 * g] = c.r; gCol[3 * g + 1] = c.g; gCol[3 * g + 2] = c.b }
     zG.attributes.position.needsUpdate = zG.attributes.color.needsUpdate = true; gG.attributes.position.needsUpdate = gG.attributes.color.needsUpdate = true;
-    const tt = clockT - T0; hs.textContent = `${NZ} particles, one per zero (14.13 to ${D.zeros[NZ - 1].toFixed(0)}), all launched from one spot. ` + (tt < 4 ? 'Watch them split apart.' : 'Chaos has spread them over the whole table.');
+    const tt = clockT - T0; hs.textContent = (mset === 'elements' ? `${N1} elements, each marble's speed set by its first ionization energy (Cs 3.9 eV slowest, He 24.6 eV fastest). Colours: s, p, d, f blocks. ` : `${N1} marbles: ${MNAME[mset]}, all launched from one spot. `) + (tt < 4 ? 'Watch them split apart.' : 'Chaos has spread them over the whole table: no element, and no zero, keeps a place of its own.');
   } else if (view === 3) { runZeroPaths() } else {
     const M = D.modes[mode], w = (reduce ? 0 : 1) * 2.2 * Math.sqrt(M.E / D.modes[0].E) ** 0.5, a = Math.cos(clockT * w) * 3.2;
     for (let k = 0; k < GX * GY; k++) { const v = M.g[k] / 100 * a; mPos[3 * k + 1] = v; const t = Math.max(-1, Math.min(1, v / 3.2));
@@ -235,7 +267,7 @@ function frame(now) {
     memG.attributes.position.needsUpdate = memG.attributes.color.needsUpdate = true; memG.computeVertexNormals();
     hs.textContent = `Quantum note number ${M.n} of the table (energy ${M.E}). Higher notes make finer, more tangled patterns. Use the slider.`;
   }
-  if (view !== 2 && view !== 3) drawLayer(); pmDraw(); logDraw(); if (view !== 0) hideLabels(); mkPts.visible = fans.visible = marks && view < 2; curves.visible = marks && magnet && view === 0;
+  if (view !== 2 && view !== 3) drawLayer(); pmDraw(); logDraw(); if (view !== 0) hideLabels(); if (view !== 1 || mset !== 'elements') hideEl(); mkPts.visible = fans.visible = marks && view < 2; curves.visible = marks && magnet && view === 0;
   R3.render(scene, cam); requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
