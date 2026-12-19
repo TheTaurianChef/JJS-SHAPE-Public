@@ -69,4 +69,19 @@ function nv() { const [x, W, Hh] = ctx('nv'), Ls = D.Ls, ym = 6.2, X = v => 40 +
 const tb = document.querySelector('#tab tbody');
 S.forEach((s, j) => { const k = s.ks, best = Object.keys(k).reduce((a, b) => k[a] < k[b] ? a : b), td = m => `<td class="${m === best ? 'win' : ''}">${k[m].toFixed(3)}</td>`;
   tb.insertAdjacentHTML('beforeend', `<tr><td>${NAMES[j]}</td><td>${s.n}</td><td>${(100 * s.small).toFixed(1)}%</td>${td('Poisson')}${td('GOE')}${td('GUE')}</tr>`) });
-function charts() { hist(); nv() } charts(); addEventListener('resize', charts);
+let charts = function () { hist(); nv() }; charts(); addEventListener('resize', charts);
+
+// ---- binary + words ----
+let bs = 2; const bsel = B('bsel');
+NAMES.forEach((n, j) => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-pressed', j === bs); b.onclick = () => { bs = j; [...bsel.children].forEach((c, k) => c.setAttribute('aria-pressed', k === j)); bin() }; bsel.appendChild(b) });
+function bin() { const d = B2[bs], col = '#' + new THREE.Color(COLS[bs]).getHexString();
+  { const [x, W, Hh] = ctx('bits'), n = d.bits.length, per = Math.ceil(n / 3), cw = (W - 20) / per, ch = (Hh - 20) / 3;
+    for (let i = 0; i < n; i++) { const r = Math.floor(i / per), c = i % per; x.fillStyle = d.bits[i] === '1' ? col : '#1d3328'; x.fillRect(10 + c * cw, 10 + r * ch, Math.max(1, cw - 1), ch - 4) } }
+  { const [x, W, Hh] = ctx('w3'), ks = Object.keys(d.w3), mx = Math.max(...ks.map(k => Math.max(...d.w3[k]))) * 1.1, bw = (W - 60) / ks.length, Y = v => Hh - 30 - v / mx * (Hh - 50);
+    x.font = '13px ui-monospace,monospace'; ks.forEach((k, i) => { const [o, e] = d.w3[k], x0 = 40 + i * bw;
+      x.fillStyle = col; x.fillRect(x0 + 6, Y(o), bw * 0.5, Hh - 30 - Y(o)); x.strokeStyle = '#eef3ee'; x.lineWidth = 1.5; x.strokeRect(x0 + 6 + bw * 0.25, Y(e), bw * 0.5, Hh - 30 - Y(e));
+      x.fillStyle = '#9db3a6'; x.fillText(k, x0 + bw * 0.25, Hh - 10) }) }
+  let t = d.text, h = t; d.found.slice().sort((a, b) => b.length - a.length).forEach(w => { const i = h.toLowerCase().indexOf(w); if (i >= 0 && !h.slice(0, i).includes('<mark')) { h = h.slice(0, i) + '<mark style="background:#ffd166;color:#04121f">' + h.slice(i, i + w.length) + '</mark>' + h.slice(i + w.length) } });
+  B('txt').innerHTML = h;
+  B('wfound').textContent = (d.found.length ? `Words found: ${d.found.join(', ')}. ` : 'No English words found. ') + `Shuffled versions of the same bits give ${d.cm} words on average; ${Math.round(d.cp * 100)}% of shuffles give at least as many. ` + (d.cp > 0.05 ? 'So these words are chance.' : 'More than usual, but this is the random ladder: chance can do that too.') }
+const oldCharts = charts; charts = function () { oldCharts(); bin() }; bin();
