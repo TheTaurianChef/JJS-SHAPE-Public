@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The hyperbola table and the trivial zeros</title>
+<meta name="claude:search" content="A moving 3D model of the Berry-Keating hyperbola table: nested hyperbolas xp = E in four quadrants with their arms cut off, stacked upward one per energy level like a staircase, with a marble running round the current level. Amber rings below the table mark the trivial zeros as imaginary energies. A slider adds the primes as orbits and the levels slide onto the true Riemann zeros, shown on a ladder chart beneath. Resembles a stacked contour sculpture or a spiral staircase.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* IDEA a stacked sculpture of hyperbolas at night: violet levels rising, teal true zeros on the pole, amber trivial zeros below */
+:root{color-scheme:light dark;--bg:light-dark(#eef3f6,#0a1220);--ink:light-dark(#0a1220,#e8eef5);--soft:light-dark(#4d5d70,#93a4b8);--panel:light-dark(#fff,#111c2e);--line:light-dark(#c9d4de,#22324a);--teal:#14b8a6;--amber:#f59e0b;--violet:#8b5cf6;--strip:light-dark(#dfe8ee,#060c16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px)}
+h1{font:700 clamp(30px,4vw,46px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 10px;max-width:28ch}
+h2{font:700 21px/1.2 "Space Grotesk",sans-serif;margin:0 0 8px}
+.lede{color:var(--soft);max-width:72ch;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="band">
+<h1>Fixing the cutoff with the trivial zeros barely moves the levels; the primes do the real work</h1>
+<p class="lede">Jason Viera Sr.'s question: chop the arms of Berry and Keating's hyperbola table so the trivial zeros come out exactly, and see what that forces on the real zeros. Each hyperbola xp = E is one allowed level, stacked upward like a staircase. Amber rings below are the trivial zeros. Slide the primes in and watch the levels land on the true zeros.</p>
+</header>
+<style>
+.rig{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.rig{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+#scene{position:relative;height:min(64vh,580px);min-height:360px;border-radius:8px;overflow:hidden;background:var(--strip)}
+#scene canvas{display:block;width:100%;height:100%;touch-action:none}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+#tip{position:absolute;left:12px;top:10px;right:12px;font-size:13px;color:var(--soft);pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+input[type=range]{flex:1 1 220px;accent-color:var(--violet);min-height:44px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.read div{border-top:1px solid var(--line);padding-top:6px}
+.read b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}
+.read span{font-size:13px;color:var(--soft)}
+#ladder{width:100%;height:190px;display:block;margin-top:12px}
+.t{color:var(--teal)}.a{color:var(--amber)}.v{color:var(--violet)}
+</style>
+<section class="band" style="padding-top:0">
+<div class="rig">
+<div class="card">
+<div id="scene"><div id="loading">Loading the 3D model…</div><div id="tip">Drag to turn, scroll or pinch to zoom. <span class="v">Hyperbolas: levels</span> · <span class="t">pole dots: true zeros</span> · <span class="a">rings below: trivial zeros</span></div></div>
+<div class="row">
+<button id="play" aria-pressed="false">Add the primes</button>
+<input id="xs" type="range" min="0" max="5" step="0.01" value="0" aria-label="Primes included as orbits">
+</div>
+<svg id="ladder" role="img" aria-label="Ladder of the first 40 levels: the cutoff-only levels, the levels with primes, and the true zeros"></svg>
+<p style="font-size:13px;color:var(--soft);margin:4px 0 0">Ladder, t from 10 to 125: <span style="opacity:.7">grey ticks: cutoff only</span> · <span class="v">violet: with primes</span> · <span class="t">teal: true zeros</span>.</p>
+</div>
+<div style="display:grid;gap:16px;align-content:start">
+<div class="card">
+<div class="read">
+<div><b id="rx">none</b><span>primes up to</span></div>
+<div><b id="rr">0.19</b><span>typical miss, in level spacings (first 40)</span></div>
+<div><b id="ru" class="t">40/40</b><span>levels with exactly one zero beside them</span></div>
+<div><b id="rl">1</b><span>level the marble is on</span></div>
+</div>
+<p style="font-size:14px;color:var(--soft);margin:12px 0 0" id="say"></p>
+</div>
+<div class="card">
+<h2>How the cutoff and the trivial zeros are one thing</h2>
+<p style="margin:0;color:var(--soft)">Zeta's formula carries a gamma factor, Γ(s/2). Its poles are the trivial zeros, at s = −2, −4, −6 and so on. Written as energies t (with s = ½ + it), they sit on the imaginary axis at 2.5i, 4.5i, 6.5i, evenly spaced: decaying states, not oscillating ones. The same gamma factor gives the smooth count of levels, θ(t)/π + 1, which is what chopping the hyperbola's arms is meant to produce. Berry and Keating's chop gives the rounded version, (t/2π)(log t/2π − 1) + 7/8. The exact one honours every trivial zero.</p>
+</div>
+</div>
+</div>
+</section>
+<script>
+const D={"z": [14.1347, 21.022, 25.0109, 30.4249, 32.9351, 37.5862, 40.9187, 43.3271, 48.0052, 49.7738, 52.9703, 56.4462, 59.347, 60.8318, 65.1125, 67.0798, 69.5464, 72.0672, 75.7047, 77.1448, 79.3374, 82.9104, 84.7355, 87.4253, 88.8091, 92.4919, 94.6513, 95.8706, 98.8312, 101.3179, 103.7255, 105.4466, 107.1686, 111.0295, 111.8747, 114.3202, 116.2267, 118.7908, 121.3701, 122.9468], "X": [0, 2, 10, 100, 1000, 10000], "lev": [[14.5176, 20.6523, 25.4903, 29.7374, 33.6235, 37.2555, 40.7, 43.9932, 47.1634, 50.2328, 53.2134, 56.1174, 58.9549, 61.7318, 64.4563, 67.1324, 69.7622, 72.3536, 74.9067, 77.4235, 79.91, 82.3663, 84.7944, 87.1962, 89.5719, 91.9253, 94.2566, 96.5657, 98.8566, 101.1274, 103.378, 105.6145, 107.8328, 110.035, 112.2211, 114.395, 116.5529, 118.6966, 120.8282, 122.9477], [14.2635, 21.0113, 25.1575, 30.0177, 33.3674, 37.4511, 40.7121, 43.7794, 47.3953, 50.1823, 53.0359, 56.3271, 58.9508, 61.5322, 64.6015, 67.2312, 69.5867, 72.3274, 75.0922, 77.3811, 79.7326, 82.4732, 84.9275, 87.0833, 89.4408, 92.0725, 94.3514, 96.4346, 98.7497, 101.2766, 103.4647, 105.4874, 107.7219, 110.1701, 112.3239, 114.2922, 116.4177, 118.7954, 120.9613, 122.8912], [14.1465, 21.0072, 25.0345, 30.3968, 32.9963, 37.5177, 40.948, 43.3882, 47.9781, 49.7367, 52.9795, 56.428, 59.3723, 60.8525, 65.1238, 67.0497, 69.5545, 72.0793, 75.6811, 77.1593, 79.3393, 82.9411, 84.6734, 87.4201, 88.8459, 92.4416, 94.5793, 95.9405, 98.8707, 101.3169, 103.7148, 105.439, 107.2177, 110.8255, 112.0436, 114.4172, 116.1878, 118.7551, 121.3203, 122.9215], [14.1324, 21.0213, 25.0103, 30.4271, 32.9278, 37.5842, 40.9238, 43.3216, 47.9902, 49.783, 52.9774, 56.434, 59.3299, 60.8545, 65.1097, 67.0861, 69.5484, 72.0652, 75.6831, 77.1674, 79.3312, 82.8927, 84.742, 87.412, 88.8277, 92.49, 94.6499, 95.8598, 98.8486, 101.3169, 103.6966, 105.4491, 107.1895, 111.0756, 111.8258, 114.3043, 116.2403, 118.7873, 121.3324, 122.9638], [14.1364, 21.0193, 25.0103, 30.4271, 32.9298, 37.5862, 40.9198, 43.3216, 48.0044, 49.773, 52.9694, 56.4421, 59.3562, 60.8223, 65.1057, 67.0881, 69.5444, 72.0632, 75.7113, 77.1351, 79.3393, 82.9068, 84.7379, 87.4302, 88.8015, 92.49, 94.6478, 95.8719, 98.8344, 101.3169, 103.7249, 105.4451, 107.1612, 111.0292, 111.8863, 114.3083, 116.2322, 118.7893, 121.3707, 122.9376], [14.1405, 21.0254, 25.0123, 30.4271, 32.9318, 37.5842, 40.9178, 43.3257, 48.0064, 49.7709, 52.9674, 56.4441, 59.3421, 60.8344, 65.1137, 67.08, 69.5444, 72.0652, 75.6992, 77.1452, 79.3393, 82.9149, 84.7299, 87.4201, 88.8116, 92.488, 94.6579, 95.8639, 98.8324, 101.3149, 103.7249, 105.4451, 107.1673, 111.0191, 111.8843, 114.3204, 116.2262, 118.7893, 121.3626, 122.9497]]};</script>
+<style>
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.find div{border-top:3px solid var(--violet);padding-top:10px}
+.find b{display:block;font:700 30px/1.1 "Space Grotesk",sans-serif;margin-bottom:4px}
+.find p{margin:0;color:var(--soft)}
+p.body{max-width:70ch}
+</style>
+<section class="band">
+<h2>What the test found (first 2,000 zeros)</h2>
+<div class="find">
+<div><b>&lt; 0.001</b><p>Making the cutoff exact for the trivial zeros moves the first level by less than a thousandth of a spacing, and later levels by even less. Berry and Keating's rounded chop already carries almost all of it.</p></div>
+<div><b>94%</b><p>With the cutoff alone and no primes, 1,883 of 2,000 zeros sit within half a spacing of their own level. The worst is 0.79 of a spacing off. The staircase is right on average, but the individual steps aren't.</p></div>
+<div><b>2,000 / 2,000</b><p>Add the primes as orbits (up to 10,000) and every zero lands within a tenth of a spacing of its level, with exactly one level for each zero. For the first 40 the typical miss is 0.002 spacings.</p></div>
+<div><b>Nothing forced</b><p>The trivial zeros fix the smooth staircase; they don't pin the real zeros. If every level always kept exactly one solution, all zeros would be on the line, but proving that needs control of the prime sum, which grows without limit (slowly).</p></div>
+</div>
+<p class="body">Honest bottom line: picking the cutoff from the trivial zeros is the same as using zeta's exact gamma factor, and the "levels with primes" equation is França and LeClair's equation for the n-th zero (2015). Gram (1903) and Rosser studied the cutoff-only levels. What's new here is the picture: the real zeros as a staircase of hyperbolas going up, the trivial zeros as an evenly spaced ladder of decaying states going down, and the primes as the orbits that nudge each step into place. Statistics and pictures only; this proves nothing about the Riemann Hypothesis. Scripts: <code>visuals/hyperbola/trivial.py</code>, <code>levels40.py</code>.</p>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const NL = 40, SH = 14, TR = [2.5, 4.5, 6.5, 8.5, 10.5];
+const sp = t => 2 * Math.PI / Math.log(t / (2 * Math.PI));
+function levelsAt(s) { const i = Math.min(4, Math.floor(s)), u = s - i, a = D.lev[i], b = D.lev[Math.min(5, i + 1)]; return a.map((v, k) => v * (1 - u) + b[k] * u); }
+// 3D
+const scene = new THREE.Scene(), host = $("scene");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); host.prepend(renderer.domElement); $("loading").remove();
+const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
+const A = 0.55, B = 7, HZ = 0.45, NP = 120;   // arms chopped at |x|,|p| >= A, drawn inside |x|,|p| <= B; height per level
+const yOf = n => n * HZ;
+const hyp = [];
+for (let n = 0; n < SH; n++) {
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(4 * NP * 3), 3));
+  const mat = new THREE.LineBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: 0.85 });
+  const segs = new THREE.LineSegments(geo, mat); scene.add(segs); hyp.push(segs);
+}
+function setHyp(n, E) {
+  const c = E / (2 * Math.PI), lo = Math.max(A, c / B), hi = Math.min(B, c / A), a = hyp[n].geometry.attributes.position.array; let j = 0;
+  for (const [sx, sp_] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) {
+    for (let i = 0; i < NP / 2; i++) {
+      for (const k of [i, i + 1]) { const x = lo * Math.pow(hi / lo, k / (NP / 2)); a[j++] = sx * x; a[j++] = yOf(n + 1); a[j++] = sp_ * c / x; }
+    }
+  }
+  hyp[n].geometry.attributes.position.needsUpdate = true;
+}
+// central pole, true zeros as teal dots at the height of their level, trivial zeros as amber rings below the floor
+const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, yOf(SH + 1) + 6, 8), new THREE.MeshBasicMaterial({ color: 0x8899aa }));
+pole.position.y = (yOf(SH + 1) - 6) / 2; scene.add(pole);
+const dots = [];
+for (let n = 0; n < SH; n++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), new THREE.MeshBasicMaterial({ color: 0x14b8a6 })); d.position.y = yOf(n + 1); scene.add(d); dots.push(d); }
+TR.forEach((v, k) => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.5 + 0.12 * k, 0.05, 8, 48), new THREE.MeshBasicMaterial({ color: 0xf59e0b })); r.rotation.x = Math.PI / 2; r.position.y = -v * 0.5; scene.add(r); });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(2 * B, 2 * B), new THREE.MeshBasicMaterial({ color: 0x8899aa, transparent: true, opacity: 0.08, side: THREE.DoubleSide }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+const axes = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-B, 0, 0), new THREE.Vector3(B, 0, 0), new THREE.Vector3(0, 0, -B), new THREE.Vector3(0, 0, B)]);
+scene.add(new THREE.LineSegments(axes, new THREE.LineBasicMaterial({ color: 0x8899aa })));
+const cut = []; for (const s of [-1, 1]) { cut.push(new THREE.Vector3(s * A, 0, -B), new THREE.Vector3(s * A, 0, B), new THREE.Vector3(-B, 0, s * A), new THREE.Vector3(B, 0, s * A)); }
+scene.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(cut), new THREE.LineDashedMaterial({ color: 0xf59e0b, dashSize: 0.2, gapSize: 0.15 })).computeLineDistances());
+const marble = new THREE.Mesh(new THREE.SphereGeometry(0.2, 18, 12), new THREE.MeshBasicMaterial({ color: 0xffffff })); scene.add(marble);
+let th = 0.8, ph = 1.05, dist = 22, auto = true;
+const tgt = new THREE.Vector3(0, 2, 0);
+function placeCam() { cam.position.set(dist * Math.sin(ph) * Math.cos(th), tgt.y + dist * Math.cos(ph), dist * Math.sin(ph) * Math.sin(th)); cam.lookAt(tgt); }
+const el = renderer.domElement, pts = new Map(); let pinch = 0;
+el.addEventListener("pointerdown", e => { el.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); auto = false; });
+el.addEventListener("pointermove", e => {
+  if (!pts.has(e.pointerId)) return; const [px, py] = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) dist = Math.min(60, Math.max(8, dist * pinch / d)); pinch = d; return; }
+  th += (e.clientX - px) * 0.008; ph = Math.min(2.9, Math.max(0.2, ph - (e.clientY - py) * 0.008));
+});
+const up = e => { pts.delete(e.pointerId); pinch = 0; }; el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+el.addEventListener("wheel", e => { e.preventDefault(); dist = Math.min(60, Math.max(8, dist * (1 + e.deltaY * 0.001))); }, { passive: false });
+// ladder
+const svg = $("ladder"); let LV = D.lev[0];
+function drawLadder() {
+  const w = svg.clientWidth || 600, h = svg.clientHeight || 190, m = 16, xs = t => m + (t - 10) / (125 - 10) * (w - 2 * m);
+  let s = "";
+  const rows = [[D.lev[0], 40, "currentColor", .45], [LV, 95, "#8b5cf6", 1], [D.z, 150, "#14b8a6", 1]];
+  for (const [arr, y, col, op] of rows) { s += `<line x1="${m}" x2="${w - m}" y1="${y}" y2="${y}" stroke="currentColor" stroke-opacity=".15"/>`; for (const t of arr) s += `<line x1="${xs(t)}" x2="${xs(t)}" y1="${y - 14}" y2="${y + 14}" stroke="${col}" stroke-opacity="${op}" stroke-width="2"/>`; }
+  for (let k = 0; k < NL; k++) s += `<line x1="${xs(LV[k])}" x2="${xs(D.z[k])}" y1="${109}" y2="${136}" stroke="#8b5cf6" stroke-opacity=".35"/>`;
+  for (const t of [20, 40, 60, 80, 100, 120]) s += `<text x="${xs(t)}" y="${h - 4}" font-size="12" text-anchor="middle" fill="currentColor" opacity=".6">${t}</text>`;
+  svg.innerHTML = s;
+}
+let S = 0, playing = false, want = null, marbleT = 0, lvl = 0;
+function apply(s) {
+  S = s; LV = levelsAt(s);
+  for (let n = 0; n < SH; n++) { setHyp(n, LV[n]); dots[n].position.set(0, yOf(n + 1) + (D.z[n] - LV[n]) / sp(D.z[n]) * HZ, 0); }
+  const miss = LV.map((v, k) => (D.z[k] - v) / sp(D.z[k])), rms = Math.sqrt(miss.reduce((a, b) => a + b * b, 0) / NL);
+  const one = LV.filter((v, k) => Math.abs(miss[k]) < 0.5).length;
+  const i = Math.round(s), Xs = ["none", "2", "10", "100", "1,000", "10,000"];
+  $("rx").textContent = Math.abs(s - i) < 0.05 ? Xs[i] : "…"; $("rr").textContent = rms.toFixed(3); $("ru").textContent = one + "/40";
+  $("say").textContent = s < 0.05 ? "Cutoff only: the staircase is right on average, but the steps sit beside the zeros, not on them. The teal dots show how far each true zero is above or below its hyperbola." : s < 4.95 ? "Primes are nudging each hyperbola toward its zero." : "Primes up to 10,000: each hyperbola now sits on its zero, within a few thousandths of a spacing.";
+  drawLadder();
+}
+const ro = new ResizeObserver(() => { const r = host.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); drawLadder(); });
+ro.observe(host); ro.observe(svg);
+const xr = $("xs"); xr.addEventListener("input", () => { playing = false; $("play").setAttribute("aria-pressed", "false"); want = +xr.value; });
+$("play").addEventListener("click", () => { playing = !playing; if (playing && S >= 5) S = 0; $("play").setAttribute("aria-pressed", String(playing)); });
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches; let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (playing) { const s = Math.min(5, S + dt * 0.5); xr.value = s; apply(s); if (s >= 5) { playing = false; $("play").setAttribute("aria-pressed", "false"); } }
+  else if (want != null) { apply(want); want = null; }
+  // marble: runs along one quadrant arm of the current level, then climbs to the next level
+  if (!still) { marbleT += dt * 0.35; if (marbleT >= 1) { marbleT = 0; lvl = (lvl + 1) % SH; } }
+  const c = LV[lvl] / (2 * Math.PI), lo = Math.max(A, c / B), hi = Math.min(B, c / A), q = Math.floor((lvl * 7) % 4), sx = [1, -1, -1, 1][q], sz = [1, 1, -1, -1][q];
+  const x = lo * Math.pow(hi / lo, marbleT); marble.position.set(sx * x, yOf(lvl + 1), sz * c / x); $("rl").textContent = lvl + 1;
+  if (auto && !still) th += dt * 0.1;
+  placeCam(); renderer.render(scene, cam); requestAnimationFrame(frame);
+}
+apply(0); requestAnimationFrame(frame);
+}
+</script>
+</body></html>
