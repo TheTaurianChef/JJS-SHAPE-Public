@@ -1,0 +1,125 @@
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, S = 10;    // 1 table unit = 10 scene units
+const cv = document.getElementById('scene');
+const R3 = new THREE.WebGLRenderer({canvas: cv, antialias: true}); R3.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x06100c);
+const cam = new THREE.PerspectiveCamera(42, 1, 0.1, 500);
+scene.add(new THREE.AmbientLight(0xbfd8c8, 0.55)); const L1 = new THREE.SpotLight(0xfff3dd, 1.2, 0, 0.7, 0.5); L1.position.set(0, 60, 10); scene.add(L1);
+const L2 = new THREE.PointLight(0x58b7ff, 0.35); L2.position.set(-40, 20, -30); scene.add(L2);
+// table
+function stadium(r0, ext) { const s = new THREE.Shape(); s.moveTo(-S, -S * r0); s.lineTo(S, -S * r0); s.absarc(S, 0, S * r0, -Math.PI / 2, Math.PI / 2, false); s.lineTo(-S, S * r0); s.absarc(-S, 0, S * r0, Math.PI / 2, 3 * Math.PI / 2, false); return s }
+const felt = new THREE.Mesh(new THREE.ShapeGeometry(stadium(1), 64), new THREE.MeshPhongMaterial({color: 0x17643f, shininess: 8}));
+felt.rotation.x = -Math.PI / 2; scene.add(felt);
+const rimS = stadium(1.16); rimS.holes.push(stadium(1));
+const rim = new THREE.Mesh(new THREE.ExtrudeGeometry(rimS, {depth: 1.6, bevelEnabled: true, bevelSize: 0.3, bevelThickness: 0.3, curveSegments: 64}), new THREE.MeshPhongMaterial({color: 0x7a4a26, shininess: 40}));
+rim.rotation.x = -Math.PI / 2; rim.position.y = -0.2; scene.add(rim);
+const base = new THREE.Mesh(new THREE.ExtrudeGeometry(stadium(1.16), {depth: 4, bevelEnabled: false, curveSegments: 64}), new THREE.MeshPhongMaterial({color: 0x3b2413}));
+base.rotation.x = Math.PI / 2; base.position.y = -0.05; scene.add(base);
+// physics in table units: x in [-2,2], y in [-1,1]
+let magnet = false; const WC = 2.2;   // cyclotron frequency when the magnet is on
+function step(p, v, dt) {
+  if (magnet) { const c = Math.cos(WC * dt), s = Math.sin(WC * dt), vx = v[0]; v[0] = c * vx - s * v[1]; v[1] = s * vx + c * v[1] }
+  p[0] += v[0] * dt; p[1] += v[1] * dt;
+  if (Math.abs(p[0]) <= 1) { if (Math.abs(p[1]) > 1) { p[1] = Math.sign(p[1]) * (2 - Math.abs(p[1])); v[1] = -v[1] } }
+  else { const cx = Math.sign(p[0]), dx = p[0] - cx, dy = p[1], d = Math.hypot(dx, dy);
+    if (d > 1) { const nx = dx / d, ny = dy / d, dot = v[0] * nx + v[1] * ny; v[0] -= 2 * dot * nx; v[1] -= 2 * dot * ny; p[0] = cx + nx * (2 - d); p[1] = ny * (2 - d) } }
+}
+const toW = (p, y = 0.45) => new THREE.Vector3(p[0] * S, y, -p[1] * S);
+// view 0: one ball + trail
+const ball = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 24), new THREE.MeshPhongMaterial({color: 0xf4efe2, shininess: 90})); scene.add(ball);
+const TN = 900, trailPos = new Float32Array(TN * 3), trailCol = new Float32Array(TN * 3);
+const trailG = new THREE.BufferGeometry(); trailG.setAttribute('position', new THREE.BufferAttribute(trailPos, 3)); trailG.setAttribute('color', new THREE.BufferAttribute(trailCol, 3));
+const trail = new THREE.Line(trailG, new THREE.LineBasicMaterial({vertexColors: true, transparent: true, opacity: 0.9})); scene.add(trail);
+let bp, bv, tr = [];
+// view 1: one particle per zero
+const NZ = D.zeros.length, zp = [], zv = [];
+const zG = new THREE.BufferGeometry(), zPos = new Float32Array(NZ * 3), zCol = new Float32Array(NZ * 3);
+zG.setAttribute('position', new THREE.BufferAttribute(zPos, 3)); zG.setAttribute('color', new THREE.BufferAttribute(zCol, 3));
+const zPts = new THREE.Points(zG, new THREE.PointsMaterial({size: 0.75, vertexColors: true, transparent: true, opacity: 0.95, depthWrite: false})); scene.add(zPts);
+const ghostN = 40, gPos = new Float32Array(NZ * ghostN * 3), gCol = new Float32Array(NZ * ghostN * 3);
+const gG = new THREE.BufferGeometry(); gG.setAttribute('position', new THREE.BufferAttribute(gPos, 3)); gG.setAttribute('color', new THREE.BufferAttribute(gCol, 3));
+const ghosts = new THREE.Points(gG, new THREE.PointsMaterial({size: 0.28, vertexColors: true, transparent: true, opacity: 0.55, depthWrite: false})); scene.add(ghosts);
+const zc = i => { const c = new THREE.Color(); c.setHSL(0.02 + 0.55 * i / NZ, 0.85, 0.62); return c };
+// view 2: vibrating table
+const GX = D.GX, GY = D.GY; const memG = new THREE.BufferGeometry(); const mPos = new Float32Array(GX * GY * 3), mCol = new Float32Array(GX * GY * 3), idxs = [];
+const inT = (x, y) => (Math.abs(x) <= 1 && Math.abs(y) < 1) || ((Math.abs(x) - 1) ** 2 + y * y < 1);
+for (let j = 0; j < GY; j++) for (let i = 0; i < GX; i++) { const x = -2 + 4 * i / (GX - 1), y = -1 + 2 * j / (GY - 1), k = j * GX + i; mPos[3 * k] = x * S; mPos[3 * k + 2] = -y * S }
+for (let j = 0; j < GY - 1; j++) for (let i = 0; i < GX - 1; i++) { const a = j * GX + i, b = a + 1, c = a + GX, d = c + 1;
+  const ok = k => inT(-2 + 4 * (k % GX) / (GX - 1), -1 + 2 * Math.floor(k / GX) / (GY - 1)) || true;
+  const ins = [a, b, c, d].map(k => inT(-2 + 4 * (k % GX) / (GX - 1), -1 + 2 * Math.floor(k / GX) / (GY - 1)));
+  if (ins[0] || ins[1] || ins[2]) idxs.push(a, b, c); if (ins[1] || ins[2] || ins[3]) idxs.push(b, d, c) }
+memG.setIndex(idxs); memG.setAttribute('position', new THREE.BufferAttribute(mPos, 3)); memG.setAttribute('color', new THREE.BufferAttribute(mCol, 3));
+const mem = new THREE.Mesh(memG, new THREE.MeshPhongMaterial({vertexColors: true, side: THREE.DoubleSide, shininess: 30, transparent: true, opacity: 0.95})); scene.add(mem);
+let mode = 2;
+// views
+let view = 0; const ht = document.getElementById('ht'), hs = document.getElementById('hs');
+const TXT = ['One ball', 'One particle per zero', 'The table vibrating'];
+function reset() {
+  bp = [-1.4, 0.3]; bv = [Math.cos(0.7) * 1.6, Math.sin(0.7) * 1.6]; tr = [];
+  for (let i = 0; i < NZ; i++) { zp[i] = [-1.5, 0.2]; const sp = 0.9 * Math.sqrt(D.zeros[i] / D.zeros[0]), a = 0.62 + i * 0.0006; zv[i] = [Math.cos(a) * sp, Math.sin(a) * sp] }
+  gPos.fill(0); T0 = clockT;
+}
+let clockT = 0, T0 = 0;
+function setView(v) { view = v; [0, 1, 2].forEach(k => document.getElementById('v' + k).setAttribute('aria-pressed', k === v));
+  ball.visible = trail.visible = v === 0; zPts.visible = ghosts.visible = v === 1; mem.visible = v === 2; felt.visible = base.visible = v !== 2;
+  document.getElementById('ml').hidden = v !== 2; ht.textContent = TXT[v]; reset() }
+[0, 1, 2].forEach(k => document.getElementById('v' + k).addEventListener('click', () => setView(k)));
+const magB = document.getElementById('mag'); magB.addEventListener('click', () => { magnet = !magnet; magB.setAttribute('aria-pressed', magnet); magB.textContent = magnet ? 'Magnet on' : 'Magnet off'; reset() });
+document.getElementById('rs').addEventListener('click', reset);
+document.getElementById('mode').addEventListener('input', e => { mode = +e.target.value });
+// camera
+let yaw = 0.35, pitch = 0.72, dist = 52, drag = null, auto = true;
+cv.addEventListener('pointerdown', e => { drag = {x: e.clientX, y: e.clientY, yaw, pitch}; cv.setPointerCapture(e.pointerId); auto = false });
+cv.addEventListener('pointermove', e => { if (!drag) return; yaw = drag.yaw - (e.clientX - drag.x) * 0.008; pitch = Math.max(0.1, Math.min(1.45, drag.pitch + (e.clientY - drag.y) * 0.006)) });
+cv.addEventListener('pointerup', () => { drag = null; setTimeout(() => auto = true, 4000) });
+cv.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(25, Math.min(110, dist + e.deltaY * 0.05)) }, {passive: false});
+function size() { const w = cv.clientWidth, h = cv.clientHeight; R3.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
+const ro = new ResizeObserver(size); ro.observe(cv);
+setView(0);
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; clockT += dt;
+  if (auto && !reduce) yaw += 0.0018;
+  cam.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); cam.lookAt(0, 0, 0);
+  const sub = 24, h = (reduce ? 0.2 : 1) * dt / sub;
+  if (view === 0) {
+    for (let k = 0; k < sub; k++) { step(bp, bv, h); if (k % 4 === 0) tr.push([bp[0], bp[1]]) }
+    if (tr.length > TN) tr = tr.slice(tr.length - TN);
+    for (let i = 0; i < TN; i++) { const q = tr[Math.max(0, tr.length - TN + i)] || bp, w = toW(q, 0.12), f = i / TN;
+      trailPos[3 * i] = w.x; trailPos[3 * i + 1] = w.y; trailPos[3 * i + 2] = w.z; trailCol[3 * i] = 0.35 + 0.65 * f; trailCol[3 * i + 1] = 0.55 + 0.45 * f; trailCol[3 * i + 2] = 0.9 }
+    trailG.attributes.position.needsUpdate = trailG.attributes.color.needsUpdate = true; ball.position.copy(toW(bp));
+    hs.textContent = magnet ? 'The magnet curls every path. Run it backwards and it no longer fits the table.' : 'Rounded ends make the bounces unstable: the path never repeats and covers the whole felt.';
+  } else if (view === 1) {
+    for (let i = 0; i < NZ; i++) { for (let k = 0; k < sub; k++) step(zp[i], zv[i], h); const w = toW(zp[i], 0.35), c = zc(i);
+      zPos[3 * i] = w.x; zPos[3 * i + 1] = w.y; zPos[3 * i + 2] = w.z; zCol[3 * i] = c.r; zCol[3 * i + 1] = c.g; zCol[3 * i + 2] = c.b;
+      const g = (Math.floor(clockT * 12) % ghostN) * NZ + i; gPos[3 * g] = w.x; gPos[3 * g + 1] = 0.15; gPos[3 * g + 2] = w.z; gCol[3 * g] = c.r; gCol[3 * g + 1] = c.g; gCol[3 * g + 2] = c.b }
+    zG.attributes.position.needsUpdate = zG.attributes.color.needsUpdate = true; gG.attributes.position.needsUpdate = gG.attributes.color.needsUpdate = true;
+    const tt = clockT - T0; hs.textContent = `${NZ} particles, one per zero (14.13 to ${D.zeros[NZ - 1].toFixed(0)}), all launched from one spot. ` + (tt < 4 ? 'Watch them split apart.' : 'Chaos has spread them over the whole table.');
+  } else {
+    const M = D.modes[mode], w = (reduce ? 0 : 1) * 2.2 * Math.sqrt(M.E / D.modes[0].E) ** 0.5, a = Math.cos(clockT * w) * 3.2;
+    for (let k = 0; k < GX * GY; k++) { const v = M.g[k] / 100 * a; mPos[3 * k + 1] = v; const t = Math.max(-1, Math.min(1, v / 3.2));
+      if (t >= 0) { mCol[3 * k] = 0.09 + 0.91 * t; mCol[3 * k + 1] = 0.39 + 0.03 * t; mCol[3 * k + 2] = 0.25 + 0.05 * t } else { mCol[3 * k] = 0.09 - 0.0 * t; mCol[3 * k + 1] = 0.39 - 0.33 * t; mCol[3 * k + 2] = 0.25 - 0.75 * t } }
+    memG.attributes.position.needsUpdate = memG.attributes.color.needsUpdate = true; memG.computeVertexNormals();
+    hs.textContent = `Quantum note number ${M.n} of the table (energy ${M.E}). Higher notes make finer, more tangled patterns. Use the slider.`;
+  }
+  R3.render(scene, cam); requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+// gap histograms
+const P = s => Math.exp(-s), GOE = s => Math.PI / 2 * s * Math.exp(-Math.PI * s * s / 4), GUE = s => 32 / Math.PI ** 2 * s * s * Math.exp(-4 * s * s / Math.PI);
+const panels = [['rectangle', 'Rectangle table (orderly)', '#f4efe2', 'Matches the orderly curve: levels bunch up, many tiny gaps.'],
+  ['stadium', 'Stadium table (chaotic)', '#58b7ff', 'Tiny gaps vanish: levels repel, like a chaotic system that can run backwards.'],
+  ['magnet60', 'Stadium + magnet', '#ffb347', 'Repels harder: closer to the thick curve, the zeros\u2019 pattern.'],
+  ['zeta', 'Riemann zeros', '#ff6a4d', 'The thick curve: chaotic, with no way back in time.']];
+const KS = {rectangle: '0.05 / 0.18 / 0.25', stadium: '0.19 / 0.04 / 0.11', magnet60: '0.27 / 0.05 / 0.05', zeta: '0.34 / 0.13 / 0.06'};
+const four = document.getElementById('four');
+four.innerHTML = panels.map(([k, t, c, d]) => `<figure><canvas id="h_${k}"></canvas><figcaption><b style="color:${c}">${t}</b>${d}<br><span class="note">KS orderly / reversible / zeros-type: ${KS[k]}</span></figcaption></figure>`).join('');
+function drawAll() { panels.forEach(([k, , c]) => { const cvs = document.getElementById('h_' + k), x = cvs.getContext('2d'), w = cvs.clientWidth, hh = cvs.clientHeight, dpr = Math.min(devicePixelRatio, 2);
+  cvs.width = w * dpr; cvs.height = hh * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); const Lm = 10, B = hh - 22, Sx = 3, bins = 15, bw = Sx / bins, X = s => Lm + (w - 2 * Lm) * s / Sx, Y = v => B - (B - 10) * v / 1.15;
+  const s = D.sp[k], cnt = new Array(bins).fill(0); s.forEach(v => { const b = Math.floor(v / bw); if (b < bins) cnt[b]++ });
+  x.globalAlpha = 0.8; x.fillStyle = c; cnt.forEach((n, b) => { const v = n / s.length / bw; x.fillRect(X(b * bw) + 1, Y(v), X(bw) - Lm - 2, B - Y(v)) }); x.globalAlpha = 1;
+  const cur = (f, lw, dash) => { x.strokeStyle = '#eef3ee'; x.lineWidth = lw; x.setLineDash(dash); x.beginPath(); for (let i = 0; i <= 150; i++) { const ss = Sx * i / 150; i ? x.lineTo(X(ss), Y(f(ss))) : x.moveTo(X(ss), Y(f(ss))) } x.stroke(); x.setLineDash([]) };
+  cur(P, 1.5, [5, 4]); cur(GOE, 1, []); cur(GUE, 3, []);
+  x.fillStyle = '#9db3a6'; x.font = '12px Hanken Grotesk, sans-serif'; x.textAlign = 'center'; [0, 1, 2, 3].forEach(t => x.fillText(t, X(t), hh - 6)) }) }
+const ro2 = new ResizeObserver(drawAll); ro2.observe(four);
+}
