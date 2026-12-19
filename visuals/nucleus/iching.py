@@ -10,15 +10,16 @@ def hexa(b6): lo, up = TRI[tuple(b6[:3])], TRI[tuple(b6[3:])]; return KW[up][ORD
 def read(b): return [hexa(b[i:i+6]) for i in range(0, len(b) - 5, 6)]
 def slide(b): return collections.Counter(hexa(b[i:i+6]) for i in range(len(b) - 5))
 assert hexa([1,0,1,0,1,0]) == 63 and hexa([0,1,0,1,0,1]) == 64 and hexa([1,1,1,0,0,0]) == 11
-bj = json.load(open("binary.json")); rng = np.random.default_rng(5); out = []
-for name, v in bj.items():
-    b = [int(c) for c in v["bits"]]; seq = read(b); obs = slide(b); sh = collections.Counter()
-    for _ in range(400): sh.update(slide(list(rng.permutation(b))))
-    exp = {k: sh[k] / 400 for k in range(1, 65)}
-    top = sorted(range(1, 65), key=lambda k: obs[k] - exp[k], reverse=True)
-    out.append(dict(name=name, seq=seq, obs={k: obs[k] for k in range(1, 65)}, exp={k: round(exp[k], 1) for k in range(1, 65)}))
-    print(name, f"({len(seq)} hexagrams)"); print("  Chinese:", "".join(NM[k-1].split()[0] for k in seq[:24]))
-    print("  English:", " / ".join(NM[k-1].split(' ', 1)[1] for k in seq[:8]))
-    print("  most over chance (sliding, obs vs shuffled):", [(NM[k-1], obs[k], round(exp[k], 1)) for k in top[:3]])
-    print("  most under chance:", [(NM[k-1], obs[k], round(exp[k], 1)) for k in top[-3:]])
-json.dump(dict(names=NM, sets=out), open("iching.json", "w"), ensure_ascii=False)
+if __name__ == "__main__":
+    bj = json.load(open("binary.json")); rng = np.random.default_rng(5); out = []
+    for name, v in bj.items():
+        b = [int(c) for c in v["bits"]]; seq = read(b); obs = slide(b); sh = collections.Counter()
+        for _ in range(400): sh.update(slide(list(rng.permutation(b))))
+        exp = {k: sh[k] / 400 for k in range(1, 65)}
+        top = sorted(range(1, 65), key=lambda k: obs[k] - exp[k], reverse=True)
+        out.append(dict(name=name, seq=seq, obs={k: obs[k] for k in range(1, 65)}, exp={k: round(exp[k], 1) for k in range(1, 65)}))
+        print(name, f"({len(seq)} hexagrams)"); print("  Chinese:", "".join(NM[k-1].split()[0] for k in seq[:24]))
+        print("  English:", " / ".join(NM[k-1].split(' ', 1)[1] for k in seq[:8]))
+        print("  most over chance (sliding, obs vs shuffled):", [(NM[k-1], obs[k], round(exp[k], 1)) for k in top[:3]])
+        print("  most under chance:", [(NM[k-1], obs[k], round(exp[k], 1)) for k in top[-3:]])
+    json.dump(dict(names=NM, sets=out), open("iching.json", "w"), ensure_ascii=False)

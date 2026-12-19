@@ -99,3 +99,9 @@ function iching() { const s = IC.sets[bs], col = '#' + new THREE.Color(COLS[bs])
   const diff = k => s.obs[k] - s.exp[k], ks = Array.from({length: 64}, (_, i) => i + 1).sort((a, b) => diff(b) - diff(a)), f = k => `${IC.names[k - 1]} (${s.obs[k]} times, chance ${s.exp[k]})`;
   B('hexnote').textContent = `Reading every 6-bit window: most above chance ${ks.slice(0, 3).map(f).join(', ')}. Most below chance: ${ks.slice(-3).reverse().map(f).join(', ')}.` + (bs === 2 ? ' The zeros favour hexagrams whose lines keep switching and never show Receptive, Return or Splitting Apart, which are mostly broken lines in a row: that is the same push-apart grammar, now in Chinese.' : '') }
 const oldBin = bin; bin = function () { oldBin(); iching() }; iching();
+
+// ---- survivors ----
+function svCards(list, id, col) { const box = B(id); list.forEach(d => { const o = d.obs.reduce((a, b) => a + b, 0), e = d.exp.reduce((a, b) => a + b, 0), sp = d.name.indexOf(' ');
+  const c = document.createElement('div'); c.style.cssText = 'background:#0d1a14;border-radius:10px;padding:8px;text-align:center'; c.appendChild(glyph(hexBits(d.k), col));
+  c.insertAdjacentHTML('beforeend', `<div style="font-size:24px;line-height:1.2">${d.name.slice(0, sp)}</div><div style="font-size:13px;line-height:1.25">${d.k}. ${d.name.slice(sp + 1)}</div><div class="note" style="font-size:12px">${o} times, chance ${e.toFixed(0)}</div>`); box.appendChild(c) }) }
+svCards(SV.zeros.up, 'svup', '#ffd166'); svCards(SV.zeros.dn, 'svdn', '#9aa7a0');

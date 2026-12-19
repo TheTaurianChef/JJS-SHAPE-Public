@@ -26,6 +26,11 @@
 <p>The I Ching is Chinese binary: Leibniz noticed it in 1703. Six bits make one hexagram, read from the bottom line up, with a solid line for 1 and a broken line for 0. There are 64 of them, each with a Chinese name and a standard English meaning. The same bit string as above (pick the ladder with the buttons above) reads as:</p>
 <div id="hexs" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin:12px 0"></div>
 <p class="note" id="hexnote"></p>
+<h2>The hexagrams that survive</h2>
+<p>A sentence depends on where you start reading. So we read the first 2,000 zeros from all six starting points and kept only the hexagrams that came out above chance at every one of the six, and far above overall (more than 3 standard deviations, against 1,000 shuffles of the same bits). The same test on 2,000 random gaps finds <b>none</b>.</p>
+<h3 style="margin:14px 0 6px">Favoured by the zeros at every starting point</h3><div id="svup" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px"></div>
+<h3 style="margin:18px 0 6px">Avoided by the zeros at every starting point</h3><div id="svdn" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px"></div>
+<p class="note">Why these: the favoured ones keep switching between solid and broken lines (wide gap, tight gap, wide again). The avoided ones hold a long run: five or six solid lines (five wide gaps in a row) or five or six broken ones. The names hold only for the choice solid = wide gap; flip that choice and every hexagram swaps for its opposite, but the switching-versus-runs pattern stays.</p>
 <h2>The numbers</h2>
 <table id="tab"><thead><tr><th>Ladder</th><th>levels</th><th>gaps under 0.25</th><th>distance to Poisson</th><th>to GOE</th><th>to GUE</th></tr></thead><tbody></tbody></table>
 <p class="note">Distance is the largest gap between the measured and the law's curves (Kolmogorov–Smirnov); below about 0.1 is a good match for these sizes. Gold marks the closest law.</p>
