@@ -106,13 +106,27 @@ function svCards(list, id, col) { const box = B(id); list.forEach(d => { const o
   c.insertAdjacentHTML('beforeend', `<div style="font-size:24px;line-height:1.2">${d.name.slice(0, sp)}</div><div style="font-size:13px;line-height:1.25">${d.k}. ${d.name.slice(sp + 1)}</div><div class="note" style="font-size:12px">${o} times, chance ${e.toFixed(0)}</div>`); box.appendChild(c) }) }
 svCards(SV.zeros.up, 'svup', '#ffd166'); svCards(SV.zeros.dn, 'svdn', '#9aa7a0');
 
-// ---- primes vs zeros scatter ----
+// ---- primes vs zeros scatter, with curves between every pair and a line through them ----
+let pweb = true, pfit = true, pT0 = performance.now();
+const FIT = (() => { const xs = PH.zz.slice(1), ys = PH.pz.slice(1), n = xs.length, mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
+  let sxy = 0, sxx = 0, syy = 0; for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; syy += (ys[i] - my) ** 2 }
+  const m = sxy / sxx; return {m, c: my - m * mx, r: sxy / Math.sqrt(sxx * syy)} })();
 function psc() { const [x, W, Hh] = ctx('psc'), ups = new Set(SV.zeros.up.map(d => d.k)), dns = new Set(SV.zeros.dn.map(d => d.k));
   const zx = PH.zz.slice(1), py = PH.pz.slice(1), ax = Math.max(...zx.map(Math.abs)) * 1.1, ay = Math.max(...py.map(Math.abs)) * 1.1;
-  const X = v => 50 + (v + ax) / (2 * ax) * (W - 70), Y = v => 20 + (ay - v) / (2 * ay) * (Hh - 60);
+  const X = v => 50 + (v + ax) / (2 * ax) * (W - 70), Y = v => 20 + (ay - v) / (2 * ay) * (Hh - 60), grp = k => ups.has(k) ? 1 : dns.has(k) ? 2 : 0;
+  const prog = Math.min(1, (performance.now() - pT0) / 4000);
   x.strokeStyle = '#1f3a2d'; x.beginPath(); x.moveTo(X(0), 20); x.lineTo(X(0), Hh - 40); x.moveTo(50, Y(0)); x.lineTo(W - 20, Y(0)); x.stroke();
-  x.fillStyle = '#9db3a6'; x.font = '12px Hanken Grotesk, sans-serif'; x.fillText('zeros avoid ←   → zeros favour', W / 2 - 80, Hh - 18); x.save(); x.translate(16, Hh / 2 + 60); x.rotate(-Math.PI / 2); x.fillText('primes avoid ←   → primes favour', 0, 0); x.restore();
-  for (let k = 1; k <= 64; k++) { const c = ups.has(k) ? '#ffd166' : dns.has(k) ? '#9aa7a0' : '#58b7ff'; x.fillStyle = c; x.beginPath(); x.arc(X(PH.zz[k]), Y(PH.pz[k]), 5, 0, 7); x.fill();
+  if (pweb) { const P = []; for (let a = 1; a <= 64; a++) for (let b = a + 1; b <= 64; b++) P.push([a, b]); const nshow = Math.floor(P.length * prog);
+    x.lineWidth = 0.6; for (let i = 0; i < nshow; i++) { const [a, b] = P[i], ga = grp(a), gb = grp(b), x1 = X(PH.zz[a]), y1 = Y(PH.pz[a]), x2 = X(PH.zz[b]), y2 = Y(PH.pz[b]);
+      x.strokeStyle = ga === 1 && gb === 1 ? 'rgba(255,209,102,0.22)' : ga === 2 && gb === 2 ? 'rgba(170,180,175,0.2)' : 'rgba(88,183,255,0.07)';
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1; x.beginPath(); x.moveTo(x1, y1); x.quadraticCurveTo(mx - dy * 0.25, my + dx * 0.25, x2, y2); x.stroke() } }
+  if (pfit && prog > 0.6) { const xa = -ax, xb = ax; x.strokeStyle = '#ff6a4d'; x.lineWidth = 3; x.setLineDash([]); x.beginPath(); x.moveTo(X(xa), Y(FIT.m * xa + FIT.c)); x.lineTo(X(xb), Y(FIT.m * xb + FIT.c)); x.stroke() }
+  x.lineWidth = 1; x.fillStyle = '#9db3a6'; x.font = '12px Hanken Grotesk, sans-serif'; x.fillText('zeros avoid ←   → zeros favour', W / 2 - 80, Hh - 18); x.save(); x.translate(16, Hh / 2 + 60); x.rotate(-Math.PI / 2); x.fillText('primes avoid ←   → primes favour', 0, 0); x.restore();
+  for (let k = 1; k <= 64; k++) { const g = grp(k); x.fillStyle = g === 1 ? '#ffd166' : g === 2 ? '#9aa7a0' : '#58b7ff'; x.beginPath(); x.arc(X(PH.zz[k]), Y(PH.pz[k]), 5, 0, 7); x.fill();
     if (Math.abs(PH.pz[k]) > 33 || Math.abs(PH.zz[k]) > 7.5) { const nm = IC.names[k - 1]; x.fillStyle = '#eef3ee'; x.fillText(nm.slice(0, nm.indexOf(' ')), X(PH.zz[k]) + 8, Y(PH.pz[k]) + 4) } }
-  B('pnote').textContent = `The two line up: the correlation across all 64 hexagrams is ${PH.r.toFixed(2)} (1 would be a perfect match). All 13 of the zeros' favourites are favoured by the primes too, and 16 of the 19 they avoid are avoided by the primes too. Only Modesty flips. Controls: fake primes built from the 6k±1 rule alone, and fake primes with no rule, do not reproduce it (correlation with the real primes −0.47 and +0.21, and strongest pattern about 10 and 27 times weaker). The primes' version is weaker per gap than the zeros' (neighbouring prime gaps correlate at −0.035, the zeros at −0.45) and less symmetric: primes care more about tight runs than wide ones.` }
+  if (prog < 1) requestAnimationFrame(psc) }
+B('pweb').onclick = e => { pweb = !pweb; e.target.setAttribute('aria-pressed', pweb); psc() };
+B('pfit').onclick = e => { pfit = !pfit; e.target.setAttribute('aria-pressed', pfit); psc() };
+B('pplay').onclick = () => { pT0 = performance.now(); psc() };
+B('pnote').textContent = `The curves join every hexagram to every other one: 2,016 of them. Gold curves link two of the zeros' favourites, grey curves link two they avoid. The gold web sits together at the top right and the grey web at the bottom left; the two webs barely mix. The red line is the straight line that fits the dots best: it rises, so the more the zeros like a hexagram, the more the primes like it too. It explains about ${Math.round(FIT.r * FIT.r * 100)}% of the spread (match ${FIT.r.toFixed(2)}). All 13 of the zeros' favourites are favoured by the primes too, and 16 of the 19 they avoid are avoided too; only Modesty flips. Controls: fake primes built from the 6k±1 rule alone, and fake primes with no rule, do not reproduce it (match with the real primes −0.47 and +0.21, strongest pattern about 10 and 27 times weaker). The primes' version is weaker per gap than the zeros' (neighbouring prime gaps correlate at −0.035, the zeros at −0.45) and lopsided: primes care more about tight runs than wide ones.`;
 const oldBin2 = charts; charts = function () { oldBin2(); psc() }; psc();
