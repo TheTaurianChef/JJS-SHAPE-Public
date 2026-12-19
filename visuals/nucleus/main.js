@@ -1,0 +1,59 @@
+const S = D.sets, COLS = [0x58b7ff, 0x7ad7ff, 0xffd166, 0x9aa7a0], NAMES = ['Erbium-166 (measured)', 'Thorium-232 (measured)', 'Zeta zeros', 'Random'];
+const NL = 100, SC = 0.42, cv = document.getElementById('scene');
+const R = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); R.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+scene.add(new THREE.AmbientLight(0xffffff, 0.55)); const dl = new THREE.DirectionalLight(0xffffff, 0.8); dl.position.set(10, 30, 20); scene.add(dl);
+const H = NL * SC, rungs = [], X0 = -12;
+const base = new THREE.Mesh(new THREE.CylinderGeometry(17, 17, 0.4, 64), new THREE.MeshStandardMaterial({color: 0x10241a, roughness: 0.9})); base.position.y = -0.4; scene.add(base);
+function label(t, col) { const c = document.createElement('canvas'); c.width = 512; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#' + new THREE.Color(col).getHexString(); x.font = 'bold 44px Hanken Grotesk, sans-serif'; x.textAlign = 'center'; x.fillText(t, 256, 60);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true})); s.scale.set(9, 1.7, 1); return s }
+S.forEach((set, j) => {
+  const x = X0 + j * 8, xs = set.x.slice(0, NL + 1), m = xs.length > 1 ? (xs[xs.length - 1] - xs[0]) / (xs.length - 1) : 1;
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, H, 8), new THREE.MeshStandardMaterial({color: 0x2a4a3a})); pole.position.set(x, H / 2, 0); scene.add(pole);
+  xs.forEach((v, i) => { const gap = i ? (v - xs[i - 1]) / m : 9, near = gap < 0.25;
+    const mat = new THREE.MeshStandardMaterial({color: near ? 0xff6a4d : COLS[j], emissive: near ? 0xff6a4d : COLS[j], emissiveIntensity: 0.35, roughness: 0.4});
+    const r = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.09, 1.2), mat); r.position.set(x, (v / m) * SC, 0); scene.add(r); rungs.push({r, mat, near, j, y: r.position.y, base: near ? 0xff6a4d : COLS[j]}) });
+  const l = label(NAMES[j].replace(' (measured)', ''), COLS[j]); l.position.set(x, H + 2.6, 0); scene.add(l) });
+const ring = new THREE.Mesh(new THREE.TorusGeometry(16, 0.06, 6, 96), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0.5})); ring.rotation.x = Math.PI / 2; scene.add(ring);
+let spin = true, scan = true, onlyRed = false, ang = 0, sy = 0, last = performance.now();
+const B = id => document.getElementById(id);
+B('spin').onclick = e => { spin = !spin; e.target.setAttribute('aria-pressed', spin) };
+B('scan').onclick = e => { scan = !scan; e.target.setAttribute('aria-pressed', scan); ring.visible = scan };
+B('red').onclick = e => { onlyRed = !onlyRed; e.target.setAttribute('aria-pressed', onlyRed); rungs.forEach(o => o.r.visible = !onlyRed || o.near) };
+let drag = null, tilt = 0.16, zoom = 1;
+cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId) });
+cv.addEventListener('pointermove', e => { if (!drag) return; ang -= (e.clientX - drag[0]) * 0.006; tilt = Math.max(-0.2, Math.min(1.2, tilt + (e.clientY - drag[1]) * 0.004)); drag = [e.clientX, e.clientY] });
+cv.addEventListener('pointerup', () => drag = null);
+cv.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.4, Math.min(2.2, zoom * (1 + e.deltaY * 0.001))) }, {passive: false});
+const reds = S.map((s, j) => rungs.filter(o => o.j === j && o.near).length);
+B('hud').textContent = 'Near-collisions in the first 100 rungs: ' + NAMES.map((n, j) => `${n} ${reds[j]}`).join(', ') + '. Drag to turn, scroll to zoom.';
+function frame(t) {
+  const dt = Math.min(0.05, (t - last) / 1000); last = t; if (spin && !drag) ang += dt * 0.12;
+  if (scan) { sy = (sy + dt * 3.2) % (H + 4); ring.position.y = sy }
+  rungs.forEach(o => { const d = Math.abs(o.y - sy); o.mat.emissiveIntensity = scan && d < 0.6 ? 1.4 : 0.35 });
+  const w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.floor(w * R.getPixelRatio())) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
+  const r = 66 * zoom, cy = H * 0.47; cam.position.set(Math.sin(ang) * r * Math.cos(tilt), cy + Math.sin(tilt) * r, Math.cos(ang) * r * Math.cos(tilt)); cam.lookAt(0, cy, 0);
+  R.render(scene, cam); requestAnimationFrame(frame) }
+requestAnimationFrame(frame);
+// ---- charts ----
+const LAW = {Poisson: s => Math.exp(-s), GOE: s => Math.PI / 2 * s * Math.exp(-Math.PI * s * s / 4), GUE: s => 32 / Math.PI ** 2 * s * s * Math.exp(-4 * s * s / Math.PI)};
+const LC = {Poisson: '#9aa7a0', GOE: '#58b7ff', GUE: '#ffd166'};
+function ctx(id) { const c = B(id), r = devicePixelRatio || 1; c.width = c.clientWidth * r; c.height = c.clientHeight * r; const x = c.getContext('2d'); x.scale(r, r); return [x, c.clientWidth, c.clientHeight] }
+let hs = 0;
+function hist() { const [x, W, Hh] = ctx('hist'), s = S[hs].s, nb = 16, mx = 3.2, bw = mx / nb, cnt = new Array(nb).fill(0);
+  s.forEach(v => { const b = Math.floor(v / bw); if (b < nb) cnt[b]++ }); const P = (v) => Hh - 30 - v / 1.1 * (Hh - 50), X = v => 40 + v / mx * (W - 56);
+  x.strokeStyle = '#1f3a2d'; x.fillStyle = '#9db3a6'; x.font = '12px Hanken Grotesk, sans-serif';
+  for (let k = 0; k <= 3; k++) { x.fillText(k, X(k) - 3, Hh - 12) } x.fillText('gap (average = 1)', W / 2 - 40, Hh - 0);
+  cnt.forEach((c, b) => { const d = c / s.length / bw; x.fillStyle = '#' + new THREE.Color(COLS[hs]).getHexString() + '99'; x.fillRect(X(b * bw) + 1, P(d), X(bw) - X(0) - 2, Hh - 30 - P(d)) });
+  for (const k in LAW) { x.strokeStyle = LC[k]; x.lineWidth = 2.2; x.beginPath(); for (let i = 0; i <= 200; i++) { const v = i / 200 * mx; i ? x.lineTo(X(v), P(LAW[k](v))) : x.moveTo(X(v), P(LAW[k](v))) } x.stroke() }
+  let ly = 18; for (const k in LAW) { x.fillStyle = LC[k]; x.fillRect(W - 110, ly - 9, 14, 4); x.fillText(k, W - 90, ly - 4); ly += 18 } }
+const hb = B('hsel'); S.forEach((s, j) => { const b = document.createElement('button'); b.textContent = NAMES[j]; b.setAttribute('aria-pressed', j === 0); b.onclick = () => { hs = j; [...hb.children].forEach((c, k) => c.setAttribute('aria-pressed', k === j)); hist() }; hb.appendChild(b) });
+function nv() { const [x, W, Hh] = ctx('nv'), Ls = D.Ls, ym = 6.2, X = v => 40 + v / 6 * (W - 56), Y = v => Hh - 30 - Math.min(v, ym) / ym * (Hh - 50);
+  x.fillStyle = '#9db3a6'; x.font = '12px Hanken Grotesk, sans-serif'; for (let k = 0; k <= 6; k += 2) x.fillText(k, X(k) - 3, Hh - 12); x.fillText('window width', W / 2 - 34, Hh); for (let k = 0; k <= 6; k += 2) x.fillText(k, 14, Y(k) + 4);
+  for (const k in D.nvth) { x.setLineDash([6, 5]); x.strokeStyle = LC[k]; x.lineWidth = 1.6; x.beginPath(); D.nvth[k].forEach((v, i) => i ? x.lineTo(X(Ls[i]), Y(v)) : x.moveTo(X(Ls[i]), Y(v))); x.stroke() }
+  x.setLineDash([]); S.forEach((s, j) => { x.strokeStyle = '#' + new THREE.Color(COLS[j]).getHexString(); x.lineWidth = 3; x.beginPath(); s.nv.forEach((v, i) => i ? x.lineTo(X(Ls[i]), Y(v)) : x.moveTo(X(Ls[i]), Y(v))); x.stroke();
+    x.fillStyle = x.strokeStyle; x.fillText(NAMES[j], X(Ls[Ls.length - 1]) - 150, Y(s.nv[s.nv.length - 1]) - 8 + (j === 1 ? 18 : j === 0 ? -6 : 0)) }) }
+const tb = document.querySelector('#tab tbody');
+S.forEach((s, j) => { const k = s.ks, best = Object.keys(k).reduce((a, b) => k[a] < k[b] ? a : b), td = m => `<td class="${m === best ? 'win' : ''}">${k[m].toFixed(3)}</td>`;
+  tb.insertAdjacentHTML('beforeend', `<tr><td>${NAMES[j]}</td><td>${s.n}</td><td>${(100 * s.small).toFixed(1)}%</td>${td('Poisson')}${td('GOE')}${td('GUE')}</tr>`) });
+function charts() { hist(); nv() } charts(); addEventListener('resize', charts);

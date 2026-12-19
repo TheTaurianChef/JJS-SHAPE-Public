@@ -1,0 +1,21 @@
+<div class="wrap">
+<header style="padding:26px 0 8px"><h1>A heavy nucleus beside the zeros</h1>
+<p>Each column is a ladder of energy levels, stretched so the average gap is one step. Two are <b>measured</b>: the neutron resonances of erbium-166 and thorium-232, from the ENDF/B-VIII.0 evaluated nuclear data. One is the <b>zeta zeros</b>. One is <b>random numbers</b>. Red rungs are near-collisions: a gap under a quarter of the average.</p></header>
+<canvas id="scene" aria-label="Four 3D ladders of energy levels rising side by side"></canvas>
+<div class="bar"><button id="spin" aria-pressed="true">Turn</button><button id="scan" aria-pressed="true">Scan upward</button><button id="red" aria-pressed="false">Only near-collisions</button></div>
+<p class="note" id="hud"></p>
+<h2>What to look for</h2>
+<p>The random ladder has clumps and wide holes, and lots of red. The nucleus and the zeros look alike: rungs keep their distance from each other, as if they push apart. Physicists call it level repulsion. It is the real link between atoms and the zeros: not any single element, but the spacing law.</p>
+<div class="grid">
+<div><h2 style="font-size:22px">Gaps between neighbours</h2><div class="bar" id="hsel"></div><canvas class="ch" id="hist"></canvas>
+<p class="note">Bars: the measured gaps. Lines: the three laws. Grey is random (Poisson), blue is GOE (systems that look the same run backward, like a nucleus), gold is GUE (systems that do not, like a magnet; the zeros follow this one).</p></div>
+<div><h2 style="font-size:22px">How rigid is the ladder?</h2><canvas class="ch" id="nv"></canvas>
+<p class="note">Take a window of a given width and count the rungs in it. How much that count wobbles tells how rigid the ladder is. Random wobbles a lot (straight grey line). The nucleus and the zeros stay flat, close to the random-matrix curves.</p></div>
+</div>
+<h2>The numbers</h2>
+<table id="tab"><thead><tr><th>Ladder</th><th>levels</th><th>gaps under 0.25</th><th>distance to Poisson</th><th>to GOE</th><th>to GUE</th></tr></thead><tbody></tbody></table>
+<p class="note">Distance is the largest gap between the measured and the law's curves (Kolmogorov–Smirnov); below about 0.1 is a good match for these sizes. Gold marks the closest law.</p>
+<h2>Honest limits</h2>
+<p class="note">The resonance energies are read off the evaluated 0 K elastic cross section in the ENDF/B-VIII.0 library (OpenMC format). For thorium, only resonances showing the interference dip of s-wave (one spin family) are kept, which can miss a few weak ones or let a few others in; that makes its ladder look a little less rigid than the pure law. The zeros used are the first 300; low zeros are known to be stiffer than the GUE law over long windows, which is why their wobble sits below the gold curve. None of this proves anything about the Riemann Hypothesis. It shows the same statistics in two very different places, which is what made Montgomery and Dyson take notice in 1972.</p>
+<p class="note" style="padding-bottom:40px">Jason Viera Sr. · JJS-SHAPE project</p>
+</div>
