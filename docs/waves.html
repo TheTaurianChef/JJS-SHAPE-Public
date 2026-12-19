@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every prime a wave</title>
+<meta name="claude:search" content="A moving 3D model of the explicit formula: each prime power is a cosine wave drawn as a ribbon, stacked in depth, and their sum runs along the front. Add primes with a slider or press play and watch the sum grow sharp spikes exactly at the Riemann zeta zeros, marked as posts. A flat strip below shows the same sum with the zeros. Resembles a wave tank or a stack of sound waves adding up.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* IDEA a wave tank at night: amber prime ribbons behind, a violet sum in front, teal posts at the zeros */
+:root{color-scheme:light dark;--bg:light-dark(#eef3f6,#0a1220);--ink:light-dark(#0a1220,#e8eef5);--soft:light-dark(#4d5d70,#93a4b8);--panel:light-dark(#fff,#111c2e);--line:light-dark(#c9d4de,#22324a);--teal:#14b8a6;--amber:#f59e0b;--violet:#8b5cf6;--strip:light-dark(#dfe8ee,#060c16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px)}
+h1{font:700 clamp(30px,4vw,46px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0 0 10px;max-width:26ch}
+h2{font:700 21px/1.2 "Space Grotesk",sans-serif;margin:0 0 8px}
+.lede{color:var(--soft);max-width:72ch;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="band">
+<h1>Add up the primes as waves and they ring at the zeros</h1>
+<p class="lede">The real bridge between the primes and the zeros. Each prime (and prime power) n is a wave, cos(t·log n), with height log p/√n. Behind: the first waves as ribbons. In front: their sum, flipped. Teal posts: the first ten zeros. Add primes and watch the spikes find the posts.</p>
+</header>
+<style>
+.rig{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.rig{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+#scene{position:relative;height:min(62vh,560px);min-height:360px;border-radius:8px;overflow:hidden;background:var(--strip)}
+#scene canvas{display:block;width:100%;height:100%;touch-action:none}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+#tip{position:absolute;left:12px;top:10px;right:12px;font-size:13px;color:var(--soft);pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+input[type=range]{flex:1 1 220px;accent-color:var(--violet);min-height:44px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.read div{border-top:1px solid var(--line);padding-top:6px}
+.read b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}
+.read span{font-size:13px;color:var(--soft)}
+#strip{width:100%;height:200px;display:block;margin-top:12px}
+.t{color:var(--teal)}.a{color:var(--amber)}.v{color:var(--violet)}
+</style>
+<section class="band" style="padding-top:0">
+<div class="rig">
+<div class="card">
+<div id="scene"><div id="loading">Loading the 3D model…</div><div id="tip">Drag to turn, scroll or pinch to zoom. <span class="a">Ribbons: prime waves</span> · <span class="v">front: their sum</span> · <span class="t">posts: zeros</span></div></div>
+<div class="row">
+<button id="play" aria-pressed="false">Add primes</button>
+<input id="x" type="range" min="0" max="1000" value="0" aria-label="How many primes to add">
+</div>
+<svg id="strip" role="img" aria-label="The sum of the prime waves from t = 11 to 50, with the first ten zeros marked"></svg>
+</div>
+<div style="display:grid;gap:16px;align-content:start">
+<div class="card">
+<div class="read">
+<div><b id="rx">2</b><span>waves up to n =</span></div>
+<div><b id="rn">1</b><span>prime powers in the sum</span></div>
+<div><b id="rh" class="t">0/10</b><span>top ten spikes that land on a zero</span></div>
+<div><b id="rm">–</b><span>typical miss (in t)</span></div>
+</div>
+<p style="font-size:14px;color:var(--soft);margin:12px 0 0" id="say"></p>
+</div>
+<div class="card">
+<h2>Why it works</h2>
+<p style="margin:0;color:var(--soft)">Riemann's explicit formula ties the primes to the zeros exactly: sums over primes equal sums over zeros. Read one way, adding prime waves makes spikes at the zeros. Read the other way, adding zero waves rebuilds the staircase of the primes. Each wave is gently tapered by (1 − n/X) so the sum doesn't ring at the edge. This is classical maths (Riemann 1859, von Mangoldt 1895, Guinand and Weil); the model is a picture of it, not a new result.</p>
+</div>
+<div class="card">
+<h2>What the numbers say</h2>
+<p style="margin:0;color:var(--soft)">Checked in Python (<code>visuals/nucleus/waves.py</code>): with every prime power up to 100 (just 35 waves), all ten top spikes between t = 5 and 50 land on the first ten zeros, typically within 0.013. Up to 1,000 and 10,000 it stays 10 of 10, missing by about 0.01. The spikes keep growing taller while the ground between them stays low.</p>
+</div>
+</div>
+</div>
+</section>
+<script>const ZEROS=[14.1347,21.022,25.0109,30.4249,32.9351,37.5862,40.9187,43.3271,48.0052,49.7738];</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i);
+const XMAX = 100000, T0 = 11, T1 = 50, NT = 1200, ts = Float64Array.from({ length: NT }, (_, i) => T0 + (T1 - T0) * i / (NT - 1));
+// prime powers with their log p
+const sv = new Uint8Array(XMAX + 1).fill(1); sv[0] = sv[1] = 0;
+for (let i = 2; i * i <= XMAX; i++) if (sv[i]) for (let j = i * i; j <= XMAX; j += i) sv[j] = 0;
+const PP = []; for (let p = 2; p <= XMAX; p++) if (sv[p]) for (let q = p; q <= XMAX; q *= p) PP.push([q, Math.log(p), q === p]);
+PP.sort((a, b) => a[0] - b[0]);
+const xOf = s => Math.round(Math.exp(Math.log(2) + (Math.log(XMAX) - Math.log(2)) * s / 1000));
+function sum(X) {
+  const S = new Float64Array(NT); let k = 0;
+  for (const [n, lp] of PP) { if (n > X) break; k++; const w = lp / Math.sqrt(n) * (1 - n / (X + 1)), f = Math.log(n); for (let i = 0; i < NT; i++) S[i] -= w * Math.cos(ts[i] * f); }
+  return [S, k];
+}
+function score(S) {
+  const pk = []; for (let i = 1; i < NT - 1; i++) if (S[i] > S[i - 1] && S[i] > S[i + 1]) pk.push(i);
+  pk.sort((a, b) => S[b] - S[a]); const top = pk.slice(0, 10).map(i => ts[i]);
+  const miss = ZEROS.map(z => Math.min(...top.map(t => Math.abs(t - z)))).sort((a, b) => a - b);
+  return [miss.filter(m => m < 0.3).length, miss[4]];
+}
+// 3D
+const scene = new THREE.Scene(), host = $("scene");
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio)); host.prepend(renderer.domElement); $("loading").remove();
+const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 400);
+const XS = t => (t - (T0 + T1) / 2) * 0.5, NR = 24;
+const ribbons = [];
+for (let r = 0; r < NR; r++) {
+  const [n, lp, isP] = PP[r], w = lp / Math.sqrt(n), pts = [];
+  for (let i = 0; i < NT; i += 3) pts.push(new THREE.Vector3(XS(ts[i]), w * Math.cos(ts[i] * Math.log(n)) * 1.0, -1.2 - r * 0.6));
+  const m = new THREE.LineBasicMaterial({ color: isP ? 0xf59e0b : 0xb45309, transparent: true, opacity: 0.85 });
+  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), m); l.userData.n = n; scene.add(l); ribbons.push(l);
+}
+for (const z of ZEROS) {
+  const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(XS(z), -3.5, 0.4), new THREE.Vector3(XS(z), 4.5, 0.4), new THREE.Vector3(XS(z), -3.5, 0.4), new THREE.Vector3(XS(z), -3.5, -1.2 - NR * 0.6)]);
+  scene.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0x14b8a6 })));
+}
+const sumGeo = new THREE.BufferGeometry(); sumGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(NT * 3), 3));
+const sumLine = new THREE.Line(sumGeo, new THREE.LineBasicMaterial({ color: 0x8b5cf6 })); scene.add(sumLine);
+// a thick look: three offset copies
+const sumLine2 = new THREE.Line(sumGeo, new THREE.LineBasicMaterial({ color: 0x8b5cf6 })); sumLine2.position.y = 0.03; scene.add(sumLine2);
+const sumLine3 = new THREE.Line(sumGeo, new THREE.LineBasicMaterial({ color: 0x8b5cf6 })); sumLine3.position.y = -0.03; scene.add(sumLine3);
+let th = 0.35, ph = 1.22, dist = 32, auto = true;
+function placeCam() { cam.position.set(dist * Math.sin(ph) * Math.sin(th), dist * Math.cos(ph), -6 + dist * Math.sin(ph) * Math.cos(th)); cam.lookAt(0, 0, -6); }
+const el = renderer.domElement, pts = new Map(); let pinch = 0;
+el.addEventListener("pointerdown", e => { el.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); auto = false; });
+el.addEventListener("pointermove", e => {
+  if (!pts.has(e.pointerId)) return; const [px, py] = pts.get(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) dist = Math.min(80, Math.max(10, dist * pinch / d)); pinch = d; return; }
+  th += (e.clientX - px) * 0.008; ph = Math.min(2.9, Math.max(0.2, ph - (e.clientY - py) * 0.008));
+});
+const up = e => { pts.delete(e.pointerId); pinch = 0; }; el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+el.addEventListener("wheel", e => { e.preventDefault(); dist = Math.min(80, Math.max(10, dist * (1 + e.deltaY * 0.001))); }, { passive: false });
+// strip
+const svg = $("strip");
+let S = new Float64Array(NT);
+function drawStrip() {
+  const w = svg.clientWidth || 600, h = svg.clientHeight || 200, m = 22, mx = Math.max(1e-9, ...S.map(Math.abs));
+  const xs = t => m + (t - T0) / (T1 - T0) * (w - 2 * m), ys = v => h / 2 - v / mx * (h / 2 - 14);
+  let s = `<line x1="${m}" x2="${w - m}" y1="${h / 2}" y2="${h / 2}" stroke="currentColor" stroke-opacity=".2"/>`;
+  for (const z of ZEROS) s += `<line x1="${xs(z)}" x2="${xs(z)}" y1="8" y2="${h - 22}" stroke="#14b8a6" stroke-width="2" stroke-opacity=".7"/>`;
+  let d = ""; for (let i = 0; i < NT; i += 2) d += (i ? "L" : "M") + xs(ts[i]).toFixed(1) + " " + ys(S[i]).toFixed(1);
+  s += `<path d="${d}" fill="none" stroke="#8b5cf6" stroke-width="2"/>`;
+  for (const t of [10, 20, 30, 40, 50]) s += `<text x="${xs(t)}" y="${h - 6}" font-size="12" text-anchor="middle" fill="currentColor" opacity=".6">t = ${t}</text>`;
+  svg.innerHTML = s;
+}
+function apply(s) {
+  const X = xOf(s), [Sx, k] = sum(X); S = Sx;
+  const mx = Math.max(1e-9, ...S.map(Math.abs)), a = sumGeo.attributes.position.array;
+  for (let i = 0; i < NT; i++) { a[3 * i] = XS(ts[i]); a[3 * i + 1] = S[i] / mx * 4; a[3 * i + 2] = 0.4; }
+  sumGeo.attributes.position.needsUpdate = true;
+  for (const r of ribbons) r.material.opacity = r.userData.n <= X ? 0.85 : 0.07;
+  const [hit, miss] = score(S);
+  $("rx").textContent = X.toLocaleString(); $("rn").textContent = k.toLocaleString(); $("rh").textContent = hit + "/10";
+  $("rm").textContent = hit >= 5 ? miss.toFixed(3) : "–";
+  $("say").textContent = k < NR ? `Only the first ${k} wave${k > 1 ? "s" : ""}: the sum still wanders.` : `The first ${NR} waves are drawn as ribbons; ${(k - NR).toLocaleString()} more are in the sum.`;
+  drawStrip();
+}
+const ro = new ResizeObserver(() => { const r = host.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.updateProjectionMatrix(); drawStrip(); });
+ro.observe(host); ro.observe(svg);
+let playing = false, P = 0, want = null;
+const xr = $("x"); xr.addEventListener("input", () => { playing = false; $("play").setAttribute("aria-pressed", "false"); want = +xr.value; });
+$("play").addEventListener("click", () => { playing = !playing; if (playing && P >= 1000) P = 0; $("play").setAttribute("aria-pressed", String(playing)); });
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches; let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (playing) { P = Math.min(1000, P + dt * 60); xr.value = P; apply(P); if (P >= 1000) { playing = false; $("play").setAttribute("aria-pressed", "false"); } }
+  else if (want != null) { P = want; want = null; apply(P); }
+  if (auto && !still) th += dt * 0.08;
+  placeCam(); renderer.render(scene, cam); requestAnimationFrame(frame);
+}
+apply(0); requestAnimationFrame(frame);
+}
+</script>
+</body></html>
