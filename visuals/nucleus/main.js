@@ -74,7 +74,7 @@ let charts = function () { hist(); nv() }; charts(); addEventListener('resize', 
 // ---- binary + words ----
 let bs = 2; const bsel = B('bsel');
 NAMES.forEach((n, j) => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-pressed', j === bs); b.onclick = () => { bs = j; [...bsel.children].forEach((c, k) => c.setAttribute('aria-pressed', k === j)); bin() }; bsel.appendChild(b) });
-function bin() { const d = B2[bs], col = '#' + new THREE.Color(COLS[bs]).getHexString();
+let bin = function () { const d = B2[bs], col = '#' + new THREE.Color(COLS[bs]).getHexString();
   { const [x, W, Hh] = ctx('bits'), n = d.bits.length, per = Math.ceil(n / 3), cw = (W - 20) / per, ch = (Hh - 20) / 3;
     for (let i = 0; i < n; i++) { const r = Math.floor(i / per), c = i % per; x.fillStyle = d.bits[i] === '1' ? col : '#1d3328'; x.fillRect(10 + c * cw, 10 + r * ch, Math.max(1, cw - 1), ch - 4) } }
   { const [x, W, Hh] = ctx('w3'), ks = Object.keys(d.w3), mx = Math.max(...ks.map(k => Math.max(...d.w3[k]))) * 1.1, bw = (W - 60) / ks.length, Y = v => Hh - 30 - v / mx * (Hh - 50);
@@ -85,3 +85,17 @@ function bin() { const d = B2[bs], col = '#' + new THREE.Color(COLS[bs]).getHexS
   B('txt').innerHTML = h;
   B('wfound').textContent = (d.found.length ? `Words found: ${d.found.join(', ')}. ` : 'No English words found. ') + `Shuffled versions of the same bits give ${d.cm} words on average; ${Math.round(d.cp * 100)}% of shuffles give at least as many. ` + (d.cp > 0.05 ? 'So these words are chance.' : 'More than usual, but this is the random ladder: chance can do that too.') }
 const oldCharts = charts; charts = function () { oldCharts(); bin() }; bin();
+
+// ---- I Ching ----
+function hexBits(k) { for (let x = 0; x < 64; x++) { const b = []; for (let i = 0; i < 6; i++) b.push((x >> i) & 1); if (HEX[x] === k) return b } }
+const TRI = {'111': 'Qian', '110': 'Dui', '101': 'Li', '100': 'Zhen', '011': 'Xun', '010': 'Kan', '001': 'Gen', '000': 'Kun'}, ORD = ['Qian', 'Zhen', 'Kan', 'Gen', 'Kun', 'Xun', 'Li', 'Dui'];
+const KW = {Qian: [1,25,6,33,12,44,13,10], Zhen: [34,51,40,62,16,32,55,54], Kan: [5,3,29,39,8,48,63,60], Gen: [26,27,4,52,23,18,22,41], Kun: [11,24,7,15,2,46,36,19], Xun: [9,42,59,53,20,57,37,61], Li: [14,21,64,56,35,50,30,38], Dui: [43,17,47,31,45,28,49,58]};
+const HEX = []; for (let x = 0; x < 64; x++) { const b = []; for (let i = 0; i < 6; i++) b.push((x >> i) & 1); HEX[x] = KW[TRI[b.slice(3).join('')]][ORD.indexOf(TRI[b.slice(0, 3).join('')])] }
+function glyph(b, col) { const c = document.createElement('canvas'); c.width = 60; c.height = 60; const x = c.getContext('2d'); x.fillStyle = col;
+  for (let i = 0; i < 6; i++) { const y = 52 - i * 9; if (b[i]) x.fillRect(6, y, 48, 6); else { x.fillRect(6, y, 20, 6); x.fillRect(34, y, 20, 6) } } c.style.width = '44px'; return c }
+function iching() { const s = IC.sets[bs], col = '#' + new THREE.Color(COLS[bs]).getHexString(), box = B('hexs'); box.innerHTML = '';
+  s.seq.forEach(k => { const d = document.createElement('div'); d.style.cssText = 'background:#0d1a14;border-radius:10px;padding:8px;text-align:center'; const nm = IC.names[k - 1], sp = nm.indexOf(' ');
+    d.appendChild(glyph(hexBits(k), col)); d.insertAdjacentHTML('beforeend', `<div style="font-size:24px;line-height:1.2">${nm.slice(0, sp)}</div><div class="note" style="font-size:12px;line-height:1.25">${k}. ${nm.slice(sp + 1)}</div>`); box.appendChild(d) });
+  const diff = k => s.obs[k] - s.exp[k], ks = Array.from({length: 64}, (_, i) => i + 1).sort((a, b) => diff(b) - diff(a)), f = k => `${IC.names[k - 1]} (${s.obs[k]} times, chance ${s.exp[k]})`;
+  B('hexnote').textContent = `Reading every 6-bit window: most above chance ${ks.slice(0, 3).map(f).join(', ')}. Most below chance: ${ks.slice(-3).reverse().map(f).join(', ')}.` + (bs === 2 ? ' The zeros favour hexagrams whose lines keep switching and never show Receptive, Return or Splitting Apart, which are mostly broken lines in a row: that is the same push-apart grammar, now in Chinese.' : '') }
+const oldBin = bin; bin = function () { oldBin(); iching() }; iching();
