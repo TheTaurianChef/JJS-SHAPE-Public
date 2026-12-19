@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The chaotic pool table</title>
-<meta name="claude:search" content="An interactive 3D pool table shaped like a stadium, where a ball bounces chaotically, one particle per Riemann zero spreads across the felt, and the table itself vibrates in its quantum modes. A magnet switch bends the paths. Below, the spacing of the table's computed energy levels is compared with an orderly rectangle and with the zeta zeros, showing that a chaotic table plus a magnet spaces its levels like the zeros.">
+<meta name="claude:search" content="An interactive 3D pool table shaped like a stadium, where a ball bounces chaotically, one particle per Riemann zero spreads across the felt, and the table itself vibrates in its quantum modes. A magnet switch bends the paths. Below, the spacing of the table's computed energy levels is compared with an orderly rectangle and with the zeta zeros, showing that a chaotic table plus a magnet spaces its levels like the zeros. A layer marks every bounce and its angle, with a live chart against the cosine law.">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0a1410;--ink:#eef3ee;--dim:#9db3a6;--felt:#17643f;--wood:#7a4a26;--ivory:#f4efe2;--chalk:#58b7ff;--coral:#ff6a4d;--line:#1f3a2d}
@@ -19,6 +19,8 @@ header{padding:22px 0 8px}header p{color:var(--dim);margin:0}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .hud{position:absolute;left:16px;top:14px;max-width:40ch;pointer-events:none}.hud b{display:block;font-size:clamp(22px,3vw,32px);line-height:1.1;margin-bottom:4px}
 .hud span{color:var(--dim);font-size:14px}
+.angbox{position:absolute;right:12px;bottom:12px;width:min(340px,calc(100% - 24px));height:150px;background:rgba(6,16,12,.82);border:1px solid var(--line);border-radius:12px;padding:6px}
+#angles{width:100%;height:100%;display:block}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0}.ctl .sep{flex:1 1 20px}
 .ctl label{display:flex;gap:10px;align-items:center;flex:1 1 260px}input[type=range]{flex:1;accent-color:var(--chalk);height:44px}
 </style>
@@ -27,10 +29,11 @@ header{padding:22px 0 8px}header p{color:var(--dim);margin:0}
 <p>Three views of one table: a ball, one particle per zero, and the table's own quantum vibrations. Drag to turn it.</p>
 </header>
 <div class="stage"><canvas id="scene" aria-label="3D stadium-shaped pool table"></canvas>
-<div class="hud"><b id="ht">One ball</b><span id="hs"></span></div></div>
+<div class="hud"><b id="ht">One ball</b><span id="hs"></span></div>
+<div id="angbox" class="angbox" hidden><canvas id="angles" aria-label="live histogram of bounce angles with the cosine law"></canvas></div></div>
 <div class="wrap ctl" role="group" aria-label="view">
 <button id="v0" aria-pressed="true">One ball</button><button id="v1" aria-pressed="false">One particle per zero</button><button id="v2" aria-pressed="false">The table vibrating</button>
-<span class="sep"></span><button id="mag" aria-pressed="false">Magnet off</button><button id="rs">Restart</button>
+<button id="marks" aria-pressed="false">Mark the bounces</button><span class="sep"></span><button id="mag" aria-pressed="false">Magnet off</button><button id="rs">Restart</button>
 <label id="ml" for="mode" hidden>Note <input id="mode" type="range" min="0" max="6" value="2" step="1"></label>
 </div>
 
@@ -55,6 +58,7 @@ header{padding:22px 0 8px}header p{color:var(--dim);margin:0}
 <section class="wrap why">
 <div><b>One ball: chaos</b>The rounded ends make every path unstable: two shots that start a hair apart end up on opposite sides. That is what makes the table chaotic, and a rectangle is not.</div>
 <div><b>One particle per zero</b>Each particle gets the energy of one zero (speed grows like the square root of its height) and all start from one spot. Chaos spreads them over the whole felt. The particles don't change the table; the zeros enter only as energies.</div>
+<div><b>The marked bounces</b>Switch on the layer and every bounce leaves a dot, blue for head-on, red for grazing. On a chaotic table the angles settle into one fixed law, the white cosine curve: head-on bounces are the most common, grazing ones the rarest. That law is the same for every chaotic table; it is the table’s fingerprint of being well mixed.</div>
 <div><b>The magnet</b>A magnet bends every path, so a path run backwards is no longer a path. Only then do the table's levels repel as strongly as the zeros do. That is the clue: the hidden system for the zeros must have no way back in time, like a table under a magnet.</div>
 </section>
 <p class="wrap note" style="padding-bottom:30px">Model by Jason Viera Sr., with computations by Claude. Not a proof: a stadium's levels share the zeros' statistics, not their values.</p>
@@ -80,12 +84,13 @@ const base = new THREE.Mesh(new THREE.ExtrudeGeometry(stadium(1.16), {depth: 4, 
 base.rotation.x = Math.PI / 2; base.position.y = -0.05; scene.add(base);
 // physics in table units: x in [-2,2], y in [-1,1]
 let magnet = false; const WC = 2.2;   // cyclotron frequency when the magnet is on
-function step(p, v, dt) {
+let onB = null;
+function step(p, v, dt, id) {
   if (magnet) { const c = Math.cos(WC * dt), s = Math.sin(WC * dt), vx = v[0]; v[0] = c * vx - s * v[1]; v[1] = s * vx + c * v[1] }
   p[0] += v[0] * dt; p[1] += v[1] * dt;
-  if (Math.abs(p[0]) <= 1) { if (Math.abs(p[1]) > 1) { p[1] = Math.sign(p[1]) * (2 - Math.abs(p[1])); v[1] = -v[1] } }
+  if (Math.abs(p[0]) <= 1) { if (Math.abs(p[1]) > 1) { const vi = [v[0], v[1]]; p[1] = Math.sign(p[1]) * (2 - Math.abs(p[1])); v[1] = -v[1]; onB && onB(id, [p[0], Math.sign(p[1])], [0, -Math.sign(p[1])], vi, v) } }
   else { const cx = Math.sign(p[0]), dx = p[0] - cx, dy = p[1], d = Math.hypot(dx, dy);
-    if (d > 1) { const nx = dx / d, ny = dy / d, dot = v[0] * nx + v[1] * ny; v[0] -= 2 * dot * nx; v[1] -= 2 * dot * ny; p[0] = cx + nx * (2 - d); p[1] = ny * (2 - d) } }
+    if (d > 1) { const nx = dx / d, ny = dy / d, dot = v[0] * nx + v[1] * ny, vi = [v[0], v[1]]; v[0] -= 2 * dot * nx; v[1] -= 2 * dot * ny; p[0] = cx + nx * (2 - d); p[1] = ny * (2 - d); onB && onB(id, [cx + nx, ny], [-nx, -ny], vi, v) } }
 }
 const toW = (p, y = 0.45) => new THREE.Vector3(p[0] * S, y, -p[1] * S);
 // view 0: one ball + trail
@@ -114,13 +119,54 @@ for (let j = 0; j < GY - 1; j++) for (let i = 0; i < GX - 1; i++) { const a = j 
 memG.setIndex(idxs); memG.setAttribute('position', new THREE.BufferAttribute(mPos, 3)); memG.setAttribute('color', new THREE.BufferAttribute(mCol, 3));
 const mem = new THREE.Mesh(memG, new THREE.MeshPhongMaterial({vertexColors: true, side: THREE.DoubleSide, shininess: 30, transparent: true, opacity: 0.95})); scene.add(mem);
 let mode = 2;
+
+// ---------- layer: every bounce and angle ----------
+let marks = false; const MN = 8000, mkPos = new Float32Array(MN * 3), mkCol = new Float32Array(MN * 3); let mk = 0, mkN = 0;
+const mkG = new THREE.BufferGeometry(); mkG.setAttribute('position', new THREE.BufferAttribute(mkPos, 3)); mkG.setAttribute('color', new THREE.BufferAttribute(mkCol, 3));
+const mkPts = new THREE.Points(mkG, new THREE.PointsMaterial({size: 0.55, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false})); scene.add(mkPts); mkPts.visible = false;
+const FN = 14, fanPos = new Float32Array(FN * 4 * 3), fanG = new THREE.BufferGeometry(); fanG.setAttribute('position', new THREE.BufferAttribute(fanPos, 3));
+const fans = new THREE.LineSegments(fanG, new THREE.LineBasicMaterial({color: 0xffe08a})); scene.add(fans); fans.visible = false;
+const CN = 6000, cPos = new Float32Array(CN * 3), cG = new THREE.BufferGeometry(); cG.setAttribute('position', new THREE.BufferAttribute(cPos, 3));
+const curves = new THREE.Points(cG, new THREE.PointsMaterial({size: 0.18, color: 0xffb347, transparent: true, opacity: 0.55, depthWrite: false})); scene.add(curves); curves.visible = false; let ck = 0;
+const bins = new Array(18).fill(0); let nb = 0, recent = [];
+const angCol = a => { const c = new THREE.Color(); c.setHSL(0.62 - 0.62 * a / 90, 0.9, 0.58); return c };   // blue head-on .. red grazing
+onB = (id, wp, n, vi, vo) => {
+  const sp = Math.hypot(vi[0], vi[1]), cosA = Math.min(1, Math.abs(vi[0] * n[0] + vi[1] * n[1]) / sp), ang = Math.acos(cosA) * 180 / Math.PI;
+  const side = Math.sign(vi[0] * n[1] - vi[1] * n[0]) || 1, sgn = ang * side;                                   // signed angle from the normal
+  bins[Math.min(17, Math.floor((sgn + 90) / 10))]++; nb++;
+  if (!marks) return;
+  const w = toW(wp, 0.5), c = angCol(ang); mkPos.set([w.x, w.y, w.z], 3 * mk); mkCol.set([c.r, c.g, c.b], 3 * mk); mk = (mk + 1) % MN; mkN = Math.min(MN, mkN + 1);
+  if (id === -1) { recent.push({wp, vi: [vi[0] / sp, vi[1] / sp], vo: [vo[0] / sp, vo[1] / sp], ang}); if (recent.length > FN) recent.shift() }
+};
+function drawLayer() {
+  mkG.setDrawRange(0, mkN); mkG.attributes.position.needsUpdate = mkG.attributes.color.needsUpdate = true;
+  fanPos.fill(0); recent.forEach((r, i) => { const L = 0.28, p = r.wp, a = toW([p[0] - r.vi[0] * L, p[1] - r.vi[1] * L], 0.55), b = toW(p, 0.55), c = toW([p[0] + r.vo[0] * L, p[1] + r.vo[1] * L], 0.55);
+    fanPos.set([a.x, a.y, a.z, b.x, b.y, b.z, b.x, b.y, b.z, c.x, c.y, c.z], i * 12) });
+  fanG.attributes.position.needsUpdate = true;
+  if (magnet && view === 0) { const w = toW(bp, 0.2); cPos.set([w.x, w.y, w.z], 3 * ck); ck = (ck + 1) % CN; cG.setDrawRange(0, CN); cG.attributes.position.needsUpdate = true }
+  drawAngles();
+}
+const ac = document.getElementById('angles'), ax = ac.getContext('2d');
+function drawAngles() {
+  const w = ac.clientWidth, h = ac.clientHeight, dpr = Math.min(devicePixelRatio, 2); if (ac.width !== Math.round(w * dpr)) { ac.width = Math.round(w * dpr); ac.height = Math.round(h * dpr) }
+  ax.setTransform(dpr, 0, 0, dpr, 0, 0); ax.clearRect(0, 0, w, h); const L = 8, B = h - 18, X = a => L + (w - 2 * L) * (a + 90) / 180, Y = v => B - (B - 22) * v / 0.016;
+  ax.fillStyle = '#eef3ee'; ax.font = '12px Hanken Grotesk, sans-serif'; ax.textAlign = 'left'; ax.fillText(`${nb.toLocaleString()} bounces`, L, 13);
+  bins.forEach((c, k) => { const v = nb ? c / nb / 10 : 0, col = angCol(Math.abs(k * 10 - 85)); ax.fillStyle = `#${col.getHexString()}`; ax.fillRect(X(-90 + k * 10) + 1, Y(v), X(10) - X(0) - 2, B - Y(v)) });
+  ax.strokeStyle = '#eef3ee'; ax.lineWidth = 2; ax.beginPath(); for (let i = 0; i <= 90; i++) { const a = -90 + 2 * i, v = Math.cos(a * Math.PI / 180) / 2 * Math.PI / 180; i ? ax.lineTo(X(a), Y(v)) : ax.moveTo(X(a), Y(v)) } ax.stroke();
+  ax.fillStyle = '#9db3a6'; [-90, -45, 0, 45, 90].forEach((a, i) => { ax.textAlign = i === 0 ? 'left' : i === 4 ? 'right' : 'center'; ax.fillText(a + '°', X(a), h - 4) });
+  if (view === 0 && recent.length) { ax.textAlign = 'right'; ax.fillStyle = '#ffe08a'; ax.fillText('last bounces: ' + recent.slice(-5).map(r => Math.round(r.ang) + '°').join('  '), w - L, 13) }
+}
+const mkB = document.getElementById('marks');
+mkB.addEventListener('click', () => { marks = !marks; mkB.setAttribute('aria-pressed', marks); mkPts.visible = fans.visible = curves.visible = marks; document.getElementById('angbox').hidden = !marks });
+function clearLayer() { mk = mkN = 0; ck = 0; cPos.fill(0); recent = []; bins.fill(0); nb = 0 }
+
 // views
 let view = 0; const ht = document.getElementById('ht'), hs = document.getElementById('hs');
 const TXT = ['One ball', 'One particle per zero', 'The table vibrating'];
 function reset() {
   bp = [-1.4, 0.3]; bv = [Math.cos(0.7) * 1.6, Math.sin(0.7) * 1.6]; tr = [];
   for (let i = 0; i < NZ; i++) { zp[i] = [-1.5, 0.2]; const sp = 0.9 * Math.sqrt(D.zeros[i] / D.zeros[0]), a = 0.62 + i * 0.0006; zv[i] = [Math.cos(a) * sp, Math.sin(a) * sp] }
-  gPos.fill(0); T0 = clockT;
+  gPos.fill(0); T0 = clockT; if (typeof clearLayer === 'function') clearLayer();
 }
 let clockT = 0, T0 = 0;
 function setView(v) { view = v; [0, 1, 2].forEach(k => document.getElementById('v' + k).setAttribute('aria-pressed', k === v));
@@ -146,14 +192,14 @@ function frame(now) {
   cam.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist); cam.lookAt(0, 0, 0);
   const sub = 24, h = (reduce ? 0.2 : 1) * dt / sub;
   if (view === 0) {
-    for (let k = 0; k < sub; k++) { step(bp, bv, h); if (k % 4 === 0) tr.push([bp[0], bp[1]]) }
+    for (let k = 0; k < sub; k++) { step(bp, bv, h, -1); if (k % 4 === 0) tr.push([bp[0], bp[1]]) }
     if (tr.length > TN) tr = tr.slice(tr.length - TN);
     for (let i = 0; i < TN; i++) { const q = tr[Math.max(0, tr.length - TN + i)] || bp, w = toW(q, 0.12), f = i / TN;
       trailPos[3 * i] = w.x; trailPos[3 * i + 1] = w.y; trailPos[3 * i + 2] = w.z; trailCol[3 * i] = 0.35 + 0.65 * f; trailCol[3 * i + 1] = 0.55 + 0.45 * f; trailCol[3 * i + 2] = 0.9 }
     trailG.attributes.position.needsUpdate = trailG.attributes.color.needsUpdate = true; ball.position.copy(toW(bp));
     hs.textContent = magnet ? 'The magnet curls every path. Run it backwards and it no longer fits the table.' : 'Rounded ends make the bounces unstable: the path never repeats and covers the whole felt.';
   } else if (view === 1) {
-    for (let i = 0; i < NZ; i++) { for (let k = 0; k < sub; k++) step(zp[i], zv[i], h); const w = toW(zp[i], 0.35), c = zc(i);
+    for (let i = 0; i < NZ; i++) { for (let k = 0; k < sub; k++) step(zp[i], zv[i], h, i); const w = toW(zp[i], 0.35), c = zc(i);
       zPos[3 * i] = w.x; zPos[3 * i + 1] = w.y; zPos[3 * i + 2] = w.z; zCol[3 * i] = c.r; zCol[3 * i + 1] = c.g; zCol[3 * i + 2] = c.b;
       const g = (Math.floor(clockT * 12) % ghostN) * NZ + i; gPos[3 * g] = w.x; gPos[3 * g + 1] = 0.15; gPos[3 * g + 2] = w.z; gCol[3 * g] = c.r; gCol[3 * g + 1] = c.g; gCol[3 * g + 2] = c.b }
     zG.attributes.position.needsUpdate = zG.attributes.color.needsUpdate = true; gG.attributes.position.needsUpdate = gG.attributes.color.needsUpdate = true;
@@ -165,6 +211,7 @@ function frame(now) {
     memG.attributes.position.needsUpdate = memG.attributes.color.needsUpdate = true; memG.computeVertexNormals();
     hs.textContent = `Quantum note number ${M.n} of the table (energy ${M.E}). Higher notes make finer, more tangled patterns. Use the slider.`;
   }
+  if (view !== 2) drawLayer(); mkPts.visible = fans.visible = marks && view !== 2; curves.visible = marks && magnet && view === 0;
   R3.render(scene, cam); requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
