@@ -3,6 +3,8 @@
 <p>Each column is a ladder of energy levels, stretched so the average gap is one step. Two are <b>measured</b>: the neutron resonances of erbium-166 and thorium-232, from the ENDF/B-VIII.0 evaluated nuclear data. One is the <b>zeta zeros</b>. One is <b>random numbers</b>. Red rungs are near-collisions: a gap under a quarter of the average.</p></header>
 <canvas id="scene" aria-label="Four 3D ladders of energy levels rising side by side"></canvas>
 <div class="bar"><button id="spin" aria-pressed="true">Turn</button><button id="scan" aria-pressed="true">Scan upward</button><button id="red" aria-pressed="false">Only near-collisions</button></div>
+<div class="bar" id="snd"><button id="mute" aria-pressed="false">Play the ladders as music</button></div>
+<p class="note">Sound: the rising ring plays each rung as it passes, so the rhythm is the real spacing of the levels. The pitch is the gap below that rung, on a five-note scale: a wide gap plays low, a tight gap plays high, a near-collision plays the top note. Each ladder has its own instrument. Pick one to hear it alone. Random stumbles and clumps; the zeros keep an even beat.</p>
 <p class="note" id="hud"></p>
 <h2>What to look for</h2>
 <p>The random ladder has clumps and wide holes, and lots of red. The nucleus and the zeros look alike: rungs keep their distance from each other, as if they push apart. Physicists call it level repulsion. It is the real link between atoms and the zeros: not any single element, but the spacing law.</p>

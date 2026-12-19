@@ -12,7 +12,7 @@ S.forEach((set, j) => {
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, H, 8), new THREE.MeshStandardMaterial({color: 0x2a4a3a})); pole.position.set(x, H / 2, 0); scene.add(pole);
   xs.forEach((v, i) => { const gap = i ? (v - xs[i - 1]) / m : 9, near = gap < 0.25;
     const mat = new THREE.MeshStandardMaterial({color: near ? 0xff6a4d : COLS[j], emissive: near ? 0xff6a4d : COLS[j], emissiveIntensity: 0.35, roughness: 0.4});
-    const r = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.09, 1.2), mat); r.position.set(x, (v / m) * SC, 0); scene.add(r); rungs.push({r, mat, near, j, y: r.position.y, base: near ? 0xff6a4d : COLS[j]}) });
+    const r = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.09, 1.2), mat); r.position.set(x, (v / m) * SC, 0); scene.add(r); rungs.push({r, mat, near, j, gap, y: r.position.y, base: near ? 0xff6a4d : COLS[j]}) });
   const l = label(NAMES[j].replace(' (measured)', ''), COLS[j]); l.position.set(x, H + 2.6, 0); scene.add(l) });
 const ring = new THREE.Mesh(new THREE.TorusGeometry(16, 0.06, 6, 96), new THREE.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: 0.5})); ring.rotation.x = Math.PI / 2; scene.add(ring);
 let spin = true, scan = true, onlyRed = false, ang = 0, sy = 0, last = performance.now();
@@ -27,9 +27,22 @@ cv.addEventListener('pointerup', () => drag = null);
 cv.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(0.4, Math.min(2.2, zoom * (1 + e.deltaY * 0.001))) }, {passive: false});
 const reds = S.map((s, j) => rungs.filter(o => o.j === j && o.near).length);
 B('hud').textContent = 'Near-collisions in the first 100 rungs: ' + NAMES.map((n, j) => `${n} ${reds[j]}`).join(', ') + '. Drag to turn, scroll to zoom.';
+
+// ---- music: each rung is a note; rhythm = the levels, pitch = the gap below ----
+let AC = null, playOn = false, only = -1, prevSy = 0;
+const SCALE = [0, 2, 4, 7, 9], WAVE = ['triangle', 'square', 'sine', 'sawtooth'], OCT = [0, -12, 12, 0], VOL = [0.16, 0.06, 0.2, 0.07];
+function noteOf(gap) { const k = Math.max(0, Math.min(14, Math.round((2.6 - Math.min(gap, 2.6)) / 2.6 * 14))); return 57 + 12 * Math.floor(k / 5) + SCALE[k % 5] }
+function play(j, gap) { if (!AC) return; const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(), m = noteOf(gap) + OCT[j];
+  o.type = WAVE[j]; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(VOL[j], t + 0.01); g.gain.exponentialRampToValueAtTime(0.0008, t + 0.45);
+  o.connect(g).connect(AC.destination); o.start(t); o.stop(t + 0.5) }
+const sb = B('snd'); const opts = ['All four'].concat(NAMES.map(n => n.replace(' (measured)', '')));
+opts.forEach((n, k) => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-pressed', k === 0); b.onclick = () => { only = k - 1; [...sb.children].slice(1).forEach((c, i) => c.setAttribute('aria-pressed', i === k)) }; sb.appendChild(b) });
+B('mute').onclick = e => { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); playOn = !playOn; e.target.setAttribute('aria-pressed', playOn); e.target.textContent = playOn ? 'Stop the music' : 'Play the ladders as music';
+  if (playOn && !scan) B('scan').click() };
+function sound() { if (playOn && scan) { const a = prevSy, b = sy; rungs.forEach(o => { if ((only < 0 || o.j === only) && (b >= a ? (o.y > a && o.y <= b) : (o.y > a || o.y <= b))) play(o.j, o.gap) }) } prevSy = sy }
 function frame(t) {
   const dt = Math.min(0.05, (t - last) / 1000); last = t; if (spin && !drag) ang += dt * 0.12;
-  if (scan) { sy = (sy + dt * 3.2) % (H + 4); ring.position.y = sy }
+  if (scan) { sy = (sy + dt * 3.2) % (H + 4); ring.position.y = sy } sound();
   rungs.forEach(o => { const d = Math.abs(o.y - sy); o.mat.emissiveIntensity = scan && d < 0.6 ? 1.4 : 0.35 });
   const w = cv.clientWidth, h = cv.clientHeight; if (cv.width !== Math.floor(w * R.getPixelRatio())) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
   const r = 66 * zoom, cy = H * 0.47; cam.position.set(Math.sin(ang) * r * Math.cos(tilt), cy + Math.sin(tilt) * r, Math.cos(ang) * r * Math.cos(tilt)); cam.lookAt(0, cy, 0);
