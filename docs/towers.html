@@ -40,14 +40,19 @@ button.on{background:var(--ink);color:#0d0f14}
 <div><b>54.3% vs 56.5%</b>after the upper twin, the next prime switches less often than after other primes on the same side. Twins tend to be followed by a stay.</div>
 <div><b>48.2%</b>primes one below six that are not twins switch less than half the time: the twins have taken most of the quick switches (gap 2).</div>
 <div><b>56.1%</b>the overall switch rate, all primes.</div></div>
-<p>With about 440,000 pairs, the 2.2-point gap after upper twins is far bigger than chance wobble (about 0.08 points). Effects like this come from the prime-pattern counts of Hardy and Littlewood (how often groups of primes fit a given spacing); the exact reason for this one hasn't been worked out here.</p>
+<p>With about 440,000 pairs, the 2.2-point gap after upper twins is far bigger than chance wobble (about 0.08 points). </p>
+<h2>Why the upper twin stays: the twin's shield</h2>
+<p>We worked it out. Build fake primes that know only one thing, which small primes divide them, and flip a coin for the rest. If they know only 2 and 3, the lean disappears (gap −0.2 points). Let them also know 5: the gap opens to 0.7. Add 7: 1.5. Add every prime up to 13: 2.2, and it stays there up to 97, against 2.0 for the real primes between 50 and 100 million. Testing 5 and 7 alone gives 0.9 and 1.4, while 11 and 13 alone give almost nothing. So 5 and 7 do nearly all of it.</p>
+<p>Here is the mechanism. If p − 2 is prime, then 7 doesn't divide p − 2, and p + 12 leaves the same remainder as p − 2 when divided by 7, so 7 can't divide p + 12 either. In the same way 5 can't divide p + 18. The twin partner shields p + 12 and p + 18 from the two most common small divisors, and both of those are stays (gaps that are multiples of 6). The first switch it shields is p + 28, too far out to matter much. So after an upper twin, the next prime leans toward staying.</p>
+<p class="note">Model: random p = 6k + 1 between 50 and 100 million; each later 6k ± 1 number is "prime" with the right density if no prime up to z divides it. 12 million samples per row. Script: <code>visuals/honeycomb/why_twin.py</code>.</p>
+<p></p>
 <h2>What the towers say</h2>
 <div class="k">
 <div><b>17.8 vs 16.9</b>gold towers are taller on average than teal (primes to 100 million). Fake primes do the same (17.9 vs 16.8): the next number on the other team is 4 away for gold, only 2 for teal. Structure, not a secret.</div>
 <div><b>56.1% vs 54.8%</b>how often the next prime switches team: real primes switch more than fake ones, every fake set landing at 54.7% to 54.8%. That's a real fingerprint of the primes.</div>
 </div>
 <p>The switch is a known effect, found by Lemke Oliver and Soundararajan in 2016: consecutive primes avoid repeating their last digit, or here their side of six, more than chance allows. It comes from the twin-prime-style patterns (the Hardy–Littlewood conjectures), not directly from zeta's zeros. So on the honeycomb the towers carry it as colour: a gold tower is more likely followed by a teal one.</p>
-<p class="note">Heights: gap from the ordinary prime behind each honeycomb prime to the next ordinary prime. Fakes: numbers 6k ± 1 kept with chance 3/ln n. Scripts: <code>visuals/honeycomb/towers.py</code>, <code>switch.py</code>, <code>switch_1e8.py</code>, <code>twins.py</code>. It proves nothing about RH.</p>
+<p class="note">Heights: gap from the ordinary prime behind each honeycomb prime to the next ordinary prime. Fakes: numbers 6k ± 1 kept with chance 3/ln n. Scripts: <code>visuals/honeycomb/towers.py</code>, <code>switch.py</code>, <code>switch_1e8.py</code>, <code>twins.py</code>, <code>why_twin.py</code>. It proves nothing about RH.</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
