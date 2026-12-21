@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The prime walker</title>
+<meta name="claude:search" content="A walker steps along the whole numbers and turns at every prime by an amount set by the gap since the last prime, drawing a path beside a walker on fake primes. A knob sets the angle per unit of gap, and a compass shows how many primes point each way. Dark animated explainer, like a turtle-graphics prime walk.">
+<style>
+:root{--bg:#0d0f14;--card:#161a22;--ink:#e8eaf0;--dim:#8b93a5;--line:#2a3140;--real:#ffc861;--fake:#7fb7ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.6rem;margin:.2em 0 .1em;line-height:1.1}h2{font-size:1.1rem;margin:1.5em 0 .4em}
+p{margin:.5em 0;color:#cfd4de}.sub{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{background:#222938;color:var(--ink);border:1px solid #39425a;border-radius:999px;padding:8px 13px;font:inherit;font-size:.9rem;cursor:pointer;min-height:40px}
+button.on{background:var(--ink);color:#0d0f14}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+canvas{display:block;width:100%;background:#0a0c10;border-radius:10px}
+.lab{font-size:.85rem;color:var(--dim);margin:4px 2px}.lab b{font-weight:600}
+.note{font-size:.85rem;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>The prime walker</h1>
+<p class="sub">Jason Viera Sr.'s knob, from a dream: count along as usual, and at every prime turn by the gap since the last prime. Gold walks the real primes; blue walks fake primes made by chance.</p>
+
+<div class="card">
+<div class="row" id="knob"></div>
+<div class="row" style="margin-top:8px"><button id="go" class="on">Walking</button><button id="reset">Restart</button><span class="note" id="nread"></span></div>
+<div class="grid" style="margin-top:10px">
+ <div><div class="lab"><b style="color:var(--real)">Real primes</b> · <span id="dr"></span></div><canvas id="cr" height="320"></canvas></div>
+ <div><div class="lab"><b style="color:var(--fake)">Fake primes</b> · <span id="df"></span></div><canvas id="cf" height="320"></canvas></div>
+</div>
+<p class="note">Each walker takes one step per whole number, up to 2 million. Distance is from the start, in units of √N (a plain random walk sits around 1). Green dot: the start.</p>
+</div>
+
+<h2>The compass</h2>
+<div class="card">
+<canvas id="cc" height="300"></canvas>
+<p class="note" id="cnote"></p>
+</div>
+
+<h2>What the knob really does</h2>
+<p><b>The turns add up to the prime itself.</b> The gaps from 2 to any prime p add up to p − 2, so after all the turns the walker points at (p − 2) × the knob, whatever happened on the way. With the knob at 40°, nine directions, the walker just reads each prime's remainder after dividing by 9. Primes never leave remainder 0, 3 or 6 (except 3 itself), so three of the nine directions stay empty: that is the pattern in the nine, and it comes from 3 dividing 9.</p>
+<p><b>How far it wanders is ruled by zeros.</b> Whether the walker drifts off or stays near home depends on how evenly the primes share out among the remainders. That evenness is governed by the zeros of the Dirichlet L-functions, Riemann's zeta's cousins, and the Generalized Riemann Hypothesis says the walker never strays far beyond about √N (give or take log factors). Measured at 10 million steps, the real walker usually ends closer to home than the fakes: about 1.5 to 4 √N against an average of 4 to 5 for twenty fake sets, though at any moment either can be ahead. At 60° there are only two usable directions, so both walkers march off in a straight line.</p>
+<p><b>A known lean shows up.</b> At 90°, primes leaving remainder 3 after dividing by 4 point north and remainder 1 point south. Remainder 3 tends to lead (Chebyshev's bias), and the real walker sits north of its start at 82% of checkpoints up to 10 million, though fake walkers can do that by luck too.</p>
+<p class="note">Fake primes: on numbers of the form 6k ± 1, each kept with chance 3/ln n, so they have the primes' density and the same allowed remainders mod 6. Measurements to 10 million: <code>visuals/walker/walk.py</code>, <code>bias.py</code>. Prime walks are an old idea; turning by the gap is this page's twist. It proves nothing about RH.</p>
+</main>
+<script>
+{
+const N=2000000;
+const sv=new Uint8Array(N+2).fill(1);sv[0]=sv[1]=0;
+for(let i=2;i*i<=N;i++)if(sv[i])for(let j=i*i;j<=N;j+=i)sv[j]=0;
+let seed=9;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const fk=new Uint8Array(N+2);fk[2]=fk[3]=1;
+for(let n=5;n<=N;n++){const m=n%6;if((m===1||m===5)&&rnd()<3/Math.log(n))fk[n]=1;}
+const KN=[[90,'90° quarter turn'],[45,'45°'],[40,'40° nine directions'],[30,'30°'],[60,'60°'],[137.508,'golden angle']];
+let deg=40,playing=true;
+const kb=document.getElementById('knob');
+KN.forEach(([d,l])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{deg=d;reset();[...kb.children].forEach(c=>c.classList.toggle('on',c===b));};if(d===deg)b.classList.add('on');kb.appendChild(b);});
+function mk(isP,cv,lab,col){return {isP,cv,lab,col,x:0,y:0,h:0,last:2,n:1,pts:[[0,0]],minx:0,maxx:0,miny:0,maxy:0};}
+const W=[mk(sv,document.getElementById('cr'),document.getElementById('dr'),'#ffc861'),mk(fk,document.getElementById('cf'),document.getElementById('df'),'#7fb7ff')];
+let n=1;
+function reset(){n=1;W.forEach(w=>{w.x=w.y=0;w.h=0;w.last=2;w.pts=[[0,0]];w.minx=w.maxx=w.miny=w.maxy=0;});drawCompass();}
+function step(w,k){const th=deg*Math.PI/180;
+ if(w.isP[k]&&k>2){w.h+=(k-w.last)*th;w.last=k;}
+ w.x+=Math.cos(w.h);w.y+=Math.sin(w.h);
+ if(w.x<w.minx)w.minx=w.x;if(w.x>w.maxx)w.maxx=w.x;if(w.y<w.miny)w.miny=w.y;if(w.y>w.maxy)w.maxy=w.y;}
+function fit(c){const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1,h=+c.getAttribute('height');
+ if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(h*dpr);c.style.height=h+'px';}
+ const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return [x,r.width,h];}
+function draw(w){const [x,cw,ch]=fit(w.cv);x.clearRect(0,0,cw,ch);
+ const sx=w.maxx-w.minx||1,sy=w.maxy-w.miny||1,s=Math.min((cw-20)/sx,(ch-20)/sy);
+ const ox=(cw-sx*s)/2-w.minx*s,oy=(ch-sy*s)/2+w.maxy*s;
+ x.strokeStyle=w.col;x.lineWidth=1;x.globalAlpha=.85;x.beginPath();
+ w.pts.forEach(([a,b],i)=>{const X=ox+a*s,Y=oy-b*s;i?x.lineTo(X,Y):x.moveTo(X,Y);});x.lineTo(ox+w.x*s,oy-w.y*s);x.stroke();x.globalAlpha=1;
+ x.fillStyle='#4ee08a';x.beginPath();x.arc(ox,oy,4,0,7);x.fill();
+ x.fillStyle='#fff';x.beginPath();x.arc(ox+w.x*s,oy-w.y*s,3.5,0,7);x.fill();
+ w.lab.textContent=`distance ${(Math.hypot(w.x,w.y)/Math.sqrt(n)).toFixed(2)} √N`;}
+function frame(){
+ if(playing&&n<N){const per=Math.max(40,Math.floor(n/60));const end=Math.min(N,n+per);
+  for(let k=n+1;k<=end;k++){W.forEach(w=>step(w,k));}
+  n=end;W.forEach(w=>{w.pts.push([w.x,w.y]);});}
+ W.forEach(draw);document.getElementById('nread').textContent=`N = ${n.toLocaleString()}`;
+ requestAnimationFrame(frame);}
+document.getElementById('go').onclick=e=>{playing=!playing;e.target.classList.toggle('on',playing);e.target.textContent=playing?'Walking':'Paused';};
+document.getElementById('reset').onclick=reset;
+function drawCompass(){const c=document.getElementById('cc');const [x,cw,ch]=fit(c);x.clearRect(0,0,cw,ch);
+ const q=Math.round(360/deg),exact=Math.abs(360/deg-q)<1e-6&&q<=12;const cnote=document.getElementById('cnote');
+ if(!exact){cnote.textContent='At the golden angle the directions never repeat, so there is no compass: the walker reads the primes through an angle no fraction can match.';
+  x.fillStyle='#8b93a5';x.font='14px system-ui';x.textAlign='center';x.fillText('no repeating directions',cw/2,ch/2);return;}
+ const cnt=new Array(q).fill(0),cf=new Array(q).fill(0);
+ for(let p=3;p<=N;p++){if(sv[p])cnt[((p-2)%q+q)%q]++;if(fk[p])cf[((p-2)%q+q)%q]++;}
+ const mx=Math.max(...cnt,...cf),cx=cw/2,cy=ch/2,R=Math.min(cw,ch)/2-30;
+ x.strokeStyle='#2a3140';x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+ for(let i=0;i<q;i++){const a=i*deg*Math.PI/180;const ca=Math.cos(a),sa=-Math.sin(a);
+  const lr=cnt[i]/mx*R,lf=cf[i]/mx*R,px=-sa*4,py=ca*4;
+  x.lineCap='round';x.lineWidth=6;x.strokeStyle='#ffc861';x.beginPath();x.moveTo(cx+px,cy+py);x.lineTo(cx+px+ca*lr,cy+py+sa*lr);x.stroke();
+  x.strokeStyle='#7fb7ff';x.beginPath();x.moveTo(cx-px,cy-py);x.lineTo(cx-px+ca*lf,cy-py+sa*lf);x.stroke();
+  x.fillStyle=cnt[i]?'#e8eaf0':'#ff8a8a';x.font='12px system-ui';x.textAlign='center';
+  x.fillText(`r ${(i+2)%q}`,cx+ca*(R+16),cy+sa*(R+16)+4);}
+ const empty=cnt.map((v,i)=>v<2?(i+2)%q:null).filter(v=>v!==null);
+ cnote.textContent=`${q} directions. Each spoke is how many primes up to 2 million point that way (gold real, blue fake); the label is the prime's remainder after dividing by ${q}. `+(empty.length?`Empty or nearly empty: remainder ${empty.join(', ')}, because those share a factor with ${q}.`:'');}
+drawCompass();addEventListener('resize',drawCompass);requestAnimationFrame(frame);
+}
+</script></body></html>
