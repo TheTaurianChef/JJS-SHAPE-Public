@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stepanov's squeeze, run for real</title>
+<meta name="claude:search" content="A working model of Stepanov's method: over a finite number system, a polynomial built from the Frobenius identity is forced to vanish many times at every point of a curve, and comparing its degree with those vanishings bounds the number of points. Bars show degree against the vanishings for three primes, with the true count and Hasse's bound. Dark explainer.">
+<style>
+:root{--bg:#0d0f14;--card:#161a22;--ink:#e8eaf0;--dim:#8b93a5;--line:#2a3140;--gold:#ffc861}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.6rem;margin:.2em 0 .1em;line-height:1.1}h2{font-size:1.1rem;margin:1.5em 0 .4em}
+p{margin:.5em 0;color:#cfd4de}.sub{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.note{font-size:.85rem;color:var(--dim)}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:8px;align-items:center;margin:5px 0;font-size:.86rem}
+.tr{position:relative;height:18px;background:#11141b;border-radius:9px}.tr i{position:absolute;left:0;top:0;bottom:0;border-radius:9px}
+.tr b{position:absolute;top:-3px;bottom:-3px;width:2px}
+ol li{margin:.35em 0;color:#cfd4de}
+table{border-collapse:collapse;width:100%;font-size:.86rem}td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--dim);font-weight:500}
+</style></head><body><main>
+<h1>Stepanov's squeeze, run for real</h1>
+<p class="sub">The skeleton behind the Alpöge–Claude proof, OpenAI's, and Stepanov's 1969 one: build something that can't be zero, show it must be small, and squeeze. Here the whole machine runs on the curve y² = x³ + x + 1, over the numbers mod p, where it is known to work.</p>
+<h2>The machine, step by step</h2>
+<ol>
+<li><b>The points.</b> S = the x's (mod p) where x³ + x + 1 is a nonzero square. Each gives two points on the curve.</li>
+<li><b>The turn that knows every point.</b> Mod p, every number satisfies a^p = a (Frobenius). And on S, (x³ + x + 1)^((p−1)/2) = 1. So inside R(x) = Σ x^(jp) (r_j(x) + s_j(x)(x³ + x + 1)^((p−1)/2)), every huge power x^(jp) quietly becomes x^j at every point of S, all at once.</li>
+<li><b>Free multiplicity.</b> Ask R to vanish m times over at every point of S. Thanks to step 2 this becomes a short list of identities that never mentions S. The number of conditions doesn't grow with the number of points.</li>
+<li><b>Something that can't be zero.</b> Solve the identities mod p (linear algebra). A nonzero R comes out; we checked directly that it vanishes m times at every point of S.</li>
+<li><b>The squeeze.</b> A nonzero polynomial of degree D can't vanish m times at more than D/m points. So |S| ≤ D/m.</li>
+</ol>
+<div class="card" id="bars"></div>
+<div class="card" style="overflow-x:auto"><table id="t"></table>
+<p class="note">Unknowns: free coefficients in the r_j and s_j. Conditions: the identities of step 3 (some are redundant, which is why a solution exists even when they outnumber the unknowns). Checked: R vanishes m times at every point of S, tested point by point.</p></div>
+<h2>What to look at</h2>
+<p><b>It works, and it tightens.</b> At p = 307 the squeeze proves |S| ≤ 186.7 (truth 150, trivial bound 307). As a share of p the bound falls from 0.67 (p = 101) to 0.63 (199) to 0.61 (307), heading for one half, which is Hasse's theorem: the curve has p + 1 points give or take 2√p. Bigger p and bigger m get closer; our laptop-sized runs stop at 1,800 unknowns.</p>
+<p><b>The one ingredient the integers don't have is step 2.</b> a^p = a holds for every a at once, so one identity speaks for every point. That is the turn your dream cube was reaching for: a turn that leaves every point where it is but still changes the formula. Over the whole numbers there's no such identity. The Alpöge–Claude proof replaces it with a chain of theta lifts; OpenAI's with a tensor price. A facet version would need its own stand-in: something that makes one condition speak for every zero at once.</p>
+<p class="note">Curve y² = x³ + x + 1; S excludes roots of x³ + x + 1. Hasse's bound for S: (p + 2√p − roots)/2. Parameters (J, K, m) chosen by hand; not optimised. Script: <code>visuals/stepanov/stepanov.py</code>. A known theorem pictured; it proves nothing new.</p>
+</main>
+<script>
+{
+const R=[{"p": 101, "J": 4, "K": 46, "m": 7, "unknowns": 368, "conditions": 391, "naive_conditions": 364, "degR": 477, "S": 52, "bound": 68.14285714285714, "verified": true, "points": 105, "hasse_hi": 122.09975124224178, "S_hasse": 60.54987562112089}, {"p": 199, "J": 5, "K": 94, "m": 9, "unknowns": 940, "conditions": 962, "naive_conditions": 972, "degR": 1133, "S": 108, "bound": 125.88888888888889, "verified": true, "points": 218, "hasse_hi": 228.21347195933177, "S_hasse": 113.10673597966588}, {"p": 307, "J": 6, "K": 150, "m": 11, "unknowns": 1800, "conditions": 1825, "naive_conditions": 1650, "degR": 2054, "S": 150, "bound": 186.72727272727272, "verified": true, "points": 301, "hasse_hi": 343.0428309358705, "S_hasse": 171.02141546793524}];
+document.getElementById('bars').innerHTML='<p class="note" style="margin-top:0">Each row: m × |S| (vanishings forced, white) against the degree D of R (gold mark). The squeeze needs white ≤ gold. Grey mark: what m × |S| would be if S were as big as Hasse allows.</p>'+R.map(r=>{const mx=r.degR*1.15,P=v=>v/mx*100;return `<div class="bar"><span>p = ${r.p}, m = ${r.m}</span><span class="tr"><i style="width:${P(r.m*r.S)}%;background:#e8eaf0"></i><b style="left:${P(r.m*r.S_hasse)}%;background:#8b93a5"></b><b style="left:${P(r.degR)}%;background:#ffc861"></b></span></div>`}).join('');
+document.getElementById('t').innerHTML='<tr><th>p</th><th>m</th><th>unknowns</th><th>conditions</th><th>degree D</th><th>proved |S| ≤</th><th>true |S|</th><th>Hasse</th><th>checked</th></tr>'+R.map(r=>`<tr><td>${r.p}</td><td>${r.m}</td><td>${r.unknowns}</td><td>${r.conditions}</td><td>${r.degR}</td><td>${r.bound.toFixed(1)}</td><td>${r.S}</td><td>${r.S_hasse.toFixed(1)}</td><td>${r.verified?'yes':'no'}</td></tr>`).join('');
+}
+</script></body></html>
