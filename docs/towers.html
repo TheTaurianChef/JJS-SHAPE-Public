@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honeycomb towers</title>
+<meta name="claude:search" content="The primes of the hexagonal number system lifted into 3D: every honeycomb prime becomes a hexagonal tower as tall as the gap to the next ordinary prime, seen down the corner of a cube. Spin it, turn it by 60 degrees, and switch between raw gaps and gaps scaled by size. Dark 3D model with a short findings section.">
+<style>
+:root{--bg:#0d0f14;--card:#161a22;--ink:#e8eaf0;--dim:#8b93a5;--line:#2a3140}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.6rem;margin:.2em 0 .1em;line-height:1.1}h2{font-size:1.1rem;margin:1.5em 0 .4em}
+p{margin:.5em 0;color:#cfd4de}.sub{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{background:#222938;color:var(--ink);border:1px solid #39425a;border-radius:999px;padding:8px 13px;font:inherit;font-size:.9rem;cursor:pointer;min-height:40px}
+button.on{background:var(--ink);color:#0d0f14}
+#v{height:min(95vw,460px);border-radius:10px;overflow:hidden;background:#0a0c10}
+.note{font-size:.85rem;color:var(--dim)}
+.k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.k div{background:#11141b;border-radius:8px;padding:10px;font-size:.88rem;color:var(--dim)}
+.k b{display:block;font-size:1.5rem;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Honeycomb towers</h1>
+<p class="sub">Jason Viera Sr.'s pick: lift the honeycomb primes back into the cube, each standing as tall as the gap to the next prime. Seen down the cube's corner, the floor is the honeycomb. Gold towers come from primes one above a multiple of six, teal from one below.</p>
+<div class="card">
+<div class="row"><button id="hn" class="on">Gap ÷ expected</button><button id="hr">Raw gap</button><button id="tn">Turn 60°</button><button id="sp" class="on">Spinning</button></div>
+<div id="v" style="margin-top:10px"></div>
+<p class="note">Drag to look around. A prime that splits stands twelve times at equal height (two mirror twins, each turned six ways); a prime that stays whole stands six times, on the spokes. The white tower in the middle is 3. "Gap ÷ expected" divides by ln p, the average gap at that size, so small and large primes compare fairly.</p>
+</div>
+<h2>What the towers say</h2>
+<div class="k">
+<div><b>17.8 vs 16.9</b>gold towers are taller on average than teal (primes to 100 million). Fake primes do the same (17.9 vs 16.8): the next number on the other team is 4 away for gold, only 2 for teal. Structure, not a secret.</div>
+<div><b>56.1% vs 54.8%</b>how often the next prime switches team: real primes switch more than fake ones, every fake set landing at 54.7% to 54.8%. That's a real fingerprint of the primes.</div>
+</div>
+<p>The switch is a known effect, found by Lemke Oliver and Soundararajan in 2016: consecutive primes avoid repeating their last digit, or here their side of six, more than chance allows. It comes from the twin-prime-style patterns (the Hardy–Littlewood conjectures), not directly from zeta's zeros. So on the honeycomb the towers carry it as colour: a gold tower is more likely followed by a teal one.</p>
+<p class="note">Heights: gap from the ordinary prime behind each honeycomb prime to the next ordinary prime. Fakes: numbers 6k ± 1 kept with chance 3/ln n. Script: <code>visuals/honeycomb/towers.py</code>. It proves nothing about RH.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const M=20,NMAX=4000,sv=new Uint8Array(NMAX+1).fill(1);sv[0]=sv[1]=0;
+for(let i=2;i*i<=NMAX;i++)if(sv[i])for(let j=i*i;j<=NMAX;j+=i)sv[j]=0;
+const nextP=n=>{let k=n+1;while(!sv[k])k++;return k;};
+const T=[];
+for(let a=-M;a<=M;a++)for(let b=-M;b<=M;b++){const N=a*a-a*b+b*b;if(!N||N>M*M)continue;
+ let src=0,kind='';if(sv[N]){src=N;kind=N===3?'r':'s';}else{const q=Math.round(Math.sqrt(N));if(q*q===N&&sv[q]&&q%3===2&&(a===0||b===0||a===b)){src=q;kind='i';}}
+ if(!src)continue;const g=nextP(src)-src;T.push({x:a-b/2,y:b*Math.sqrt(3)/2,g,n:g/Math.log(Math.max(src,3)),kind,src});}
+const el=document.getElementById('v'),W=()=>el.clientWidth,H=()=>el.clientHeight;
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(W(),H());el.appendChild(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,W()/H(),.1,1000);
+C.position.set(34,30,34);C.lookAt(0,2,0);
+const O=new THREE.OrbitControls(C,R.domElement);O.target.set(0,2,0);O.autoRotate=true;O.autoRotateSpeed=.8;O.enableDamping=true;
+S.add(new THREE.AmbientLight(0xffffff,.45));const L=new THREE.DirectionalLight(0xffffff,.9);L.position.set(30,60,20);S.add(L);
+const grp=new THREE.Group();S.add(grp);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(M*1.05,6),new THREE.MeshBasicMaterial({color:0x141923}));floor.rotation.x=-Math.PI/2;floor.rotation.z=Math.PI/6;grp.add(floor);
+const geo=new THREE.CylinderGeometry(.36,.36,1,6);geo.translate(0,.5,0);
+const cols={s:0xffc861,i:0x5fd4c4,r:0xffffff};const meshes=[];
+for(const k of ['s','i','r']){const list=T.filter(t=>t.kind===k);const m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:cols[k],roughness:.5,metalness:.1}),list.length);m.userData.list=list;grp.add(m);meshes.push(m);}
+let mode='n',hs=1;const dummy=new THREE.Object3D();
+function setH(){meshes.forEach(m=>m.userData.list.forEach((t,i)=>{const h=Math.max(.05,mode==='n'?t.n*2.2:t.g*0.35);dummy.position.set(t.x,0,-t.y);dummy.scale.set(1,h,1);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);}));meshes.forEach(m=>m.instanceMatrix.needsUpdate=true);}
+setH();
+let tgt=0;
+function loop(){requestAnimationFrame(loop);grp.rotation.y+=(tgt-grp.rotation.y)*.1;O.update();R.render(S,C);}loop();
+const bn=document.getElementById('hn'),br=document.getElementById('hr');
+bn.onclick=()=>{mode='n';bn.classList.add('on');br.classList.remove('on');setH();};
+br.onclick=()=>{mode='r';br.classList.add('on');bn.classList.remove('on');setH();};
+document.getElementById('tn').onclick=()=>{tgt+=Math.PI/3;};
+document.getElementById('sp').onclick=e=>{O.autoRotate=!O.autoRotate;e.target.classList.toggle('on',O.autoRotate);e.target.textContent=O.autoRotate?'Spinning':'Still';};
+addEventListener('resize',()=>{R.setSize(W(),H());C.aspect=W()/H();C.updateProjectionMatrix();});
+}
+</script></body></html>
