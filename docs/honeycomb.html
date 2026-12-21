@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Primes on the honeycomb</title>
+<meta name="claude:search" content="The primes of the hexagonal number system plotted on a honeycomb lattice, a six-fold snowflake of dots. Turn it by 60 degrees or mirror it and the picture stays the same; tap a dot to see which ordinary prime it comes from and its mirror twin. A race chart shows primes one below a multiple of six staying ahead of those one above. Dark interactive explainer.">
+<style>
+:root{--bg:#0d0f14;--card:#161a22;--ink:#e8eaf0;--dim:#8b93a5;--line:#2a3140;--gold:#ffc861;--teal:#5fd4c4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.6rem;margin:.2em 0 .1em;line-height:1.1}h2{font-size:1.1rem;margin:1.5em 0 .4em}
+p{margin:.5em 0;color:#cfd4de}.sub{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{background:#222938;color:var(--ink);border:1px solid #39425a;border-radius:999px;padding:8px 13px;font:inherit;font-size:.9rem;cursor:pointer;min-height:40px}
+canvas{display:block;width:100%;touch-action:manipulation}
+.note{font-size:.85rem;color:var(--dim)}
+#info{min-height:3em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Primes on the honeycomb</h1>
+<p class="sub">The hexagonal number system: numbers that sit on the points of a honeycomb grid, built from 1 and a sixth-of-a-turn step. Its primes make a six-fold snowflake. Gold dots come from primes one above a multiple of six; teal from primes one below.</p>
+<div class="card">
+<div class="row"><button id="turn">Turn 60°</button><button id="mir">Mirror</button><button id="big">Zoom out</button></div>
+<canvas id="c" height="420"></canvas>
+<p id="info" class="note">Tap a dot to see where it comes from.</p>
+</div>
+<h2>What the honeycomb shows</h2>
+<p><b>Real turns.</b> Turn the picture a sixth of a circle, or flip it in the mirror, and every prime lands on another prime: the snowflake doesn't change. These are true symmetries, unlike the dream cube's quarter turns: the six turns are multiplication by the system's six "ones" (its units), and the mirror swaps each number with its twin.</p>
+<p><b>Sixes split, sixes stay.</b> A prime one above a multiple of six (7, 13, 19, …) breaks into two honeycomb primes that are mirror twins: 7 = (3 + ω)(3 + ω̄), and every such prime is a² − ab + b², which no other prime is (checked for all primes below 2,000). A prime one below a multiple of six (5, 11, 17, …) stays whole and sits on the six spokes. 3 is the odd one out: it is a perfect square up to a turn.</p>
+<p><b>The two halves of zeta.</b> The zeta function of this honeycomb is zeta times its mod-3 cousin, the pair the six lines pulled apart. The gold and teal primes are the two kinds counted against each other.</p>
+<div class="card"><canvas id="r" height="200"></canvas>
+<p class="note">The race: (primes one below a multiple of six) minus (primes one above), up to 100 million. The "below" team never falls behind: tied 9 times, last at 229, and 419 ahead at 100 million (2,880,936 to 2,880,517). This is Chebyshev's bias; the lead is first lost only near 600 billion (Bays and Hudson, 1978).</p></div>
+<p class="note">Dots: honeycomb numbers a + bω (ω a third of a turn) with norm a² − ab + b² a prime (gold, or 3 in white), or a 6k − 1 prime times a unit (teal, norm q²). Script: <code>visuals/honeycomb/race.py</code>. Classical number theory pictured; it proves nothing about RH.</p>
+</main>
+<script>
+{
+const R={"x":[7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109,113,127,131,137,149,151,157,167,173,181,191,197,211,223,229,239,251,263,271,281,307,313,337,349,367,383,397,421,439,457,467,499,523,557,577,601,631,653,683,727,757,797,827,863,911,953,997,1039,1091,1129,1193,1249,1301,1373,1447,1493,1567,1621,1709,1789,1879,1987,2069,2143,2269,2357,2459,2609,2707,2803,2953,3089,3257,3391,3547,3701,3877,4049,4231,4441,4643,4871,5077,5323,5557,5807,6073,6323,6637,6917,7237,7577,7919,8291,8681,9043,9437,9851,10301,10789,11299,11833,12373,12899,13463,14071,14737,15359,16033,16787,17519,18289,19219,20029,20947,21841,22787,23819,24919,26021,27179,28447,29669,31069,32423,33773,35317,36887,38609,40277,42043,43951,45887,47951,50053,52259,54583,56957,59417,62131,65003,67783,70913,73973,77261,80657,84181,87877,91813,95713,99989,104471,109063,113921,118927,124121,129499,135301,141101,147391,153719,160603,167711,175129,182711,190667,198959,207743,216901,226283,236293,246599,257339,268537,280327,292627,305423,318683,332303,346873,362081,378011,394259,411727,429677,448157,467941,488161,509281,531121,554453,578563,603553,629873,657413,685781,715417,746747,778847,812401,847657,884183,922517,962677,1004537,1047821,1093403,1140389,1189021,1241081,1294369,1350677,1408709,1469467,1532827,1599421,1668083,1740241,1815179,1892827,1974883,2059339,2147989,2240723,2337233,2438329,2543117,2651893,2766119,2884657,3008723,3138299,3272039,3412489,3560597,3712711,3871921,4037987,4210813,4392433,4579979,4776481,4979839,5194117,5415967,5649011,5891141,6142949,6405877,6680137,6964387,7262309,7573519,7896593,8234599,8586209,8952341,9335233,9733903,10150409,10583609,11034973,11505499,11995343,12507251,13040341,13598213,14177041,14780203,15412009,16067729,16752133,17464043,18208459,18982883,19791169,20633429,21511013,22427173,23378851,24373331,25411361,26490449,27615299,28788913,30011053,31285277,32613421,33998213,35445463,36951671,38516579,40148359,41852221,43628863,45476369,47405263,49417853,51511133,53695049,55971941,58342117,60812473,63390521,66074167,68869643,71785613,74823233,77990131,81288929,84730069,88313581,92050547,95942017,99999989],"lead":[0,1,0,1,0,1,2,1,0,1,0,1,2,3,2,1,2,1,0,1,2,1,2,1,2,1,2,1,2,3,3,2,1,1,2,2,3,3,1,0,0,2,2,4,4,4,3,3,2,2,3,2,2,2,1,2,3,3,5,4,4,6,3,5,6,5,2,3,4,4,4,6,6,5,4,3,6,4,6,8,7,6,7,9,7,2,1,6,6,6,5,6,10,9,8,7,11,12,12,8,7,5,5,8,6,9,7,8,8,11,13,10,12,15,8,10,13,14,18,16,11,10,7,9,15,12,10,12,18,11,14,19,17,20,19,21,16,10,14,10,12,10,15,27,16,15,29,28,23,15,22,24,30,29,21,19,17,16,27,24,19,21,24,19,27,23,28,40,41,36,42,40,36,34,36,22,23,19,14,30,31,53,50,53,50,51,45,41,37,64,59,28,7,29,28,34,44,39,52,50,64,63,45,51,43,66,65,59,79,65,63,61,39,47,69,35,50,71,46,69,82,95,81,84,125,109,78,73,65,82,29,55,69,84,72,92,90,120,177,113,109,122,86,89,75,101,126,162,76,62,83,93,106,125,125,187,128,169,129,118,133,204,184,243,206,108,78,157,120,95,83,83,176,269,172,279,285,313,231,167,222,283,157,182,217,177,192,92,292,234,228,333,283,259,228,409,400,360,239,304,340,304,361,314,344,444,250,287,77,147,215,367,598,661,488,510,454,402,552,407,474,471,294,268,231,175,459,435,412,398,828,690,665,640,489,600,524,499,422,490,419]};
+const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true;};
+let M=22,ang=0,flip=1,target=0,sel=null;
+function pts(){const out=[];for(let a=-M;a<=M;a++)for(let b=-M;b<=M;b++){const N=a*a-a*b+b*b;if(!N||N>M*M)continue;
+ let kind=null,src=0;if(isP(N)){kind=N===3?'r':'s';src=N;}else{const q=Math.round(Math.sqrt(N));if(q*q===N&&isP(q)&&q%3===2&&(a===0||b===0||a===b)){kind='i';src=q;}}
+ if(kind)out.push({a,b,x:a-b/2,y:b*Math.sqrt(3)/2,kind,src,N});}return out;}
+let P=pts();
+const c=document.getElementById('c'),info=document.getElementById('info');
+function fit(cv){const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1,h=+cv.getAttribute('height');if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(h*dpr);cv.style.height=h+'px';}const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return [x,r.width,h];}
+let S=1,CX=0,CY=0;
+function draw(){const [x,w,h]=fit(c);x.clearRect(0,0,w,h);CX=w/2;CY=h/2;S=Math.min(w,h)/2/(M*1.02);
+ const ca=Math.cos(ang),sa=Math.sin(ang);
+ x.strokeStyle='#1c2230';x.lineWidth=1;for(let k=0;k<6;k++){const t=k*Math.PI/3+ang;x.beginPath();x.moveTo(CX,CY);x.lineTo(CX+Math.cos(t)*w,CY-Math.sin(t)*w*flip);x.stroke();}
+ const rr=Math.max(1.6,S*0.3);
+ for(const p of P){const X=p.x*ca-p.y*sa,Y=(p.x*sa+p.y*ca)*flip;
+  x.fillStyle=p.kind==='s'?'#ffc861':p.kind==='i'?'#5fd4c4':'#ffffff';
+  const on=sel&&(p.src===sel.src);x.globalAlpha=sel&&!on?.35:1;
+  x.beginPath();x.arc(CX+X*S,CY-Y*S,(on?2.2:1)*(p.kind==='s'?rr:rr*1.5),0,7);x.fill();}
+ x.globalAlpha=1;}
+function anim(){const d=target-ang;if(Math.abs(d)>1e-3){ang+=d*.12;draw();requestAnimationFrame(anim);}else{ang=target;draw();}}
+document.getElementById('turn').onclick=()=>{target+=Math.PI/3;anim();};
+document.getElementById('mir').onclick=()=>{flip*=-1;draw();};
+document.getElementById('big').onclick=e=>{M=M===22?60:22;e.target.textContent=M===22?'Zoom out':'Zoom in';P=pts();draw();};
+c.addEventListener('click',e=>{const r=c.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;const ca=Math.cos(ang),sa=Math.sin(ang);
+ let best=null,bd=1e9;for(const p of P){const X=p.x*ca-p.y*sa,Y=(p.x*sa+p.y*ca)*flip;const d=Math.hypot(CX+X*S-mx,CY-Y*S-my);if(d<bd){bd=d;best=p;}}
+ if(best&&bd<14){sel=best;const n=P.filter(q=>q.src===best.src).length;
+  info.innerHTML=best.kind==='s'?`<b style="color:#ffc861">${best.a} + ${best.b}ω</b> has size ${best.N}, a prime one above a multiple of six. ${best.N} splits on the honeycomb: it shows up as ${n} dots, its two mirror-twin primes and their turns.`:
+   best.kind==='i'?`<b style="color:#5fd4c4">${best.src}</b> is one below a multiple of six, so it stays whole on the honeycomb: ${n} dots, just itself turned six ways, all on the spokes.`:
+   `<b>3</b> is special: it is (1 − ω)² up to a turn, the honeycomb's one squared prime. ${n} dots.`;draw();}});
+addEventListener('resize',draw);draw();
+const rc=document.getElementById('r');
+function race(){const [x,w,h]=fit(rc);x.clearRect(0,0,w,h);const L=Math.log10,x0=L(5),x1=L(1e8),mx=Math.max(...R.lead);
+ const X=v=>(L(v)-x0)/(x1-x0)*(w-30)+24,Y=v=>h-22-v/mx*(h-34);
+ x.strokeStyle='#39425a';x.beginPath();x.moveTo(24,Y(0));x.lineTo(w,Y(0));x.stroke();
+ x.strokeStyle='#5fd4c4';x.lineWidth=1.6;x.beginPath();R.x.forEach((v,i)=>{i?x.lineTo(X(v),Y(R.lead[i])):x.moveTo(X(v),Y(R.lead[i]));});x.stroke();
+ x.fillStyle='#8b93a5';x.font='11px system-ui';x.textAlign='center';[10,1e3,1e5,1e7].forEach(v=>x.fillText(v>=1e5?(v/1e6)+'M':v.toLocaleString(),X(v),h-6));
+ x.textAlign='left';x.fillText('lead '+mx,26,12);}
+race();addEventListener('resize',race);
+}
+</script></body></html>
