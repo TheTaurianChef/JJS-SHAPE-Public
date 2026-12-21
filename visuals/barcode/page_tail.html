@@ -1,0 +1,93 @@
+const S=DATA.strips;
+const KEYS=['zeros','hydrogen','guitar','random','chaos','thorium'];
+const NAME={zeros:'Zeta zeros',hydrogen:'Hydrogen atom',guitar:'Guitar string',random:'Random bars',chaos:'Chaotic quantum system',thorium:'Thorium-232 nucleus'};
+const KIND={zeros:'the mystery',hydrogen:'orderly',guitar:'orderly',random:'no physics',chaos:'chaotic (GUE)',thorium:'real, chaotic'};
+const COL={zeros:'#ffc861',hydrogen:'#7fb7ff',guitar:'#9be7c4',random:'#b8b8b8',chaos:'#ff8fb1',thorium:'#c9a2ff'};
+let mode='ruler',playing=true,sound=false,sounding='zeros',pos=0;
+const wrap=document.getElementById('strips');const cv={};
+KEYS.forEach(k=>{const d=document.createElement('div');d.className='strip';
+ d.innerHTML=`<div class="lab"><span><b style="color:${COL[k]}">${NAME[k]}</b> · ${KIND[k]}</span><span id="s_${k}"></span></div><canvas height="70"></canvas>`;
+ wrap.appendChild(d);cv[k]=d.querySelector('canvas');
+ d.addEventListener('click',()=>{sounding=k;});});
+function fit(c){const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;const h=+c.getAttribute('height');
+ if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(h*dpr);c.style.height=h+'px';}
+ const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return [x,r.width,h];}
+// unfolded positions on the zeros' ruler: use index-free smooth count so mean gap = 1
+function N(t){ // smooth count theta/pi+1 (Riemann-Siegel theta asymptotic)
+ return t/(2*Math.PI)*Math.log(t/(2*Math.PI))-t/(2*Math.PI)+7/8+1/(48*Math.PI*t);}
+const U={};KEYS.forEach(k=>U[k]=S[k].ruler.map(N));
+const u0=U.zeros[0],uEnd=Math.min(...KEYS.map(k=>U[k][U[k].length-1]));
+// audio
+let ac=null;function click(f){if(!sound)return;if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();
+ const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
+ g.gain.setValueAtTime(.18,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.12);
+ o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.13);}
+const PITCH={zeros:660,hydrogen:520,guitar:440,random:330,chaos:780,thorium:590};
+const WIN=34,SCAN=.4;let last=performance.now();const lastIdx={};
+function draw(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(playing)pos+=dt*(mode==='ruler'?2.6:0.09);
+ KEYS.forEach(k=>{const [x,w,h]=fit(cv[k]);x.clearRect(0,0,w,h);const bh=46;
+  x.fillStyle='#f4f1e8';x.fillRect(0,0,w,bh);
+  if(mode==='ruler'){
+   const span=uEnd-u0-WIN;const c=u0+((pos%span)+span)%span+WIN*SCAN;const left=c-WIN*SCAN;
+   const arr=U[k];x.fillStyle='#111';
+   let passed=-1;
+   for(let i=0;i<arr.length;i++){const X=(arr[i]-left)/WIN*w;if(X<-3||X>w+3)continue;x.fillRect(X-1.6,3,3.2,bh-6);
+    if(arr[i]<=c)passed=i;}
+   // width readout: gaps already scanned
+   const gy=bh+2,gh=h-bh-4;x.fillStyle='#1d2330';x.fillRect(0,gy,w,gh);
+   for(let i=Math.max(1,passed-60);i<=passed;i++){const X0=(arr[i-1]-left)/WIN*w,X1=(arr[i]-left)/WIN*w;if(X1<0)continue;
+    const g=arr[i]-arr[i-1];const hh=Math.min(gh,g/2.6*gh);x.fillStyle=g<.25?'#ff6b6b':COL[k];x.globalAlpha=.85;
+    x.fillRect(X0+1,gy+gh-hh,Math.max(1,X1-X0-2),hh);x.globalAlpha=1;}
+   if(lastIdx[k]!==undefined&&passed>lastIdx[k]&&k===sounding)click(PITCH[k]);
+   lastIdx[k]=passed;
+   const sx=SCAN*w;x.strokeStyle='#ff2a3d';x.lineWidth=2;x.shadowColor='#ff2a3d';x.shadowBlur=8;
+   x.beginPath();x.moveTo(sx,0);x.lineTo(sx,h);x.stroke();x.shadowBlur=0;
+   if(k===sounding&&sound){x.fillStyle='#ff2a3d';x.font='11px system-ui';x.fillText('♪',sx+4,h-6);}
+  }else{
+   const r=S[k].raw;const lo=r[0],hi=r[r.length-1],pad=(hi-lo)*.01;x.fillStyle='#111';
+   for(const v of r){const X=(v-lo+pad)/(hi-lo+2*pad)*w;x.fillRect(X-.6,3,1.2,bh-6);}
+   const gy=bh+2,gh=h-bh-4;x.fillStyle='#1d2330';x.fillRect(0,gy,w,gh);
+   const t=(pos%1+1)%1,sx=t*w;x.strokeStyle='#ff2a3d';x.lineWidth=2;x.shadowColor='#ff2a3d';x.shadowBlur=8;
+   x.beginPath();x.moveTo(sx,0);x.lineTo(sx,h);x.stroke();x.shadowBlur=0;
+   x.fillStyle=COL[k];x.font='11px system-ui';
+   const lbl={zeros:'height 14 → 430 on the critical line',hydrogen:'energy 0 → 1 Rydberg: lines pile up toward the edge',guitar:'overtones 1 → 222 × the note',random:'random gaps',chaos:'eigenvalues of a random Hermitian matrix',thorium:'neutron energy 0 → 4,000 eV (measured)'}[k];
+   x.fillText(lbl,6,gy+gh/2+4);}
+  document.getElementById('s_'+k).textContent=`spread ${S[k].sd.toFixed(2)} · near ${(S[k].near*100).toFixed(1)}%`;});
+ requestAnimationFrame(draw);}
+requestAnimationFrame(draw);
+const note=document.getElementById('viewNote');
+function setMode(m){mode=m;pos=0;document.getElementById('bNat').classList.toggle('on',m==='nature');document.getElementById('bRul').classList.toggle('on',m==='ruler');
+ note.textContent=m==='ruler'?'Each strip stretched to the zeros\' average density, 34 bars in view. The coloured blocks under each barcode are the widths the scanner has just read (red = a near-collision). Tap a strip to hear it.':'Each strip as it really is, all 222 bars. Hydrogen\'s lines crowd toward its edge; stretch that away and it is as even as the guitar string.';}
+document.getElementById('bNat').onclick=()=>setMode('nature');document.getElementById('bRul').onclick=()=>setMode('ruler');
+document.getElementById('bPlay').onclick=e=>{playing=!playing;e.target.classList.toggle('on',playing);e.target.textContent=playing?'Scanning':'Paused';};
+document.getElementById('bSnd').onclick=e=>{sound=!sound;e.target.classList.toggle('on',sound);e.target.textContent=sound?'Sound on':'Sound off';if(sound&&!ac)ac=new (window.AudioContext||window.webkitAudioContext)();};
+setMode('ruler');
+// table
+const tab=document.getElementById('tab');
+tab.innerHTML='<tr><th>Barcode</th><th>Near-collisions</th><th>Spread</th><th>Checksum match</th></tr>'+KEYS.map(k=>{const s=S[k];
+ return `<tr><td style="color:${COL[k]}">${NAME[k]}</td><td>${(s.near*100).toFixed(1)}%</td><td>${s.sd.toFixed(2)}</td><td class="${s.corr>.5?'good':'bad'}">${s.corr.toFixed(2)}</td></tr>`;}).join('');
+// decoder
+const dc=document.getElementById('dec'),dB=document.getElementById('dBtns'),dN=document.getElementById('decNote');
+let dk='zeros',dt0=performance.now();
+const DK=[...KEYS,'zeros1500'];
+DK.forEach(k=>{const b=document.createElement('button');b.textContent=k==='zeros1500'?'Zeros, 1,500 bars':NAME[k];b.onclick=()=>{dk=k;dt0=performance.now();
+ [...dB.children].forEach(c=>c.classList.toggle('on',c===b));};if(k==='zeros')b.classList.add('on');dB.appendChild(b);});
+const u=DATA.u,PP=DATA.pp,lx0=u[0],lx1=u[u.length-1];
+function dec(now){const [x,w,h]=fit(dc);x.clearRect(0,0,w,h);
+ const top=14,bot=h-26,mid=(top+bot)/2+20,amp=(bot-top)/2-6;const X=v=>(v-lx0)/(lx1-lx0)*w;
+ let lastL=-99;PP.forEach(([q,p])=>{const xx=X(Math.log(q));const prime=q===p;x.strokeStyle=prime?'rgba(255,200,97,.55)':'rgba(255,200,97,.22)';x.lineWidth=1;
+  x.beginPath();x.moveTo(xx,top);x.lineTo(xx,bot);x.stroke();
+  if((prime||q<10)&&xx-lastL>15){lastL=xx;x.fillStyle=prime?'#ffc861':'#9b8350';x.font='10px system-ui';x.textAlign='center';x.fillText(q,xx,h-10);}});
+ x.strokeStyle='#39425a';x.beginPath();x.moveTo(0,mid);x.lineTo(w,mid);x.stroke();
+ const D=dk==='zeros1500'?DATA.zeros1500.decode:S[dk].decode;const frac=Math.min(1,(now-dt0)/2200);const n=Math.floor(D.length*frac);
+ const col=dk==='zeros1500'?'#ffc861':COL[dk];x.strokeStyle=col;x.lineWidth=1.6;x.beginPath();
+ for(let i=0;i<n;i++){const xx=X(u[i]),yy=mid-D[i]*amp;i?x.lineTo(xx,yy):x.moveTo(xx,yy);}x.stroke();
+ if(frac<1){const xx=X(u[n-1]||lx0);x.strokeStyle='#ff2a3d';x.lineWidth=2;x.beginPath();x.moveTo(xx,top);x.lineTo(xx,bot);x.stroke();}
+ x.textAlign='left';x.fillStyle='#8b93a5';x.font='11px system-ui';x.fillText('gold lines: primes (bright) and prime powers',6,11);
+ const s=dk==='zeros1500'?DATA.zeros1500:S[dk];
+ dN.innerHTML=dk==='zeros1500'?'The first 1,500 zeros: the spikes sharpen onto the primes (all 12 tallest peaks on prime powers).':
+  `<b style="color:${COL[dk]}">${NAME[dk]}</b>: checksum match <b class="${s.corr>.5?'good':'bad'}">${s.corr.toFixed(2)}</b> (1 = perfect). ${dk==='zeros'?'Every big spike lands on a prime or prime power.':dk==='chaos'?'Same push-apart widths as the zeros, but the spikes land anywhere: no primes.':dk==='hydrogen'||dk==='guitar'?'An even fence decodes to evenly repeating spikes, which only hit primes by accident.':'The spikes land anywhere: no primes.'}`;
+ requestAnimationFrame(dec);}
+requestAnimationFrame(dec);
+</script></body></html>

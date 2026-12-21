@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The zeros as a barcode</title>
+<meta name="claude:search" content="Six spectra drawn as barcodes: Riemann zeta zeros, hydrogen, a guitar string, random bars, a chaotic random-matrix system and a thorium nucleus. A red scanner sweeps across them reading the gap widths, and a decoder adds one wave per bar to test whether the spikes land on the prime numbers, a checksum only the zeros pass. Dark interactive explainer, like a spectrum lineup or barcode reader.">
+<style>
+:root{--bg:#0d0f14;--card:#161a22;--ink:#e8eaf0;--dim:#8b93a5;--line:#2a3140;--red:#ff4d5e;--gold:#ffc861}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:860px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.5rem;margin:.2em 0 .1em}
+h2{font-size:1.1rem;margin:1.6em 0 .4em}
+p{margin:.5em 0;color:#cfd4de}
+.sub{color:var(--dim);margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{background:#222938;color:var(--ink);border:1px solid #39425a;border-radius:999px;padding:7px 13px;font:inherit;font-size:.9rem;cursor:pointer}
+button.on{background:var(--ink);color:#0d0f14;border-color:var(--ink)}
+canvas{display:block;width:100%;touch-action:pan-y}
+.strip{margin:6px 0 10px}
+.lab{display:flex;justify-content:space-between;font-size:.85rem;color:var(--dim);margin-bottom:2px}
+.lab b{color:var(--ink);font-weight:600}
+.note{font-size:.85rem;color:var(--dim)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+td,th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--dim);font-weight:500}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.good{color:#7ee0a1}.bad{color:#ff8a8a}
+</style></head><body><main>
+<h1>The zeros as a barcode</h1>
+<p class="sub">Jason Viera Sr.'s idea: turn the hexagram lines sideways and they look like a barcode. A spectrum is a barcode too. So line the zeros up beside real ones, scan them all, and check the checksum.</p>
+
+<div class="card">
+<div class="row" style="justify-content:space-between">
+ <div class="row"><button id="bNat">As nature draws it</button><button id="bRul" class="on">On the zeros' ruler</button></div>
+ <div class="row"><button id="bPlay" class="on">Scanning</button><button id="bSnd">Sound off</button></div>
+</div>
+<div id="strips"></div>
+<p class="note" id="viewNote"></p>
+</div>
+
+<h2>What the scanner reads</h2>
+<p>A scanner ignores the bars and reads the widths. On the same ruler every strip has 222 bars over the same stretch, so only the pattern of widths differs. The orderly ones (hydrogen, a guitar string) are a picket fence. Random bars clump and leave holes. The zeros, a chaotic quantum system and a real heavy nucleus all keep their bars apart: that is the push-apart habit, the same one the hexagrams caught.</p>
+<div class="card"><table id="tab"></table>
+<p class="note">Near-collisions: gaps under a quarter of the average. Spread: how much the widths vary (0 = perfectly even). Checksum: see below.</p></div>
+
+<h2>The checksum</h2>
+<p>A real barcode has a check digit that every other digit must agree with. The zeros have one: add up one wave per bar, and the sum must spike at the primes and prime powers (2, 3, 4, 5, 7, 8, 9, 11, …). That is Riemann's explicit formula. Pick a barcode and decode it.</p>
+<div class="card">
+<div class="row" id="dBtns"></div>
+<canvas id="dec" height="230"></canvas>
+<p class="note" id="decNote"></p>
+</div>
+
+<h2>What it shows</h2>
+<p><b>The fingerprint is shared.</b> By widths alone, the zeros look like a chaotic quantum system: no near-collisions, a narrow spread. A real nucleus (thorium-232) is close too. So the barcode's look tells you the hidden system is chaotic, but not which one.</p>
+<p><b>The checksum is not.</b> Decoded, only the zeros' barcode spikes on the primes (match 0.94). The chaotic barcode, with the very same width habits, decodes to nothing (0.00); twenty fresh chaotic barcodes never pass 0.19. So the hunt is for a system whose barcode carries the primes as its check digit. Spacing is the easy part; the primes are the real fingerprint.</p>
+<p class="note">How it's built: first 222 zeta zeros; hydrogen energy levels 1 − 1/n²; guitar overtones k·f; random gaps; a chaotic system (middle 222 eigenvalues of an 800×800 random Hermitian (GUE) matrix); thorium-232 measured neutron resonances (ENDF/B-VIII.0, 222 s-wave levels). "On the zeros' ruler" stretches each strip so its average density matches the zeros' (θ(t)/π + 1). Decoder: D(x) = −Σ w(γ) cos(γ log x), Gaussian taper; match = correlation with Σ Λ(n)/√n bumps for x up to 60. Statistics and a classical formula pictured; it proves nothing about RH. Script: <code>visuals/barcode/build.py</code>.</p>
+</main>
+<script>
