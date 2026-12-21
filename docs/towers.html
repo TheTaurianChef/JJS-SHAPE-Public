@@ -34,13 +34,20 @@ button.on{background:var(--ink);color:#0d0f14}
 <p>So the switch doesn't live in where a prime sits on the honeycomb. It lives in the gap: a switch is exactly a gap that isn't a multiple of 6. The honeycomb angle and the gap are independent, at least to 100 million.</p>
 <h2>The twins in blue</h2>
 <p>Press the colour button twice for twin primes (pairs two apart, like 11 and 13) in blue, everything else grey. Past 3, every twin pair hugs a multiple of six: 6k − 1 and 6k + 1. So each pair puts one twin on the spokes (the 6k − 1 one, which stays whole) and the other in the snowflake as twelve mirror-twin towers (the 6k + 1 one, which splits). The twins' towers are all short on one side: the gap after the lower twin is always 2.</p>
+<h2>Twins against switch and stay</h2>
+<p>Press the colour button three times: twins in blue, every other prime green (the next prime switches side of six) or red (it stays). Counting all 440,311 twin pairs up to 100 million:</p>
+<div class="k"><div><b>100%</b>the lower twin always switches: its next prime is its twin, 2 away, on the other side of six.</div>
+<div><b>54.3% vs 56.5%</b>after the upper twin, the next prime switches less often than after other primes on the same side. Twins tend to be followed by a stay.</div>
+<div><b>48.2%</b>primes one below six that are not twins switch less than half the time: the twins have taken most of the quick switches (gap 2).</div>
+<div><b>56.1%</b>the overall switch rate, all primes.</div></div>
+<p>With about 440,000 pairs, the 2.2-point gap after upper twins is far bigger than chance wobble (about 0.08 points). Effects like this come from the prime-pattern counts of Hardy and Littlewood (how often groups of primes fit a given spacing); the exact reason for this one hasn't been worked out here.</p>
 <h2>What the towers say</h2>
 <div class="k">
 <div><b>17.8 vs 16.9</b>gold towers are taller on average than teal (primes to 100 million). Fake primes do the same (17.9 vs 16.8): the next number on the other team is 4 away for gold, only 2 for teal. Structure, not a secret.</div>
 <div><b>56.1% vs 54.8%</b>how often the next prime switches team: real primes switch more than fake ones, every fake set landing at 54.7% to 54.8%. That's a real fingerprint of the primes.</div>
 </div>
 <p>The switch is a known effect, found by Lemke Oliver and Soundararajan in 2016: consecutive primes avoid repeating their last digit, or here their side of six, more than chance allows. It comes from the twin-prime-style patterns (the Hardy–Littlewood conjectures), not directly from zeta's zeros. So on the honeycomb the towers carry it as colour: a gold tower is more likely followed by a teal one.</p>
-<p class="note">Heights: gap from the ordinary prime behind each honeycomb prime to the next ordinary prime. Fakes: numbers 6k ± 1 kept with chance 3/ln n. Scripts: <code>visuals/honeycomb/towers.py</code>, <code>switch.py</code>, <code>switch_1e8.py</code>. It proves nothing about RH.</p>
+<p class="note">Heights: gap from the ordinary prime behind each honeycomb prime to the next ordinary prime. Fakes: numbers 6k ± 1 kept with chance 3/ln n. Scripts: <code>visuals/honeycomb/towers.py</code>, <code>switch.py</code>, <code>switch_1e8.py</code>, <code>twins.py</code>. It proves nothing about RH.</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -64,7 +71,7 @@ const floor=new THREE.Mesh(new THREE.CircleGeometry(M*1.05,6),new THREE.MeshBasi
 const geo=new THREE.CylinderGeometry(.36,.36,1,6);geo.translate(0,.5,0);
 let meshes=[],cmode='team';
 function build(){meshes.forEach(m=>grp.remove(m));meshes=[];
- const groups=cmode==='team'?[[t=>t.kind==='s',0xffc861],[t=>t.kind==='i',0x5fd4c4],[t=>t.kind==='r',0xffffff]]:cmode==='sw'?[[t=>t.kind!=='r'&&t.sw,0x4ee08a],[t=>t.kind!=='r'&&!t.sw,0xff6b6b],[t=>t.kind==='r',0xffffff]]:[[t=>t.tw,0x3d7bff],[t=>!t.tw&&t.kind!=='r',0x3a404d],[t=>t.kind==='r',0xffffff]];
+ const groups=cmode==='team'?[[t=>t.kind==='s',0xffc861],[t=>t.kind==='i',0x5fd4c4],[t=>t.kind==='r',0xffffff]]:cmode==='sw'?[[t=>t.kind!=='r'&&t.sw,0x4ee08a],[t=>t.kind!=='r'&&!t.sw,0xff6b6b],[t=>t.kind==='r',0xffffff]]:cmode==='tw'?[[t=>t.tw,0x3d7bff],[t=>!t.tw&&t.kind!=='r',0x3a404d],[t=>t.kind==='r',0xffffff]]:[[t=>t.tw,0x3d7bff],[t=>!t.tw&&t.kind!=='r'&&t.sw,0x4ee08a],[t=>!t.tw&&t.kind!=='r'&&!t.sw,0xff6b6b],[t=>t.kind==='r',0xffffff]];
  for(const [f,col] of groups){const list=T.filter(f);if(!list.length)continue;const m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:col,roughness:.5,metalness:.1}),list.length);m.userData.list=list;grp.add(m);meshes.push(m);}setH();}
 let mode='n',hs=1;const dummy=new THREE.Object3D();
 function setH(){meshes.forEach(m=>m.userData.list.forEach((t,i)=>{const h=Math.max(.05,mode==='n'?t.n*2.2:t.g*0.35);dummy.position.set(t.x,0,-t.y);dummy.scale.set(1,h,1);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);}));meshes.forEach(m=>m.instanceMatrix.needsUpdate=true);}
@@ -74,7 +81,7 @@ function loop(){requestAnimationFrame(loop);grp.rotation.y+=(tgt-grp.rotation.y)
 const bn=document.getElementById('hn'),br=document.getElementById('hr');
 bn.onclick=()=>{mode='n';bn.classList.add('on');br.classList.remove('on');setH();};
 br.onclick=()=>{mode='r';br.classList.add('on');bn.classList.remove('on');setH();};
-const NEXT={team:'sw',sw:'tw',tw:'team'},LAB={team:'Colour: switch or stay',sw:'Colour: twin primes',tw:'Colour: side of six'};
+const NEXT={team:'sw',sw:'tw',tw:'mix',mix:'team'},LAB={team:'Colour: switch or stay',sw:'Colour: twin primes',tw:'Colour: twins against switch and stay',mix:'Colour: side of six'};
 document.getElementById('cs').onclick=e=>{cmode=NEXT[cmode];e.target.classList.toggle('on',cmode!=='team');e.target.textContent=LAB[cmode];build();};
 document.getElementById('tn').onclick=()=>{tgt+=Math.PI/3;};
 document.getElementById('sp').onclick=e=>{O.autoRotate=!O.autoRotate;e.target.classList.toggle('on',O.autoRotate);e.target.textContent=O.autoRotate?'Spinning':'Still';};
