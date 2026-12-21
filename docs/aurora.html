@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aurora against the zeros</title>
+<meta name="claude:search" content="The aurora's thirteen bright emission lines from oxygen, nitrogen and hydrogen drawn as a coloured barcode and stretched onto the first thirteen Riemann zeta zeros, with a spacing test against random and chaotic barcodes. Dark explainer with two aligned barcodes and range bars.">
+<style>
+:root{--bg:#070b10;--card:#111821;--ink:#e8eaf0;--dim:#8b98a8;--line:#22303d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.6rem;margin:.2em 0 .1em;line-height:1.1}h2{font-size:1.1rem;margin:1.5em 0 .4em}
+p{margin:.5em 0;color:#cfd6df}.sub{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+canvas{display:block;width:100%}.note{font-size:.85rem;color:var(--dim)}
+.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.k div{background:#0b1118;border-radius:8px;padding:10px;font-size:.86rem;color:var(--dim)}
+.k b{display:block;font-size:1.4rem;color:var(--ink)}
+@media(max-width:560px){.k{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<h1>Aurora against the zeros</h1>
+<p class="sub">Jason Viera Sr. asked to measure the aurora against our shapes. The aurora's light is a barcode: thirteen bright lines from oxygen, nitrogen and hydrogen. Here it is stretched onto the first thirteen zeta zeros, as well as a straight stretch allows.</p>
+<div class="card"><canvas id="c" height="230"></canvas>
+<p class="note">Top: the aurora's lines in their own colours (photon energy, low to high), stretched and shifted to fit. Bottom: the first 13 zeros (heights 14 to 61). Grey ties join each line to its zero.</p></div>
+<div class="k">
+<div><b>0.67 gaps</b>typical miss after the best fit. Random barcodes miss by 0.82 gaps on average and 1 in 4 fits better; chaotic (GUE) barcodes miss by 0.49 and 95% fit better.</div>
+<div><b>0.47</b>the aurora's spacing score (neighbouring gaps compared). Random 0.39, chaotic 0.60, zeros 0.63.</div>
+<div><b>No match</b>with only 13 lines the score could be random (1 in 5 chance) or chaotic (1 in 16); it fits the zeros worse than chaos does.</div>
+</div>
+<div class="card"><canvas id="r" height="170"></canvas>
+<p class="note">Spacing score for 13-line barcodes: bars show the middle 90% of random (Poisson) and chaotic (GUE) barcodes, dots the aurora and the first 13 zeros.</p></div>
+<h2>What it means</h2>
+<p><b>No correlation.</b> The aurora's barcode fits the zeros about as well as a random barcode, and worse than a chaotic one. That makes physical sense: the aurora's lines come from several different molecules (oxygen atoms, nitrogen molecules, nitrogen ions, hydrogen), each with its own ladder. Lay unrelated ladders on top of each other and the gaps look random, with no push-apart. One atom's ladder would have more order; a mix has less.</p>
+<p><b>The shape.</b> The aurora's shape is a ring around the magnetic pole (the auroral oval), with no six-fold symmetry, so it doesn't line up with the honeycomb either. Saturn's famous hexagon is a jet stream in its clouds, not its aurora.</p>
+<p class="note">Lines (nm): 337.1, 357.7, 380.5 (N₂), 391.4, 427.8, 470.9 (N₂⁺), 486.1, 656.3 (hydrogen), 557.7, 630.0, 636.4, 777.4, 844.6 (oxygen). 391.4, 427.8, 557.7 and 630.0 are the four main auroral lines (Space Weather and Space Climate, 2020, Table 1); the others are standard values not re-checked here. Spacing score: average of min/max of neighbouring gaps. Script: <code>visuals/aurora/aurora.py</code>. It proves nothing about RH.</p>
+</main>
+<script>
+{
+const D={"lam":[337.1,357.7,380.5,391.4,427.8,470.9,486.1,557.7,630.0,636.4,656.3,777.4,844.6],"E":[1.4679611650485436,1.5948546436840751,1.8891360658235563,1.948208673790069,1.968,2.2231307154384075,2.550586299115408,2.6329156933531537,2.898176718092566,3.1677056719468575,3.258449408672799,3.4661448140900193,3.677959062592702],"ra":0.4657969354555703,"rz":0.6326178866930812,"rz1500":0.6170455080349944,"P":[0.38569450086691415,0.23378781947115276,0.5459729151491345],"G":[0.5994096923868721,0.45833481432089096,0.7366851855318559],"pP":0.19775,"pG":0.059333333333333335,"miss":2.537020341051287,"ya":[19.529297956095807,21.926212489592963,27.484949039721897,28.600782525327567,28.974624569377923,33.79383613447574,39.9792055957746,41.534340845469096,46.54490570825798,51.6360882783821,53.35016360928996,57.27336077543434,61.274359535158595],"z13":[14.134725141734695,21.022039638771556,25.01085758014569,30.424876125859512,32.93506158773919,37.586178158825675,40.9187190121475,43.327073280915,48.00515088116716,49.7738324776723,52.970321477714464,56.44624769706339,59.34704400260235],"mp":3.103167807884933,"mg":1.8597705545344958,"better_rand":0.25075,"better_gue":0.9493333333333334};
+const col=l=>l<380?'#b48cff':l<440?'#7f6bff':l<495?'#4f8cff':l<570?'#5cff8a':l<640?'#ff6a5c':l<700?'#ff3b3b':'#b0303a';
+const fit=c=>{const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1,h=+c.getAttribute('height');if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(h*dpr);c.style.height=h+'px';}const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return [x,r.width,h];};
+function bars(){const [x,w,h]=fit(document.getElementById('c'));x.clearRect(0,0,w,h);
+ const lo=Math.min(...D.ya,...D.z13)-2,hi=Math.max(...D.ya,...D.z13)+2,X=v=>(v-lo)/(hi-lo)*(w-20)+10;
+ const lamSorted=D.lam.slice().sort((a,b)=>b-a);
+ x.fillStyle='#0b1118';x.fillRect(0,20,w,60);x.fillRect(0,150,w,60);
+ D.ya.forEach((v,i)=>{x.strokeStyle='rgba(160,170,190,.35)';x.lineWidth=1;x.beginPath();x.moveTo(X(v),80);x.lineTo(X(D.z13[i]),150);x.stroke();});
+ D.ya.forEach((v,i)=>{x.fillStyle=col(lamSorted[i]);x.shadowColor=x.fillStyle;x.shadowBlur=10;x.fillRect(X(v)-2,22,4,56);});x.shadowBlur=0;
+ D.z13.forEach(v=>{x.fillStyle='#ffc861';x.fillRect(X(v)-2,152,4,56);});
+ x.fillStyle='#8b98a8';x.font='12px system-ui';x.fillText('aurora',8,14);x.fillText('zeta zeros',8,226);}
+function rs(){const [x,w,h]=fit(document.getElementById('r'));x.clearRect(0,0,w,h);const X=v=>(v-.15)/(.85-.15)*(w-20)+10;
+ [['random',D.P,'#8b98a8',40],['chaotic',D.G,'#ff8fb1',80]].forEach(([n,a,c,y])=>{x.fillStyle=c;x.globalAlpha=.35;x.fillRect(X(a[1]),y-9,X(a[2])-X(a[1]),18);x.globalAlpha=1;x.fillRect(X(a[0])-1,y-11,2,22);x.font='12px system-ui';x.fillText(n,X(a[1]),y-14);});
+ [['aurora',D.ra,'#5cff8a'],['zeros',D.rz,'#ffc861']].forEach(([n,v,c],i)=>{x.fillStyle=c;x.beginPath();x.arc(X(v),125,6,0,7);x.fill();x.font='12px system-ui';x.fillText(n+' '+v.toFixed(2),X(v)-20,148+i*0);});
+ x.fillStyle='#55606e';x.font='11px system-ui';[.2,.4,.6,.8].forEach(v=>x.fillText(v,X(v)-6,h-4));}
+const all=()=>{bars();rs();};addEventListener('resize',all);all();
+}
+</script></body></html>
