@@ -23,17 +23,22 @@ button.on{background:var(--ink);color:#0d0f14}
 <h1>Honeycomb towers</h1>
 <p class="sub">Jason Viera Sr.'s pick: lift the honeycomb primes back into the cube, each standing as tall as the gap to the next prime. Seen down the cube's corner, the floor is the honeycomb. Gold towers come from primes one above a multiple of six, teal from one below.</p>
 <div class="card">
-<div class="row"><button id="hn" class="on">Gap ÷ expected</button><button id="hr">Raw gap</button><button id="tn">Turn 60°</button><button id="sp" class="on">Spinning</button></div>
+<div class="row"><button id="hn" class="on">Gap ÷ expected</button><button id="hr">Raw gap</button><button id="cs">Colour: switch or stay</button><button id="tn">Turn 60°</button><button id="sp" class="on">Spinning</button></div>
 <div id="v" style="margin-top:10px"></div>
 <p class="note">Drag to look around. A prime that splits stands twelve times at equal height (two mirror twins, each turned six ways); a prime that stays whole stands six times, on the spokes. The white tower in the middle is 3. "Gap ÷ expected" divides by ln p, the average gap at that size, so small and large primes compare fairly.</p>
 </div>
+<h2>Where does the switch happen?</h2>
+<p>With "switch or stay" on, a green tower means the next prime is on the other side of six, red means the same side. The colours look scattered, so we measured it. Every prime one above six sits on the honeycomb at an angle (folded by the six turns and the mirror into 0° to 30°). If switching had a favourite place, the switch rate would change with the angle.</p>
+<div class="k"><div><b>56.0% to 56.2%</b>switch rate in each of six angle slices, 2,880,516 primes up to 100 million. No slice stands out: a random shuffle spreads them just as far (p = 0.5; up to 10 million, p = 0.06, which faded).</div>
+<div><b>0.000</b>link between a prime's angle and its gap (correlation −0.0005). The angles themselves are spread perfectly evenly, as Hecke proved: about 480,000 in each slice.</div></div>
+<p>So the switch doesn't live in where a prime sits on the honeycomb. It lives in the gap: a switch is exactly a gap that isn't a multiple of 6. The honeycomb angle and the gap are independent, at least to 100 million.</p>
 <h2>What the towers say</h2>
 <div class="k">
 <div><b>17.8 vs 16.9</b>gold towers are taller on average than teal (primes to 100 million). Fake primes do the same (17.9 vs 16.8): the next number on the other team is 4 away for gold, only 2 for teal. Structure, not a secret.</div>
 <div><b>56.1% vs 54.8%</b>how often the next prime switches team: real primes switch more than fake ones, every fake set landing at 54.7% to 54.8%. That's a real fingerprint of the primes.</div>
 </div>
 <p>The switch is a known effect, found by Lemke Oliver and Soundararajan in 2016: consecutive primes avoid repeating their last digit, or here their side of six, more than chance allows. It comes from the twin-prime-style patterns (the Hardy–Littlewood conjectures), not directly from zeta's zeros. So on the honeycomb the towers carry it as colour: a gold tower is more likely followed by a teal one.</p>
-<p class="note">Heights: gap from the ordinary prime behind each honeycomb prime to the next ordinary prime. Fakes: numbers 6k ± 1 kept with chance 3/ln n. Script: <code>visuals/honeycomb/towers.py</code>. It proves nothing about RH.</p>
+<p class="note">Heights: gap from the ordinary prime behind each honeycomb prime to the next ordinary prime. Fakes: numbers 6k ± 1 kept with chance 3/ln n. Scripts: <code>visuals/honeycomb/towers.py</code>, <code>switch.py</code>, <code>switch_1e8.py</code>. It proves nothing about RH.</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -45,7 +50,7 @@ const nextP=n=>{let k=n+1;while(!sv[k])k++;return k;};
 const T=[];
 for(let a=-M;a<=M;a++)for(let b=-M;b<=M;b++){const N=a*a-a*b+b*b;if(!N||N>M*M)continue;
  let src=0,kind='';if(sv[N]){src=N;kind=N===3?'r':'s';}else{const q=Math.round(Math.sqrt(N));if(q*q===N&&sv[q]&&q%3===2&&(a===0||b===0||a===b)){src=q;kind='i';}}
- if(!src)continue;const g=nextP(src)-src;T.push({x:a-b/2,y:b*Math.sqrt(3)/2,g,n:g/Math.log(Math.max(src,3)),kind,src});}
+ if(!src)continue;const q=nextP(src),g=q-src;T.push({x:a-b/2,y:b*Math.sqrt(3)/2,g,n:g/Math.log(Math.max(src,3)),kind,src,sw:src>3&&q%6!==src%6});}
 const el=document.getElementById('v'),W=()=>el.clientWidth,H=()=>el.clientHeight;
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(W(),H());el.appendChild(R.domElement);
 const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,W()/H(),.1,1000);
@@ -55,16 +60,19 @@ S.add(new THREE.AmbientLight(0xffffff,.45));const L=new THREE.DirectionalLight(0
 const grp=new THREE.Group();S.add(grp);
 const floor=new THREE.Mesh(new THREE.CircleGeometry(M*1.05,6),new THREE.MeshBasicMaterial({color:0x141923}));floor.rotation.x=-Math.PI/2;floor.rotation.z=Math.PI/6;grp.add(floor);
 const geo=new THREE.CylinderGeometry(.36,.36,1,6);geo.translate(0,.5,0);
-const cols={s:0xffc861,i:0x5fd4c4,r:0xffffff};const meshes=[];
-for(const k of ['s','i','r']){const list=T.filter(t=>t.kind===k);const m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:cols[k],roughness:.5,metalness:.1}),list.length);m.userData.list=list;grp.add(m);meshes.push(m);}
+let meshes=[],cmode='team';
+function build(){meshes.forEach(m=>grp.remove(m));meshes=[];
+ const groups=cmode==='team'?[[t=>t.kind==='s',0xffc861],[t=>t.kind==='i',0x5fd4c4],[t=>t.kind==='r',0xffffff]]:[[t=>t.kind!=='r'&&t.sw,0x4ee08a],[t=>t.kind!=='r'&&!t.sw,0xff6b6b],[t=>t.kind==='r',0xffffff]];
+ for(const [f,col] of groups){const list=T.filter(f);if(!list.length)continue;const m=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({color:col,roughness:.5,metalness:.1}),list.length);m.userData.list=list;grp.add(m);meshes.push(m);}setH();}
 let mode='n',hs=1;const dummy=new THREE.Object3D();
 function setH(){meshes.forEach(m=>m.userData.list.forEach((t,i)=>{const h=Math.max(.05,mode==='n'?t.n*2.2:t.g*0.35);dummy.position.set(t.x,0,-t.y);dummy.scale.set(1,h,1);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);}));meshes.forEach(m=>m.instanceMatrix.needsUpdate=true);}
-setH();
+build();
 let tgt=0;
 function loop(){requestAnimationFrame(loop);grp.rotation.y+=(tgt-grp.rotation.y)*.1;O.update();R.render(S,C);}loop();
 const bn=document.getElementById('hn'),br=document.getElementById('hr');
 bn.onclick=()=>{mode='n';bn.classList.add('on');br.classList.remove('on');setH();};
 br.onclick=()=>{mode='r';br.classList.add('on');bn.classList.remove('on');setH();};
+document.getElementById('cs').onclick=e=>{cmode=cmode==='team'?'sw':'team';e.target.classList.toggle('on',cmode==='sw');e.target.textContent=cmode==='sw'?'Colour: side of six':'Colour: switch or stay';build();};
 document.getElementById('tn').onclick=()=>{tgt+=Math.PI/3;};
 document.getElementById('sp').onclick=e=>{O.autoRotate=!O.autoRotate;e.target.classList.toggle('on',O.autoRotate);e.target.textContent=O.autoRotate?'Spinning':'Still';};
 addEventListener('resize',()=>{R.setSize(W(),H());C.aspect=W()/H();C.updateProjectionMatrix();});
