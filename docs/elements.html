@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elements against the zeros</title>
+<meta name="claude:search" content="A scan of atoms from nitrogen to uranium, two heavy nuclei and the Riemann zeta zeros, ranked by how evenly their energy levels push apart, with marks for random, chaotic and broken-mirror chaotic spacing, and a chart showing that overlaying chaotic ladders drifts toward random. Dark explainer with bar rows and a line chart.">
+<style>
+:root{--bg:#0d0f14;--card:#161a22;--ink:#e8eaf0;--dim:#8b93a5;--line:#2a3140}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:1.6rem;margin:.2em 0 .1em;line-height:1.1}h2{font-size:1.1rem;margin:1.5em 0 .4em}
+p{margin:.5em 0;color:#cfd4de}.sub{color:var(--dim)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+canvas{display:block;width:100%}.note{font-size:.85rem;color:var(--dim)}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:7px 0;font-size:.88rem}
+.track{position:relative;height:16px;background:#11141b;border-radius:8px}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+.mk{position:absolute;top:-4px;bottom:-4px;width:2px}
+@media(max-width:520px){.row{grid-template-columns:8.5em minmax(0,1fr) 2.6em;font-size:.8rem}}
+</style></head><body><main>
+<h1>Elements against the zeros</h1>
+<p class="sub">Jason Viera Sr. asked to run through the elements until some amount of them blends into the zeros. Here is every ladder we could measure, scored by how evenly its levels push apart.</p>
+<div class="card" id="bars"></div>
+<p class="note">Spacing score from 0.15 to 0.70. Grey mark: random (0.39). Pink: chaotic with a mirror in time, like atoms and nuclei (0.53). Gold: chaotic with that mirror broken, like the zeros (0.60). For atoms with spin data, the lighter bar is the score within same-spin groups (fairer, but small groups).</p>
+<h2>Can several together blend in?</h2>
+<div class="card"><canvas id="ov" height="200"></canvas>
+<p class="note">Overlaying chaotic ladders (each one a perfect stand-in for a chaotic nucleus): the score drops from 0.53 for one to 0.42 for two and 0.39 for ten, the same as random.</p></div>
+<h2>What the scan says</h2>
+<p><b>No atom blends in.</b> Light atoms (nitrogen, oxygen, argon) score below random: their levels bunch. Heavier, crowded atoms do better (iron 0.40, erbium 0.48 within same-spin groups, uranium 0.37), and the heavy nuclei better still (thorium 0.51, erbium-166 0.56). But nothing reaches the zeros' 0.62.</p>
+<p><b>No amount of them blends in either.</b> Laying ladders on top of each other always moves toward random, never toward the zeros: two chaotic ladders already drop to 0.42. So the best any mixture can do is the best single ladder, and the more you add, the worse it gets.</p>
+<p><b>Why even perfect atomic chaos falls short.</b> Atoms and nuclei have a mirror in time: their physics runs the same backwards. That kind of chaos tops out at about 0.53. The zeros sit at 0.60, the kind of chaos where the time mirror is broken, which in physics takes a magnetic field. That's what the pool table showed this morning: adding a magnet pushed its levels toward the zeros. So the hidden system isn't any element. It is chaotic, has no time mirror, and is tuned to the primes.</p>
+<p class="note">Atomic levels: NIST Handbook of Basic Atomic Spectroscopic Data, neutral-atom tables (iron 148, erbium 42, uranium 42, nitrogen 41, oxygen 23, argon 31 levels; same-spin groups mix both parities, which lowers their scores). Nuclei: measured neutron resonances (ENDF/B-VIII.0), from this morning's nucleus page. Not every element was tested: the handbook tables reachable here were a spread from light to heavy. Script: <code>visuals/elements/scan.py</code>. It proves nothing about RH.</p>
+</main>
+<script>
+{
+const D={"rows":[{"name":"iron (Fe, 26)","n":148,"r":0.40377733546351907,"rj":0.3877480992256716},{"name":"erbium (Er, 68)","n":42,"r":0.38563749979464196,"rj":0.4765429525928918},{"name":"uranium (U, 92)","n":42,"r":0.3384630541086269,"rj":0.3744284141922942},{"name":"nitrogen (N, 7)","n":41,"r":0.2319215279777788,"rj":null},{"name":"oxygen (O, 8)","n":23,"r":0.30967966877934444,"rj":null},{"name":"argon (Ar, 18)","n":31,"r":0.35541373403401494,"rj":null},{"name":"thorium-232 nucleus","n":222,"r":0.5111508998883323,"rj":0.5111508998883323},{"name":"erbium-166 nucleus","n":114,"r":0.5558109879821271,"rj":0.5558109879821271},{"name":"zeta zeros","n":1500,"r":0.6170455080349944,"rj":0.6170455080349944}],"ov":{"1":0.5303365887048298,"2":0.4214812659359153,"3":0.4039495442558152,"4":0.40524295087916534,"6":0.3912049474136794,"10":0.38717527227561216}},lo=.15,hi=.7,P=v=>(v-lo)/(hi-lo)*100;
+const rows=D.rows.slice().sort((a,b)=>(b.rj??b.r)-(a.rj??a.r));
+const col=n=>n.startsWith('zeta')?'#ffc861':n.includes('nucleus')?'#c9a2ff':'#7fb7ff';
+document.getElementById('bars').innerHTML=rows.map(r=>`<div class="row"><span>${r.name}<br><span class="note">${r.n} levels</span></span><span class="track">${r.rj!==null&&Math.abs(r.rj-r.r)>1e-6?`<i style="width:${P(r.rj)}%;background:${col(r.name)};opacity:.35"></i>`:''}<i style="width:${P(r.r)}%;background:${col(r.name)}"></i><b class="mk" style="left:${P(.386)}%;background:#8b93a5"></b><b class="mk" style="left:${P(.536)}%;background:#ff8fb1"></b><b class="mk" style="left:${P(.603)}%;background:#ffc861"></b></span><b>${(r.rj!==null&&r.rj>r.r?r.rj:r.r).toFixed(2)}</b></div>`).join('');
+const fit=c=>{const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1,h=+c.getAttribute('height');if(c.width!==Math.round(r.width*dpr)){c.width=Math.round(r.width*dpr);c.height=Math.round(h*dpr);c.style.height=h+'px';}const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return [x,r.width,h];};
+function ov(){const [x,w,h]=fit(document.getElementById('ov'));x.clearRect(0,0,w,h);const ks=Object.keys(D.ov).map(Number),X=k=>30+(k-1)/9*(w-50),Y=v=>h-24-(v-.35)/(.65-.35)*(h-40);
+ [[.386,'random','#8b93a5'],[.536,'one chaotic ladder','#ff8fb1'],[.603,'zeros\' kind','#ffc861']].forEach(([v,l,c])=>{x.strokeStyle=c;x.setLineDash([4,4]);x.beginPath();x.moveTo(30,Y(v));x.lineTo(w,Y(v));x.stroke();x.setLineDash([]);x.fillStyle=c;x.font='11px system-ui';x.fillText(l,w-110,Y(v)-4);});
+ x.strokeStyle='#e8eaf0';x.lineWidth=2;x.beginPath();ks.forEach((k,i)=>{i?x.lineTo(X(k),Y(D.ov[k])):x.moveTo(X(k),Y(D.ov[k]));});x.stroke();
+ ks.forEach(k=>{x.fillStyle='#e8eaf0';x.beginPath();x.arc(X(k),Y(D.ov[k]),4,0,7);x.fill();x.fillStyle='#8b93a5';x.font='11px system-ui';x.fillText(k,X(k)-3,h-6);});
+ x.fillText('ladders overlaid',30,12);}
+addEventListener('resize',ov);ov();
+}
+</script></body></html>
