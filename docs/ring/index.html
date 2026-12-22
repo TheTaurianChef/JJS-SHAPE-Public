@@ -12,20 +12,20 @@ button.on{background:#c9a43b;color:#14110a;border-color:#c9a43b}
 #lap{color:#c9a43b;font-weight:600}
 </style></head><body>
 <div id="ui"><h1>The ring of flips</h1>
-<button id="b3d" class="on">3D</button><button id="bflat">From above</button><button id="bplay" class="on">Flipping</button><button id="bclimb">Climb the pole</button><button id="b6" class="on">6</button><button id="b9">9</button><button id="breset">Start over</button>
+<button id="b3d" class="on">3D</button><button id="bflat">From above</button><button id="bplay" class="on">Flipping</button><button id="bclimb" class="on">Climb the pole</button><button id="btouch">Touching</button><button id="bover" class="on">Overlap on the star points</button><button id="b6" class="on">6</button><button id="b9">9</button><button id="breset">Start over</button>
 <span>lap <span id="lap">1</span>, flip <span id="flip">0</span>/<span id="nn">6</span> <span id="home"></span></span></div>
-<div id="info">From Jason Viera Sr.'s drawing (22 Dec): his first shape (circle, triangle, square) flips over the joint where it touches the next circle, standing up like a wing halfway, and lands as the next shape in the ring. With 6, six flips bring it home exactly as it started, and the empty centre fits a seventh circle of the same size. With 9, one lap brings it home mirrored; it takes two laps to come home true, and the centre no longer fits one circle. Turn on "Climb the pole" and each lap rises one step.</div>
+<div id="info">From Jason Viera Sr.'s drawing (22 Dec): his first shape (circle, triangle, square) flips over the joint where it touches the next circle, standing up like a wing halfway, and lands as the next shape in the ring. With 6, six flips bring it home exactly as it started, and the empty centre fits a seventh circle of the same size. With 9, one lap brings it home mirrored; it takes two laps to come home true, and the centre no longer fits one circle. Shifted in so neighbours overlap by 30&deg;: with 6, every overlap point (green) lands exactly on a star point of both circles; with 9 they miss by up to 0.17 of a radius, because the star's 60&deg; points can't follow the ring's 40&deg; steps. Each lap climbs one step up the pole.</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-const R=1, STEP=0.9; let NR=6, RHO=2*R;
+const R=1, STEP=0.9; let NR=6, RHO=2*R, ALPHA=Math.PI/6;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0d1016);
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(renderer.domElement);
 const persp=new THREE.PerspectiveCamera(48,1,0.1,500),ortho=new THREE.OrthographicCamera(-5,5,5,-5,0.1,500);
 let cam=persp;const controls=new THREE.OrbitControls(persp,renderer.domElement);persp.position.set(5,6,7);controls.target.set(0,0.8,0);controls.update();
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const line=(pts,c,o=1)=>new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:c,transparent:o<1,opacity:o}));
-const pole=line([V(0,-0.05,0),V(0,7*STEP,0)],0xd8d6cf);scene.add(pole);pole.visible=false;
+const pole=line([V(0,-0.05,0),V(0,7*STEP,0)],0xd8d6cf);scene.add(pole);pole.visible=true;
 const ctr=new THREE.Mesh(new THREE.SphereGeometry(0.06,12,8),new THREE.MeshBasicMaterial({color:0xffffff}));scene.add(ctr);
 // the seventh circle that fits the hole (dashed hint)
 let hole=null;function drawHole(){if(hole)scene.remove(hole);const r=RHO-R,p=[];for(let i=0;i<=96;i++){const t=i/96*2*Math.PI;p.push(V(r*Math.cos(t),0,r*Math.sin(t)))}hole=line(p,0x5a6170,0.5);scene.add(hole)}
@@ -39,10 +39,10 @@ function makeShape(col,op){const g=new THREE.Group();const ring=(k,ph)=>{const a
  const f=new THREE.Mesh(new THREE.CircleGeometry(R,64),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op*0.12,side:THREE.DoubleSide,depthWrite:false}));f.rotation.x=-Math.PI/2;g.add(f);return g}
 const mover=makeShape(0xc9a43b,1);scene.add(mover);
 const ghosts=[];const jdots=[];
-function drawJoints(){jdots.forEach(d=>scene.remove(d));jdots.length=0;for(let k=0;k<NR;k++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8),new THREE.MeshBasicMaterial({color:0x3fae6a}));d.position.copy(J(k));scene.add(d);jdots.push(d)}}
+function drawJoints(){jdots.forEach(d=>scene.remove(d));jdots.length=0;for(let k=0;k<NR;k++){const a=C(k+1).sub(C(k)).normalize(),tg=V(-a.z,0,a.x),h=R*Math.sin(ALPHA);for(const sg of (h>1e-9?[1,-1]:[0])){const d=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,8),new THREE.MeshBasicMaterial({color:0x3fae6a}));d.position.copy(J(k).add(tg.multiplyScalar(sg*h)));scene.add(d);jdots.push(d)}}}
 let baseQ=new THREE.Quaternion();
 // state: flip k carries the shape from C(k) to C(k+1) by a half-turn about the tangent line at J(k)
-let t=0,play=true,climb=false,flat=false,lastFlip=-1;
+let t=0,play=true,climb=true,flat=false,lastFlip=-1;
 function flipQ(k){const axis=C(k+1).sub(C(k)).normalize();return new THREE.Quaternion().setFromAxisAngle(V(-axis.z,0,axis.x),Math.PI)}
 function place(tt){const k=Math.floor(tt)%NR,lap=Math.floor(tt/NR),f=tt-Math.floor(tt);
  const y=climb?(lap+(k+f)/NR)*STEP:0;
@@ -56,7 +56,7 @@ function place(tt){const k=Math.floor(tt)%NR,lap=Math.floor(tt/NR),f=tt-Math.flo
  return {k,lap,f}}
 function dropGhost(k,lap){const g=makeShape(0x8a7a4a,0.35);g.position.copy(C(k));if(climb)g.position.y=(lap+k/NR)*STEP;g.quaternion.copy(baseQ);scene.add(g);ghosts.push(g)}
 function reset(){t=0;lastFlip=-1;baseQ=new THREE.Quaternion();ghosts.forEach(g=>scene.remove(g));ghosts.length=0}
-function setN(n){NR=n;RHO=R/Math.sin(Math.PI/n);drawHole();drawJoints();reset();$('nn').textContent=n;$('b6').classList.toggle('on',n==6);$('b9').classList.toggle('on',n==9);persp.position.set(5*RHO/2,6*RHO/2,7*RHO/2);fit()}
+function setN(n){NR=n;RHO=R*Math.cos(ALPHA)/Math.sin(Math.PI/n);drawHole();drawJoints();reset();$('nn').textContent=n;$('b6').classList.toggle('on',n==6);$('b9').classList.toggle('on',n==9);persp.position.set(5*RHO/2,6*RHO/2,7*RHO/2);fit()}
 function fit(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);persp.aspect=w/h;persp.updateProjectionMatrix();const s=RHO+R+0.6,a=w/h;
  ortho.left=-s*Math.max(a,1);ortho.right=s*Math.max(a,1);ortho.top=s*Math.max(1/a,1);ortho.bottom=-s*Math.max(1/a,1);ortho.updateProjectionMatrix();ortho.position.set(0,40,0);ortho.up.set(0,0,-1);ortho.lookAt(0,0,0)}
 addEventListener('resize',fit);fit();
@@ -65,7 +65,7 @@ $('b3d').onclick=()=>{flat=false;cam=persp;controls.enabled=true;$('b3d').classL
 $('bflat').onclick=()=>{flat=true;cam=ortho;controls.enabled=false;$('bflat').classList.add('on');$('b3d').classList.remove('on')};
 $('bplay').onclick=()=>{play=!play;$('bplay').classList.toggle('on',play);$('bplay').textContent=play?'Flipping':'Paused'};
 $('bclimb').onclick=()=>{climb=!climb;pole.visible=climb;$('bclimb').classList.toggle('on',climb);reset()};
-$('breset').onclick=reset;$('b6').onclick=()=>setN(6);$('b9').onclick=()=>setN(9);
+$('breset').onclick=reset;$('btouch').onclick=()=>{ALPHA=0;$('btouch').classList.add('on');$('bover').classList.remove('on');setN(NR)};$('bover').onclick=()=>{ALPHA=Math.PI/6;$('bover').classList.add('on');$('btouch').classList.remove('on');setN(NR)};$('b6').onclick=()=>setN(6);$('b9').onclick=()=>setN(9);
 let last=performance.now();
 function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(play)t+=dt*0.7;
  if(!climb&&t>=2*NR+0.95)reset(); if(climb&&t>=6*NR)reset();
