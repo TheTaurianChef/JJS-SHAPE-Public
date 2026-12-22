@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The spinning prime box</title>
+<meta name="claude:search" content="A moving 3D model of a box rolling up the number line like a wheel. Each quarter turn lands on a multiple of 6, and the box's 3 by 3 face fills with the primes it meets there, following a fixed layout rule. Primes hang on two rails beside the multiples of 6, and the numbers built only from 2s and 3s stand as gold posts. Play, pause, change speed and drag to look around.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0d1020);--ink:light-dark(#16130f,#ecebf5);--mut:light-dark(#5b5650,#a9a8bd);--acc:#ff4a1c;--gold:#e7b23a;--card:light-dark(#ffffff,#171b33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1{font:800 clamp(30px,5vw,48px)/1.05 "Sofia Sans Condensed",system-ui,sans-serif;margin:0}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+header{padding:20px clamp(16px,4vw,40px) 8px;max-width:1240px;margin:auto}
+header p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+#stage{position:relative;height:min(62vh,620px);min-height:380px}
+#stage canvas{display:block;width:100%;height:100%}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px clamp(16px,4vw,40px);max-width:1240px;margin:auto}
+.bar button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--mut);background:var(--card);color:var(--ink);cursor:pointer}
+.bar button:focus-visible,.bar input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar label{color:var(--mut)}
+#info{max-width:1240px;margin:auto;padding:4px clamp(16px,4vw,40px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:var(--card);border-radius:12px;padding:14px 16px}
+.card b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.big{font:800 34px/1.1 "Sofia Sans Condensed",system-ui,sans-serif}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;max-width:220px}
+.grid3 span{background:var(--bg);border-radius:8px;text-align:center;padding:6px 0;font-weight:600}
+.grid3 span.core{outline:2px solid var(--acc)}
+.chips span{display:inline-block;margin:4px 6px 0 0;padding:2px 10px;border-radius:99px;background:var(--bg);color:var(--mut)}
+.chips span.hit{background:var(--gold);color:#1a1405}
+</style>
+<header>
+<h1>The spinning prime box</h1>
+<p>Jason's box rolls up the number line like a wheel. Each quarter turn is exactly 6 long, so every landing is a multiple of 6, the skeleton every prime past 3 hangs beside. At each landing its face refills with the primes it meets, laid out by the rule of his first boxes.</p>
+</header>
+<div id="stage" role="img" aria-label="3D model of a box rolling along a number line of primes"></div>
+<div class="bar">
+<button id="play" aria-pressed="true">Pause</button>
+<button id="reset">Back to 1</button>
+<label for="speed">Speed</label><input id="speed" type="range" min="0.2" max="3" step="0.1" value="1">
+</div>
+<div id="info">
+<div class="card"><b>Landed on</b><div class="big" id="land" aria-live="polite">6</div><div id="landwhy" style="color:var(--mut)"></div></div>
+<div class="card"><b>The box's face (the four in the corner are its 2×2 core)</b><div class="grid3" id="face"></div><div id="det" style="margin-top:8px;color:var(--mut)"></div></div>
+<div class="card"><b>Landmarks of 2s and 3s met so far</b><div class="chips" id="marks"></div></div>
+<div class="card"><b>The rule of the boxes</b><div style="color:var(--mut)">Take the next primes from the landing point. Fill the face in the order of the first box (2 7 11 / 5 3 13 / 23 29 31): the smallest in the top-left corner, the next in the centre, then left-middle, top-middle, and so on. Skip a twin pair that hugs a multiple of 18, as 17 and 19 hug 18.</div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const N=150, S=6;
+const isP=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true};
+const smooth=[1,2,3,4,6,8,9,12,16,18,24,27,32,36,48,54,64,72,81,96,108,128,144];
+const order=[[0,0],[1,1],[1,0],[0,1],[0,2],[1,2],[2,0],[2,1],[2,2]];
+function faceFor(start){
+  const out=[];let n=Math.max(2,start);
+  while(out.length<9){
+    if(isP(n)){const twinCentre=(isP(n+2)?n+1:(isP(n-2)?n-1:0));
+      if(!(twinCentre&&twinCentre%18===0))out.push(n)}
+    n++}
+  const g=[[0,0,0],[0,0,0],[0,0,0]];order.forEach(([r,c],i)=>g[r][c]=out[i]);return g}
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const stage=document.getElementById('stage');
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(45,1,0.1,2000);
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));stage.appendChild(ren.domElement);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;
+scene.add(new THREE.AmbientLight(0xffffff,0.55));const sun=new THREE.DirectionalLight(0xffffff,0.9);sun.position.set(20,40,30);scene.add(sun);
+function label(txt,col,size){const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d');x.font='bold 40px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=col;x.fillText(txt,64,32);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));s.scale.set(size*2,size,1);return s}
+const inkCol=()=>dark()?'#ecebf5':'#16130f';
+const axis=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,N,8),new THREE.MeshStandardMaterial({color:0x8a8aa0}));axis.rotation.z=Math.PI/2;axis.position.x=N/2;scene.add(axis);
+for(let k=6;k<=N;k+=6){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.2,0.07,8,48),new THREE.MeshStandardMaterial({color:0x5b6cff}));ring.position.x=k;ring.rotation.y=Math.PI/2;scene.add(ring);
+  const l=label(String(k),'#7d8bff',1.3);l.position.set(k,-3.2,0);scene.add(l)}
+const goldMat=new THREE.MeshStandardMaterial({color:0xe7b23a,emissive:0x3a2a00});
+smooth.filter(v=>v<=N).forEach(v=>{const h=1+Math.log2(v)*0.35;const post=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,h,10),goldMat);post.position.set(v,-h/2-0.2,1.2);scene.add(post)});
+const primeMat=new THREE.MeshStandardMaterial({color:0xff4a1c,emissive:0x401000});
+const primeObjs={};
+for(let n=2;n<=N;n++)if(isP(n)){const up=(n%6===5)||n===2;const s=new THREE.Mesh(new THREE.SphereGeometry(n<5?0.45:0.32,16,12),primeMat.clone());
+  s.position.set(n,up?1.6:-1.6,n<5?0:-0.6);if(n===3)s.position.y=0.9;scene.add(s);primeObjs[n]=s;
+  const l=label(String(n),'#ff7a52',0.9);l.position.set(n,s.position.y+(up?0.8:-0.8),s.position.z);scene.add(l)}
+const faceCanvas=document.createElement('canvas');faceCanvas.width=faceCanvas.height=512;const faceTex=new THREE.CanvasTexture(faceCanvas);
+function drawFace(g){const x=faceCanvas.getContext('2d');x.fillStyle='#171b33';x.fillRect(0,0,512,512);
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){const core=r<2&&c<2;x.fillStyle=core?'#ff4a1c':'#2a3060';x.fillRect(16+c*165,16+r*165,150,150);
+    x.fillStyle='#fff';x.font='bold 62px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(String(g[r][c]),16+c*165+75,16+r*165+77)}
+  faceTex.needsUpdate=true}
+const plain=new THREE.MeshStandardMaterial({color:0x2a3060,transparent:true,opacity:0.85});
+const faceMat=new THREE.MeshStandardMaterial({map:faceTex});
+const box=new THREE.Mesh(new THREE.BoxGeometry(S,S,S),[plain,plain,plain,plain,faceMat,plain]);
+const pivot=new THREE.Group();scene.add(pivot);pivot.add(box);
+let pos=0,turns=0,playing=!(matchMedia('(prefers-reduced-motion: reduce)').matches);
+const btn=document.getElementById('play');if(!playing){btn.textContent='Play';btn.setAttribute('aria-pressed','false')}
+const met=new Set();
+function land(at){const g=faceFor(at===0?1:at);drawFace(g);
+  document.getElementById('land').textContent=at===0?'1 (start)':String(at);
+  document.getElementById('landwhy').textContent=at===0?'The box starts at the beginning of the line.':`${at} = 6 × ${at/6}${smooth.includes(at)?', built only from 2s and 3s':''}`;
+  document.getElementById('face').innerHTML=g.flat().map((v,i)=>`<span class="${[0,1,3,4].includes(i)?'core':''}">${v}</span>`).join('');
+  const d=g[0][0]*g[1][1]-g[0][1]*g[1][0];document.getElementById('det').textContent=`Core determinant: ${g[0][0]}×${g[1][1]} − ${g[0][1]}×${g[1][0]} = ${d}`;
+  smooth.forEach(v=>{if(v<=at+S)met.add(v)});
+  document.getElementById('marks').innerHTML=smooth.filter(v=>v<=N).map(v=>`<span class="${met.has(v)?'hit':''}">${v}</span>`).join('');
+  Object.entries(primeObjs).forEach(([n,o])=>{const on=g.flat().includes(+n);o.material.emissive.setHex(on?0xffd0a0:0x401000);o.scale.setScalar(on?1.5:1)})}
+function place(){const step=Math.floor(pos/S),frac=pos/S-step;const angle=frac*Math.PI/2;
+  pivot.position.set(step*S+S,2.4,0);box.position.set(-S/2,S/2,0);
+  pivot.rotation.z=-angle;}
+function setStep(){const step=Math.floor(pos/S);if(step!==turns){turns=step;land(step*S)}}
+land(0);
+cam.position.set(-6,14,30);ctl.target.set(10,1,0);
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+btn.onclick=()=>{playing=!playing;btn.textContent=playing?'Pause':'Play';btn.setAttribute('aria-pressed',String(playing))};
+document.getElementById('reset').onclick=()=>{pos=0;turns=0;met.clear();land(0);ctl.target.set(10,1,0)};
+let last=performance.now();
+function tick(t){const dt=Math.min(0.05,(t-last)/1000);last=t;
+  if(playing){pos+=dt*3*(+document.getElementById('speed').value);if(pos>N-2*S){pos=0;turns=0;met.clear();land(0)}
+    const bx=Math.floor(pos/S)*S+S/2;ctl.target.x+=(bx+4-ctl.target.x)*0.03;cam.position.x+=(bx-12-cam.position.x)*0.03}
+  setStep();place();ctl.update();ren.render(scene,cam);requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
