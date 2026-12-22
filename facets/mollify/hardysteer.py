@@ -4,10 +4,10 @@ a sum far shorter than the height. Its sign changes locate the zeros on the line
 four weakest directions of the facet built from the located zeros). Compared with the prime-steered sink (prime powers up
 to 4,900). Hearing is tested two ways: the wave still 'sees' the moved zero at its height, or the wave misses it (a zero
 off the line gives no crossing there). Usage: python3 hardysteer.py"""
-import json, math, numpy as np, scipy.linalg as la
+import json, math, os, numpy as np, scipy.linalg as la
 from diet import Facet, Hc
 st = json.load(open('nine_state.json')); tile = np.asarray(st['tiles'][st['history'][-1][0]])
-f = Facet(tile); gam_true = np.array(json.load(open('/home/claude/jjs-shape/visuals/zeros_400_4000.json')))
+f = Facet(tile); gam_true = np.array(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'visuals', 'zeros_400_4000.json'))))
 th = lambda t: t/2*np.log(t/(2*np.pi)) - t/2 - np.pi/8 + 1/(48*t) + 7/(5760*t**3)
 def Z(t, N=None):
     Nf = np.floor(np.sqrt(t/(2*np.pi))).astype(int); NN = int(Nf.max()) if N is None else N; n = np.arange(1, NN + 1)

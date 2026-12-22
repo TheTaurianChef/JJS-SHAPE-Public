@@ -1,0 +1,22 @@
+window 120,000-240,000
+  sub-tile 15 (17 bumps): provable 0.79 | closest heard median 0.162 (crowded 0.188, isolated 0.146) | missed at 0.15: 65%
+  sub-tile 14 (20 bumps): provable 0.85 | closest heard median 0.159 (crowded 0.178, isolated 0.137) | missed at 0.15: 60%
+  sub-tile 17 (18 bumps): provable 0.83 | closest heard median 0.160 (crowded 0.182, isolated 0.141) | missed at 0.15: 63%
+  sub-tile 11 (17 bumps): provable 0.86 | closest heard median 0.160 (crowded 0.178, isolated 0.136) | missed at 0.15: 58%
+  sub-tile  0 (17 bumps): provable 0.90 | closest heard median 0.156 (crowded 0.179, isolated 0.141) | missed at 0.15: 57%
+  sub-tile 10 (20 bumps): provable 0.88 | closest heard median 0.160 (crowded 0.177, isolated 0.137) | missed at 0.15: 62%
+  tile of tiles (any sub-tile hears): closest heard median 0.152, worst 0.224 (crowded 0.175, isolated 0.134) | missed at 0.15: 52%, at 0.12: 82%
+  do they miss the same zeros? rank correlation of delta* between sub-tiles: median 0.98 (range 0.95 to 0.99); of two sub-tiles' misses at 0.15, the share they have in common: median 97%
+  which sub-tile hears closest, how often: 15: 5%, 14: 25%, 17: 0%, 11: 13%, 0: 28%, 10: 28%
+  bound for the tile of tiles (sum of sub-tile bounds, conservative): 5.11 | 91s
+window 960,000-1,920,000
+  sub-tile 15 (17 bumps): provable 0.67 | closest heard median 0.160 (crowded 0.169, isolated 0.146) | missed at 0.15: 63%
+  sub-tile 14 (20 bumps): provable 0.69 | closest heard median 0.158 (crowded 0.168, isolated 0.151) | missed at 0.15: 62%
+  sub-tile 17 (18 bumps): provable 0.69 | closest heard median 0.158 (crowded 0.167, isolated 0.144) | missed at 0.15: 62%
+  sub-tile 11 (17 bumps): provable 0.70 | closest heard median 0.156 (crowded 0.167, isolated 0.154) | missed at 0.15: 60%
+  sub-tile  0 (17 bumps): provable 0.80 | closest heard median 0.155 (crowded 0.164, isolated 0.145) | missed at 0.15: 53%
+  sub-tile 10 (20 bumps): provable 0.74 | closest heard median 0.157 (crowded 0.167, isolated 0.150) | missed at 0.15: 57%
+  tile of tiles (any sub-tile hears): closest heard median 0.152, worst 0.197 (crowded 0.164, isolated 0.139) | missed at 0.15: 50%, at 0.12: 80%
+  do they miss the same zeros? rank correlation of delta* between sub-tiles: median 0.97 (range 0.95 to 0.99); of two sub-tiles' misses at 0.15, the share they have in common: median 94%
+  which sub-tile hears closest, how often: 15: 15%, 14: 10%, 17: 8%, 11: 3%, 0: 62%, 10: 2%
+  bound for the tile of tiles (sum of sub-tile bounds, conservative): 4.29 | 149s

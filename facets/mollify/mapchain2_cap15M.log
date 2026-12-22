@@ -1,0 +1,3 @@
+mapped chain v2: one state (tile, fins, map) passed window to window; reach capped at 15,000,000 (memory)
+window 30,000-60,000 | no map (first window) | start at reach 1x, tried 1x: cost 0.90, hears 0.15 at 15%, 2x: cost 0.90, hears 0.15 at 17% | kept reach 2x, provable 0.90 | closest heard median 0.167, worst 0.226, crowded 0.195, isolated 0.158, missed at 0.15 85% | map out: look for gaps < 0.69 | 455s
+window 60,000-120,000 | map in: reach 2x, look for gaps < 0.69 | start at reach 2x, tried 2x: cost 0.86, hears 0.15 at 20%, 4x: cost 0.83, hears 0.15 at 32% | kept reach 4x, provable 0.83 | closest heard median 0.158, worst 0.202, crowded 0.175, isolated 0.146, missed at 0.15 62% | map out: look for gaps < 0.69 | 242s

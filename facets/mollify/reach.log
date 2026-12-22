@@ -1,0 +1,9 @@
+window 120,000-240,000
+  reach 1x the height                17 bumps, 4 fins | provable 0.81 | closest heard: median 0.175, worst 0.232 | crowded 0.190 vs isolated 0.151 (27 crowded) | missed at 0.2 / 0.15: 12% / 73% | 3s
+  reach 2x the height                17 bumps, 4 fins | provable 0.88 | closest heard: median 0.165, worst 0.215 | crowded 0.176 vs isolated 0.141 (27 crowded) | missed at 0.2 / 0.15: 5% / 67% | 14s
+  reach 4x the height                17 bumps, 4 fins | provable 0.67 | closest heard: median 0.166, worst 0.207 | crowded 0.181 vs isolated 0.155 (27 crowded) | missed at 0.2 / 0.15: 3% / 73% | 14s
+  reach 8x the height                17 bumps, 4 fins | provable 0.75 | closest heard: median 0.156, worst 0.200 | crowded 0.174 vs isolated 0.143 (27 crowded) | missed at 0.2 / 0.15: 0% / 67% | 19s
+window 960,000-1,920,000
+  reach 1x the height                17 bumps, 4 fins | provable 0.61 | closest heard: median 0.151, worst 0.193 | crowded 0.163 vs isolated 0.136 (25 crowded) | missed at 0.2 / 0.15: 0% / 52% | 16s
+  reach 2x the height                17 bumps, 4 fins | provable 0.67 | closest heard: median 0.142, worst 0.181 | crowded 0.153 vs isolated 0.130 (25 crowded) | missed at 0.2 / 0.15: 0% / 28% | 28s
+  reach 4x the height                17 bumps, 4 fins | provable 0.75 | closest heard: median 0.130, worst 0.167 | crowded 0.144 vs isolated 0.122 (25 crowded) | missed at 0.2 / 0.15: 0% / 8% | 50s
