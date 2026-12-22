@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jason's ring of flips</title>
+<style>
+html,body{margin:0;height:100%;background:#0d1016;color:#e8e6df;font:14px/1.4 system-ui,-apple-system,sans-serif;overflow:hidden}
+#ui{position:absolute;left:12px;right:12px;top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+#ui *{pointer-events:auto}
+h1{font-size:15px;font-weight:600;margin:0 8px 0 0}
+button{background:#1d2330;color:#e8e6df;border:1px solid #39425a;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+button.on{background:#c9a43b;color:#14110a;border-color:#c9a43b}
+#info{position:absolute;left:12px;bottom:10px;right:12px;max-width:660px;color:#b8b6ae;font-size:13px}
+#lap{color:#c9a43b;font-weight:600}
+</style></head><body>
+<div id="ui"><h1>The ring of flips</h1>
+<button id="b3d" class="on">3D</button><button id="bflat">From above</button><button id="bplay" class="on">Flipping</button><button id="bclimb">Climb the pole</button><button id="b6" class="on">6</button><button id="b9">9</button><button id="breset">Start over</button>
+<span>lap <span id="lap">1</span>, flip <span id="flip">0</span>/<span id="nn">6</span> <span id="home"></span></span></div>
+<div id="info">From Jason Viera Sr.'s drawing (22 Dec): his first shape (circle, triangle, square) flips over the joint where it touches the next circle, standing up like a wing halfway, and lands as the next shape in the ring. With 6, six flips bring it home exactly as it started, and the empty centre fits a seventh circle of the same size. With 9, one lap brings it home mirrored; it takes two laps to come home true, and the centre no longer fits one circle. Turn on "Climb the pole" and each lap rises one step.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const R=1, STEP=0.9; let NR=6, RHO=2*R;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0d1016);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(renderer.domElement);
+const persp=new THREE.PerspectiveCamera(48,1,0.1,500),ortho=new THREE.OrthographicCamera(-5,5,5,-5,0.1,500);
+let cam=persp;const controls=new THREE.OrbitControls(persp,renderer.domElement);persp.position.set(5,6,7);controls.target.set(0,0.8,0);controls.update();
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const line=(pts,c,o=1)=>new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:c,transparent:o<1,opacity:o}));
+const pole=line([V(0,-0.05,0),V(0,7*STEP,0)],0xd8d6cf);scene.add(pole);pole.visible=false;
+const ctr=new THREE.Mesh(new THREE.SphereGeometry(0.06,12,8),new THREE.MeshBasicMaterial({color:0xffffff}));scene.add(ctr);
+// the seventh circle that fits the hole (dashed hint)
+let hole=null;function drawHole(){if(hole)scene.remove(hole);const r=RHO-R,p=[];for(let i=0;i<=96;i++){const t=i/96*2*Math.PI;p.push(V(r*Math.cos(t),0,r*Math.sin(t)))}hole=line(p,0x5a6170,0.5);scene.add(hole)}
+// ring centres and joints
+const C=k=>V(RHO*Math.cos(k*2*Math.PI/NR),0,RHO*Math.sin(k*2*Math.PI/NR));
+const J=k=>C(k).add(C(k+1)).multiplyScalar(0.5);
+// Jason's shape, centred at origin in the xz plane
+function makeShape(col,op){const g=new THREE.Group();const ring=(k,ph)=>{const a=[];for(let i=0;i<=k;i++){const t=ph+i*2*Math.PI/k;a.push(V(R*Math.cos(t),0,R*Math.sin(t)))}return a};
+ const m=new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op});
+ for(const [k,ph] of [[96,0],[3,Math.PI/2],[3,-Math.PI/2],[4,Math.PI/4]])g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring(k,ph)),m));
+ const f=new THREE.Mesh(new THREE.CircleGeometry(R,64),new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:op*0.12,side:THREE.DoubleSide,depthWrite:false}));f.rotation.x=-Math.PI/2;g.add(f);return g}
+const mover=makeShape(0xc9a43b,1);scene.add(mover);
+const ghosts=[];const jdots=[];
+function drawJoints(){jdots.forEach(d=>scene.remove(d));jdots.length=0;for(let k=0;k<NR;k++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8),new THREE.MeshBasicMaterial({color:0x3fae6a}));d.position.copy(J(k));scene.add(d);jdots.push(d)}}
+let baseQ=new THREE.Quaternion();
+// state: flip k carries the shape from C(k) to C(k+1) by a half-turn about the tangent line at J(k)
+let t=0,play=true,climb=false,flat=false,lastFlip=-1;
+function flipQ(k){const axis=C(k+1).sub(C(k)).normalize();return new THREE.Quaternion().setFromAxisAngle(V(-axis.z,0,axis.x),Math.PI)}
+function place(tt){const k=Math.floor(tt)%NR,lap=Math.floor(tt/NR),f=tt-Math.floor(tt);
+ const y=climb?(lap+(k+f)/NR)*STEP:0;
+ const j=J(k);const axis=C(k+1).sub(C(k)).normalize();const tangent=V(-axis.z,0,axis.x);  // line through the joint, tangent to both circles
+ const ang=Math.PI*(0.5-0.5*Math.cos(Math.PI*f));
+ const q=new THREE.Quaternion().setFromAxisAngle(tangent,ang);
+ // start pose: centred at C(k), mirrored every other step (a flip mirrors the drawing)
+ const base=baseQ.clone();
+ const pos=C(k).sub(j).applyQuaternion(q).add(j);pos.y+=y;
+ mover.position.copy(pos);mover.quaternion.copy(q.multiply(base));
+ return {k,lap,f}}
+function dropGhost(k,lap){const g=makeShape(0x8a7a4a,0.35);g.position.copy(C(k));if(climb)g.position.y=(lap+k/NR)*STEP;g.quaternion.copy(baseQ);scene.add(g);ghosts.push(g)}
+function reset(){t=0;lastFlip=-1;baseQ=new THREE.Quaternion();ghosts.forEach(g=>scene.remove(g));ghosts.length=0}
+function setN(n){NR=n;RHO=R/Math.sin(Math.PI/n);drawHole();drawJoints();reset();$('nn').textContent=n;$('b6').classList.toggle('on',n==6);$('b9').classList.toggle('on',n==9);persp.position.set(5*RHO/2,6*RHO/2,7*RHO/2);fit()}
+function fit(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);persp.aspect=w/h;persp.updateProjectionMatrix();const s=RHO+R+0.6,a=w/h;
+ ortho.left=-s*Math.max(a,1);ortho.right=s*Math.max(a,1);ortho.top=s*Math.max(1/a,1);ortho.bottom=-s*Math.max(1/a,1);ortho.updateProjectionMatrix();ortho.position.set(0,40,0);ortho.up.set(0,0,-1);ortho.lookAt(0,0,0)}
+addEventListener('resize',fit);fit();
+const $=id=>document.getElementById(id);
+$('b3d').onclick=()=>{flat=false;cam=persp;controls.enabled=true;$('b3d').classList.add('on');$('bflat').classList.remove('on')};
+$('bflat').onclick=()=>{flat=true;cam=ortho;controls.enabled=false;$('bflat').classList.add('on');$('b3d').classList.remove('on')};
+$('bplay').onclick=()=>{play=!play;$('bplay').classList.toggle('on',play);$('bplay').textContent=play?'Flipping':'Paused'};
+$('bclimb').onclick=()=>{climb=!climb;pole.visible=climb;$('bclimb').classList.toggle('on',climb);reset()};
+$('breset').onclick=reset;$('b6').onclick=()=>setN(6);$('b9').onclick=()=>setN(9);
+let last=performance.now();
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(play)t+=dt*0.7;
+ if(!climb&&t>=2*NR+0.95)reset(); if(climb&&t>=6*NR)reset();
+ let fl=Math.floor(t);if(fl!==lastFlip){if(lastFlip>=0)baseQ=flipQ(lastFlip%NR).multiply(baseQ);dropGhost(fl%NR,Math.floor(fl/NR));
+  if(fl%NR==0&&fl>0){const same=Math.abs(baseQ.w)>0.999;$('home').textContent=same?'\u2014 home, same as it started':'\u2014 home, but mirrored';}else if(fl%NR==1)$('home').textContent='';lastFlip=fl}
+ const s=place(t);
+ $('lap').textContent=s.lap+1;$('flip').textContent=s.k;
+ if(climb)controls.target.y+=((Math.floor(t/NR)+0.5)*STEP-controls.target.y)*0.02;
+ controls.update();renderer.render(scene,cam);requestAnimationFrame(frame)}
+setN(6);requestAnimationFrame(frame);
+</script></body></html>
