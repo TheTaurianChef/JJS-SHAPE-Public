@@ -12,9 +12,9 @@ button.on{background:#c9a43b;color:#14110a;border-color:#c9a43b}
 #lap{color:#c9a43b;font-weight:600}
 </style></head><body>
 <div id="ui"><h1>The ring of flips</h1>
-<button id="b3d" class="on">3D</button><button id="bflat">From above</button><button id="bplay" class="on">Flipping</button><button id="bclimb" class="on">Climb the pole</button><button id="btouch">Touching</button><button id="bover" class="on">Overlap on the star points</button><button id="b6" class="on">6</button><button id="b9">9</button><button id="bcols">8 columns</button><button id="bclock" class="on">Clock</button><button id="breset">Start over</button><button id="babout">About</button>
+<button id="b3d" class="on">3D</button><button id="bflat">From above</button><button id="bplay" class="on">Flipping</button><button id="bclimb" class="on">Climb the pole</button><button id="btouch">Touching</button><button id="bover" class="on">Overlap on the star points</button><button id="b6" class="on">6</button><button id="b9">9</button><button id="bcols">8 columns</button><button id="barms">Arms</button><button id="bclock" class="on">Clock</button><button id="breset">Start over</button><button id="babout">About</button>
 <span>lap <span id="lap">1</span>, flip <span id="flip">0</span>/<span id="nn">6</span> <span id="home"></span><span id="piv"></span></span></div>
-<div id="info">From Jason Viera Sr.'s drawing (22 Dec): his first shape (circle, triangle, square) flips over the joint where it touches the next circle, standing up like a wing halfway, and lands as the next shape in the ring. With 6, six flips bring it home exactly as it started, and the empty centre fits a seventh circle of the same size. With 9, one lap brings it home mirrored; it takes two laps to come home true, and the centre no longer fits one circle. Shifted in so neighbours overlap by 30&deg;: with 6, every overlap point (green) lands exactly on a star point of both circles; with 9 they miss by up to 0.17 of a radius, because the star's 60&deg; points can't follow the ring's 40&deg; steps. Each lap climbs one step up the pole. "Clock": before each flip the shape spins on its centre so the next numbered star point (1, 2, 3, ... 6, like a clock hand) is the one it flips over; the star's points sit 60&deg; apart, so the overlaps still land on star points. "8 columns" lays the printer's 8 open columns of 30 (1, 7, 11, 13, 17, 19, 23, 29) over the ring: the square corners point in 24 directions, and at any turn of the columns at most 2 of the 8 line up, because the ring repeats every 60&deg; and the 8 columns don't.</div>
+<div id="info">From Jason Viera Sr.'s drawing (22 Dec): his first shape (circle, triangle, square) flips over the joint where it touches the next circle, standing up like a wing halfway, and lands as the next shape in the ring. With 6, six flips bring it home exactly as it started, and the empty centre fits a seventh circle of the same size. With 9, one lap brings it home mirrored; it takes two laps to come home true, and the centre no longer fits one circle. Shifted in so neighbours overlap by 30&deg;: with 6, every overlap point (green) lands exactly on a star point of both circles; with 9 they miss by up to 0.17 of a radius, because the star's 60&deg; points can't follow the ring's 40&deg; steps. Each lap climbs one step up the pole. "Arms": every circle of the ring grows an arm of circles straight out, each overlapping the next the same way, with a shape flipping out along every arm at once. "Clock": before each flip the shape spins on its centre so the next numbered star point (1, 2, 3, ... 6, like a clock hand) is the one it flips over; the star's points sit 60&deg; apart, so the overlaps still land on star points. "8 columns" lays the printer's 8 open columns of 30 (1, 7, 11, 13, 17, 19, 23, 29) over the ring: the square corners point in 24 directions, and at any turn of the columns at most 2 of the 8 line up, because the ring repeats every 60&deg; and the 8 columns don't.</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -42,6 +42,20 @@ const VL=i=>{const a=Math.PI/6+i*Math.PI/3;return V(R*Math.cos(a),0,R*Math.sin(a
 for(let i=0;i<6;i++){const cv=document.createElement('canvas');cv.width=64;cv.height=64;const g=cv.getContext('2d');g.fillStyle=i==0?'#e0553f':'#ffffff';g.beginPath();g.arc(32,32,26,0,7);g.fill();g.fillStyle='#14110a';g.font='bold 36px system-ui';g.textAlign='center';g.fillText(String(i+1),32,45);
  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false}));sp.scale.set(0.28,0.28,1);sp.position.copy(VL(i).multiplyScalar(1.12));mover.add(sp)}
 let clockOn=true,startQ=new THREE.Quaternion(),pivotLog=[];
+// ARMS: each ring circle grows an arm of ALEN circles straight out from the centre, neighbours overlapping like the ring
+const ALEN=4;let armsOn=false,armG=null,armMovers=[];
+function armC(k,j){const a=k*2*Math.PI/NR,r=RHO+j*2*R*Math.cos(ALPHA);return V(r*Math.cos(a),0,r*Math.sin(a))}
+function drawArms(){if(armG){scene.remove(armG)}armG=null;armMovers=[];if(!armsOn)return;armG=new THREE.Group();
+ for(let k=0;k<NR;k++){for(let j=1;j<ALEN;j++){const g=makeShape(0x8a7a4a,0.30);g.position.copy(armC(k,j));if(j%2==1)g.rotation.z=Math.PI;armG.add(g);
+   const a=armC(k,j).sub(armC(k,j-1)).normalize(),tg=V(-a.z,0,a.x),m=armC(k,j).add(armC(k,j-1)).multiplyScalar(0.5),h=R*Math.sin(ALPHA);
+   for(const sg of [1,-1]){const d=new THREE.Mesh(new THREE.SphereGeometry(0.05,8,6),new THREE.MeshBasicMaterial({color:0x3fae6a}));d.position.copy(m.clone().add(tg.clone().multiplyScalar(sg*h)));armG.add(d)}}
+  const mv=makeShape(0xe0a03b,0.95);armG.add(mv);armMovers.push({k,mv})}
+ scene.add(armG)}
+function moveArms(tt){if(!armG)return;const lap=Math.floor(t/NR);armG.position.y=climb?(lap+((t%NR)/NR))*STEP:0;
+ const u=(tt*0.8)%(ALEN-1),j=Math.floor(u),f=u-j,e=0.5-0.5*Math.cos(Math.PI*f);
+ for(const o of armMovers){const A=armC(o.k,j),B=armC(o.k,j+1),ax=B.clone().sub(A).normalize(),tg=V(-ax.z,0,ax.x),m=A.clone().add(B).multiplyScalar(0.5);
+  const q=new THREE.Quaternion().setFromAxisAngle(tg,Math.PI*e);const base=new THREE.Quaternion();if(j%2==1)base.setFromAxisAngle(V(0,0,1),Math.PI);
+  o.mv.position.copy(A.sub(m).applyQuaternion(q).add(m));o.mv.quaternion.copy(q.multiply(base))}}
 const ghosts=[];const jdots=[];
 function drawJoints(){jdots.forEach(d=>scene.remove(d));jdots.length=0;for(let k=0;k<NR;k++){const a=C(k+1).sub(C(k)).normalize(),tg=V(-a.z,0,a.x),h=R*Math.sin(ALPHA);for(const sg of (h>1e-9?[1,-1]:[0])){const d=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,8),new THREE.MeshBasicMaterial({color:0x3fae6a}));d.position.copy(J(k).add(tg.multiplyScalar(sg*h)));scene.add(d);jdots.push(d)}}}
 let baseQ=new THREE.Quaternion();let colsOn=false,cols=[];
@@ -66,8 +80,8 @@ function place(tt){const k=Math.floor(tt)%NR,lap=Math.floor(tt/NR),f=tt-Math.flo
  return {k,lap,f}}
 function dropGhost(k,lap){const g=makeShape(0x8a7a4a,0.35);g.position.copy(C(k));if(climb)g.position.y=(lap+k/NR)*STEP;g.quaternion.copy(baseQ);scene.add(g);ghosts.push(g)}
 function reset(){t=0;lastFlip=-1;baseQ=new THREE.Quaternion();startQ=new THREE.Quaternion();if(typeof pivotLog!=='undefined')pivotLog.length=0;ghosts.forEach(g=>scene.remove(g));ghosts.length=0}
-function setN(n){NR=n;RHO=R*Math.cos(ALPHA)/Math.sin(Math.PI/n);drawHole();drawCols();drawJoints();reset();$('nn').textContent=n;$('b6').classList.toggle('on',n==6);$('b9').classList.toggle('on',n==9);persp.position.set(5*RHO/2,6*RHO/2,7*RHO/2);fit()}
-function fit(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);persp.aspect=w/h;persp.updateProjectionMatrix();const s=RHO+R+0.6,a=w/h;
+function setN(n){NR=n;RHO=R*Math.cos(ALPHA)/Math.sin(Math.PI/n);drawHole();drawCols();if(typeof drawArms==='function')drawArms();drawJoints();reset();$('nn').textContent=n;$('b6').classList.toggle('on',n==6);$('b9').classList.toggle('on',n==9);persp.position.set(5*RHO/2,6*RHO/2,7*RHO/2);fit()}
+function fit(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);persp.aspect=w/h;persp.updateProjectionMatrix();const s=RHO+R+0.6+(typeof armsOn!=='undefined'&&armsOn?(ALEN-1)*2*R*Math.cos(ALPHA):0),a=w/h;
  ortho.left=-s*Math.max(a,1);ortho.right=s*Math.max(a,1);ortho.top=s*Math.max(1/a,1);ortho.bottom=-s*Math.max(1/a,1);ortho.updateProjectionMatrix();ortho.position.set(0,40,0);ortho.up.set(0,0,-1);ortho.lookAt(0,0,0)}
 addEventListener('resize',fit);fit();
 const $=id=>document.getElementById(id);
@@ -75,7 +89,7 @@ $('b3d').onclick=()=>{flat=false;cam=persp;controls.enabled=true;$('b3d').classL
 $('bflat').onclick=()=>{flat=true;cam=ortho;controls.enabled=false;$('bflat').classList.add('on');$('b3d').classList.remove('on')};
 $('bplay').onclick=()=>{play=!play;$('bplay').classList.toggle('on',play);$('bplay').textContent=play?'Flipping':'Paused'};
 $('bclimb').onclick=()=>{climb=!climb;pole.visible=climb;$('bclimb').classList.toggle('on',climb);reset()};
-$('breset').onclick=reset;$('bclock').onclick=()=>{clockOn=!clockOn;$('bclock').classList.toggle('on',clockOn);reset()};$('babout').onclick=()=>{const i=$('info');i.style.display=i.style.display=='block'?'none':'block';$('babout').classList.toggle('on',i.style.display=='block')};$('bcols').onclick=()=>{colsOn=!colsOn;$('bcols').classList.toggle('on',colsOn);drawCols()};$('btouch').onclick=()=>{ALPHA=0;$('btouch').classList.add('on');$('bover').classList.remove('on');setN(NR)};$('bover').onclick=()=>{ALPHA=Math.PI/6;$('bover').classList.add('on');$('btouch').classList.remove('on');setN(NR)};$('b6').onclick=()=>setN(6);$('b9').onclick=()=>setN(9);
+$('breset').onclick=reset;$('barms').onclick=()=>{armsOn=!armsOn;$('barms').classList.toggle('on',armsOn);drawArms();const sc=armsOn?1+(ALEN-1)*0.55:1;persp.position.set(5*RHO/2*sc,6*RHO/2*sc,7*RHO/2*sc);fit()};$('bclock').onclick=()=>{clockOn=!clockOn;$('bclock').classList.toggle('on',clockOn);reset()};$('babout').onclick=()=>{const i=$('info');i.style.display=i.style.display=='block'?'none':'block';$('babout').classList.toggle('on',i.style.display=='block')};$('bcols').onclick=()=>{colsOn=!colsOn;$('bcols').classList.toggle('on',colsOn);drawCols()};$('btouch').onclick=()=>{ALPHA=0;$('btouch').classList.add('on');$('bover').classList.remove('on');setN(NR)};$('bover').onclick=()=>{ALPHA=Math.PI/6;$('bover').classList.add('on');$('btouch').classList.remove('on');setN(NR)};$('b6').onclick=()=>setN(6);$('b9').onclick=()=>setN(9);
 let last=performance.now();
 function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(play)t+=dt*0.7;
  if(!climb&&t>=2*NR+0.95)reset(); if(climb&&t>=6*NR)reset();
@@ -84,7 +98,7 @@ function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(play)t+=
    baseQ=new THREE.Quaternion().setFromAxisAngle(V(0,1,0),-th).multiply(baseQ);pivotLog.push(want+1);if(pivotLog.length>12)pivotLog.shift()}
   dropGhost(fl%NR,Math.floor(fl/NR));
   if(fl%NR==0&&fl>0){const up=V(0,1,0).applyQuaternion(baseQ).y,tw=Math.round(2*Math.acos(Math.min(1,Math.abs(baseQ.w)))*180/Math.PI);$('home').textContent=up<0?'\u2014 home, but mirrored':(tw<1?'\u2014 home, same as it started':'\u2014 home, turned '+tw+'\u00b0');}else if(fl%NR==1)$('home').textContent='';lastFlip=fl}
- const s=place(t);
+ const s=place(t);moveArms(t);
  $('lap').textContent=s.lap+1;$('piv').textContent=clockOn?'  \u00b7 touching points: '+pivotLog.join(' '):'';$('flip').textContent=s.k;
  if(climb)controls.target.y+=((Math.floor(t/NR)+0.5)*STEP-controls.target.y)*0.02;
  controls.update();renderer.render(scene,cam);requestAnimationFrame(frame)}
