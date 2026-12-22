@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jason's pinwheel on the number line</title>
+<style>
+html,body{margin:0;height:100%;background:#0d1016;color:#e8e6df;font:14px/1.4 system-ui,-apple-system,sans-serif;overflow:hidden}
+#ui{position:absolute;left:12px;right:12px;top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+#ui *{pointer-events:auto}
+h1{font-size:15px;font-weight:600;margin:0 8px 0 0}
+button{background:#1d2330;color:#e8e6df;border:1px solid #39425a;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+button.on{background:#c9a43b;color:#14110a;border-color:#c9a43b}
+#info{position:absolute;left:12px;bottom:10px;right:12px;max-width:640px;color:#b8b6ae;font-size:13px}
+#n{color:#c9a43b;font-weight:600}
+.k{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
+</style></head><body>
+<div id="ui"><h1>Pinwheel on the number line</h1>
+<button id="b3d" class="on">3D</button><button id="bflat">Flat graph</button><button id="bplay" class="on">Spinning</button><button id="breset">Start over</button>
+<span>n = <span id="n">1</span></span></div>
+<div id="info">Jason Viera Sr.'s first shape: a circle with a triangle and a square inside. Each number n gets a copy, pivoted on its corner at the hub, turned n &times; 60&deg;, and the hub slides along the number line while the pole gives the height.
+<span class="k" style="background:#c9a43b"></span>prime <span class="k" style="background:#4fa3e0"></span>2 and 3 <span class="k" style="background:#5a6170"></span>other numbers. Flat graph: you only see dots where the corners land. 3D: the pinwheel. Drag to turn it.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const NMAX=120, S=0.55, R=1.3;
+const isPrime=n=>{if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d==0)return false;return true};
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0d1016);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.body.appendChild(renderer.domElement);
+const persp=new THREE.PerspectiveCamera(50,1,0.1,500);
+const ortho=new THREE.OrthographicCamera(-10,10,10,-10,0.1,500);
+let cam=persp;const controls=new THREE.OrbitControls(persp,renderer.domElement);
+persp.position.set(-14,9,18);controls.target.set(12,0,0);controls.update();
+scene.add(new THREE.AmbientLight(0xffffff,0.9));
+// number line (x) and pole (y, height)
+const lm=(c)=>new THREE.LineBasicMaterial({color:c});
+const line=(pts,c)=>{const g=new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(...p)));const l=new THREE.Line(g,lm(c));scene.add(l);return l};
+line([[0,0,0],[NMAX*S+2,0,0]],0x8a8f9c);
+line([[0,-3,0],[0,3.2,0]],0x8a8f9c);
+const tick=[];for(let n=6;n<=NMAX;n+=6){tick.push(line([[n*S,-0.12,0],[n*S,0.12,0]],0x6a7080))}
+function label(t,x,y,z,c='#9aa0ad',s=0.9){const cv=document.createElement('canvas');cv.width=128;cv.height=64;const g=cv.getContext('2d');g.fillStyle=c;g.font='bold 34px system-ui';g.textAlign='center';g.fillText(t,64,44);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false}));sp.position.set(x,y,z);sp.scale.set(s*2,s,1);scene.add(sp);return sp}
+for(let n=6;n<=NMAX;n+=12)label(String(n),n*S,-3.4,0,'#6a7080',0.7);
+label('height (pole)',0,3.7,0,'#9aa0ad',0.8);label('number line \u2192',NMAX*S+2,-0.6,0,'#9aa0ad',0.8);
+// one nested shape, pivoted so a shared corner sits at the origin, pointing along +r
+function shapeGeom(){const pts=[];const ring=(k,ph)=>{const a=[];for(let i=0;i<=k;i++){const t=ph+i*2*Math.PI/k;a.push(new THREE.Vector3(0,Math.sin(t)*R,Math.cos(t)*R+R*0))}return a};
+ return {circle:ring(64,0),tri:ring(3,Math.PI),sq:ring(4,Math.PI)}}
+const base=shapeGeom();
+const stations=[];
+function colorFor(n){return (n==2||n==3)?0x4fa3e0:isPrime(n)?0xc9a43b:0x5a6170}
+for(let n=1;n<=NMAX;n++){
+ const grp=new THREE.Group();const c=colorFor(n);const prime=isPrime(n);
+ const mat=new THREE.LineBasicMaterial({color:c,transparent:true,opacity:prime?0.95:0.28});
+ for(const k of ['circle','tri','sq']){const pts=base[k].map(v=>v.clone().add(new THREE.Vector3(0,0,R)));grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),mat))}
+ if(prime){const fill=new THREE.Mesh(new THREE.CircleGeometry(R,48),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0.10,side:THREE.DoubleSide,depthWrite:false}));fill.rotation.y=Math.PI/2;fill.position.z=R;grp.add(fill)}
+ // corners as dots (the shadow points)
+ const corners=[];for(const k of ['tri','sq']){const a=base[k];for(let i=0;i<a.length-1;i++)corners.push(a[i].clone().add(new THREE.Vector3(0,0,R)))}
+ const dg=new THREE.BufferGeometry().setFromPoints(corners);
+ const dots=new THREE.Points(dg,new THREE.PointsMaterial({color:c,sizeAttenuation:false,size:prime?6:3,transparent:true,opacity:prime?1:0.5}));grp.add(dots);
+ grp.position.x=n*S;grp.rotation.x=n*Math.PI/3; // turned n x 60 degrees about the number line
+ grp.visible=false;scene.add(grp);stations.push({grp,n,prime});
+}
+// hub + live pinwheel
+const hub=new THREE.Mesh(new THREE.SphereGeometry(0.14,16,12),new THREE.MeshBasicMaterial({color:0xffffff}));scene.add(hub);
+let shown=0,t=0,play=true,flat=false;
+function fit(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);persp.aspect=w/h;persp.updateProjectionMatrix();
+ const span=NMAX*S+6,hh=span*h/w/2;ortho.left=-3;ortho.right=span-3;ortho.top=Math.max(hh,4);ortho.bottom=-Math.max(hh,4);ortho.updateProjectionMatrix();ortho.position.set(0,0,100);ortho.lookAt(0,0,0)}
+addEventListener('resize',fit);fit();
+const $=id=>document.getElementById(id);
+function setFlat(f){flat=f;$('b3d').classList.toggle('on',!f);$('bflat').classList.toggle('on',f);cam=f?ortho:persp;controls.enabled=!f;
+ for(const s of stations){s.grp.children.forEach(ch=>{if(ch.type!=='Points')ch.visible=!f})}}
+$('b3d').onclick=()=>setFlat(false);$('bflat').onclick=()=>setFlat(true);
+$('bplay').onclick=()=>{play=!play;$('bplay').classList.toggle('on',play);$('bplay').textContent=play?'Spinning':'Paused'};
+$('breset').onclick=()=>{shown=0;t=0;stations.forEach(s=>s.grp.visible=false)};
+let last=performance.now();
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+ if(play&&shown<NMAX){t+=dt*6;const want=Math.min(NMAX,Math.floor(t)+1);while(shown<want){stations[shown].grp.visible=true;shown++}}
+ const n=Math.max(1,shown);$('n').textContent=n;hub.position.x=n*S;
+ const cur=stations[n-1].grp;if(play&&shown<NMAX){cur.rotation.x=n*Math.PI/3+(1-(t%1))*Math.PI/3}else cur.rotation.x=n*Math.PI/3;
+ if(!flat&&play&&shown>=NMAX)controls.target.x+= (NMAX*S/2-controls.target.x)*0.01;
+ controls.update();renderer.render(scene,cam);requestAnimationFrame(frame)}
+setFlat(false);requestAnimationFrame(frame);
+</script></body></html>
