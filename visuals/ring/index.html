@@ -12,9 +12,9 @@ button.on{background:#c9a43b;color:#14110a;border-color:#c9a43b}
 #lap{color:#c9a43b;font-weight:600}
 </style></head><body>
 <div id="ui"><h1>The ring of flips</h1>
-<button id="b3d" class="on">3D</button><button id="bflat">From above</button><button id="bplay" class="on">Flipping</button><button id="bclimb" class="on">Climb the pole</button><button id="btouch">Touching</button><button id="bover" class="on">Overlap on the star points</button><button id="b6" class="on">6</button><button id="b9">9</button><button id="breset">Start over</button>
+<button id="b3d" class="on">3D</button><button id="bflat">From above</button><button id="bplay" class="on">Flipping</button><button id="bclimb" class="on">Climb the pole</button><button id="btouch">Touching</button><button id="bover" class="on">Overlap on the star points</button><button id="b6" class="on">6</button><button id="b9">9</button><button id="bcols">8 columns</button><button id="breset">Start over</button>
 <span>lap <span id="lap">1</span>, flip <span id="flip">0</span>/<span id="nn">6</span> <span id="home"></span></span></div>
-<div id="info">From Jason Viera Sr.'s drawing (22 Dec): his first shape (circle, triangle, square) flips over the joint where it touches the next circle, standing up like a wing halfway, and lands as the next shape in the ring. With 6, six flips bring it home exactly as it started, and the empty centre fits a seventh circle of the same size. With 9, one lap brings it home mirrored; it takes two laps to come home true, and the centre no longer fits one circle. Shifted in so neighbours overlap by 30&deg;: with 6, every overlap point (green) lands exactly on a star point of both circles; with 9 they miss by up to 0.17 of a radius, because the star's 60&deg; points can't follow the ring's 40&deg; steps. Each lap climbs one step up the pole.</div>
+<div id="info">From Jason Viera Sr.'s drawing (22 Dec): his first shape (circle, triangle, square) flips over the joint where it touches the next circle, standing up like a wing halfway, and lands as the next shape in the ring. With 6, six flips bring it home exactly as it started, and the empty centre fits a seventh circle of the same size. With 9, one lap brings it home mirrored; it takes two laps to come home true, and the centre no longer fits one circle. Shifted in so neighbours overlap by 30&deg;: with 6, every overlap point (green) lands exactly on a star point of both circles; with 9 they miss by up to 0.17 of a radius, because the star's 60&deg; points can't follow the ring's 40&deg; steps. Each lap climbs one step up the pole. "8 columns" lays the printer's 8 open columns of 30 (1, 7, 11, 13, 17, 19, 23, 29) over the ring: the square corners point in 24 directions, and at any turn of the columns at most 2 of the 8 line up, because the ring repeats every 60&deg; and the 8 columns don't.</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -40,7 +40,11 @@ function makeShape(col,op){const g=new THREE.Group();const ring=(k,ph)=>{const a
 const mover=makeShape(0xc9a43b,1);scene.add(mover);
 const ghosts=[];const jdots=[];
 function drawJoints(){jdots.forEach(d=>scene.remove(d));jdots.length=0;for(let k=0;k<NR;k++){const a=C(k+1).sub(C(k)).normalize(),tg=V(-a.z,0,a.x),h=R*Math.sin(ALPHA);for(const sg of (h>1e-9?[1,-1]:[0])){const d=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,8),new THREE.MeshBasicMaterial({color:0x3fae6a}));d.position.copy(J(k).add(tg.multiplyScalar(sg*h)));scene.add(d);jdots.push(d)}}}
-let baseQ=new THREE.Quaternion();
+let baseQ=new THREE.Quaternion();let colsOn=false,cols=[];
+function drawCols(){cols.forEach(c=>scene.remove(c));cols=[];if(!colsOn)return;const r=RHO+R+0.3,h=7*STEP;
+ for(const k of [1,7,11,13,17,19,23,29]){const a=2*Math.PI*k/30,x=Math.cos(a),z=Math.sin(a);
+  const g=new THREE.Group();g.add(line([V(0,0,0),V(r*x,0,r*z)],0x3fae6a,0.9));g.add(line([V(r*x,0,r*z),V(r*x,h,r*z)],0x3fae6a,0.6));
+  const pl=new THREE.Mesh(new THREE.PlaneGeometry(r,h),new THREE.MeshBasicMaterial({color:0x3fae6a,transparent:true,opacity:0.07,side:THREE.DoubleSide,depthWrite:false}));pl.position.set(r*x/2,h/2,r*z/2);pl.rotation.y=-a;g.add(pl);scene.add(g);cols.push(g)}}
 // state: flip k carries the shape from C(k) to C(k+1) by a half-turn about the tangent line at J(k)
 let t=0,play=true,climb=true,flat=false,lastFlip=-1;
 function flipQ(k){const axis=C(k+1).sub(C(k)).normalize();return new THREE.Quaternion().setFromAxisAngle(V(-axis.z,0,axis.x),Math.PI)}
@@ -56,7 +60,7 @@ function place(tt){const k=Math.floor(tt)%NR,lap=Math.floor(tt/NR),f=tt-Math.flo
  return {k,lap,f}}
 function dropGhost(k,lap){const g=makeShape(0x8a7a4a,0.35);g.position.copy(C(k));if(climb)g.position.y=(lap+k/NR)*STEP;g.quaternion.copy(baseQ);scene.add(g);ghosts.push(g)}
 function reset(){t=0;lastFlip=-1;baseQ=new THREE.Quaternion();ghosts.forEach(g=>scene.remove(g));ghosts.length=0}
-function setN(n){NR=n;RHO=R*Math.cos(ALPHA)/Math.sin(Math.PI/n);drawHole();drawJoints();reset();$('nn').textContent=n;$('b6').classList.toggle('on',n==6);$('b9').classList.toggle('on',n==9);persp.position.set(5*RHO/2,6*RHO/2,7*RHO/2);fit()}
+function setN(n){NR=n;RHO=R*Math.cos(ALPHA)/Math.sin(Math.PI/n);drawHole();drawCols();drawJoints();reset();$('nn').textContent=n;$('b6').classList.toggle('on',n==6);$('b9').classList.toggle('on',n==9);persp.position.set(5*RHO/2,6*RHO/2,7*RHO/2);fit()}
 function fit(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);persp.aspect=w/h;persp.updateProjectionMatrix();const s=RHO+R+0.6,a=w/h;
  ortho.left=-s*Math.max(a,1);ortho.right=s*Math.max(a,1);ortho.top=s*Math.max(1/a,1);ortho.bottom=-s*Math.max(1/a,1);ortho.updateProjectionMatrix();ortho.position.set(0,40,0);ortho.up.set(0,0,-1);ortho.lookAt(0,0,0)}
 addEventListener('resize',fit);fit();
@@ -65,7 +69,7 @@ $('b3d').onclick=()=>{flat=false;cam=persp;controls.enabled=true;$('b3d').classL
 $('bflat').onclick=()=>{flat=true;cam=ortho;controls.enabled=false;$('bflat').classList.add('on');$('b3d').classList.remove('on')};
 $('bplay').onclick=()=>{play=!play;$('bplay').classList.toggle('on',play);$('bplay').textContent=play?'Flipping':'Paused'};
 $('bclimb').onclick=()=>{climb=!climb;pole.visible=climb;$('bclimb').classList.toggle('on',climb);reset()};
-$('breset').onclick=reset;$('btouch').onclick=()=>{ALPHA=0;$('btouch').classList.add('on');$('bover').classList.remove('on');setN(NR)};$('bover').onclick=()=>{ALPHA=Math.PI/6;$('bover').classList.add('on');$('btouch').classList.remove('on');setN(NR)};$('b6').onclick=()=>setN(6);$('b9').onclick=()=>setN(9);
+$('breset').onclick=reset;$('bcols').onclick=()=>{colsOn=!colsOn;$('bcols').classList.toggle('on',colsOn);drawCols()};$('btouch').onclick=()=>{ALPHA=0;$('btouch').classList.add('on');$('bover').classList.remove('on');setN(NR)};$('bover').onclick=()=>{ALPHA=Math.PI/6;$('bover').classList.add('on');$('btouch').classList.remove('on');setN(NR)};$('b6').onclick=()=>setN(6);$('b9').onclick=()=>setN(9);
 let last=performance.now();
 function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(play)t+=dt*0.7;
  if(!climb&&t>=2*NR+0.95)reset(); if(climb&&t>=6*NR)reset();
