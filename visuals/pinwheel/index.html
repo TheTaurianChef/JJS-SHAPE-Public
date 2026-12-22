@@ -8,14 +8,14 @@ html,body{margin:0;height:100%;background:#0d1016;color:#e8e6df;font:14px/1.4 sy
 h1{font-size:15px;font-weight:600;margin:0 8px 0 0}
 button{background:#1d2330;color:#e8e6df;border:1px solid #39425a;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
 button.on{background:#c9a43b;color:#14110a;border-color:#c9a43b}
-#info{position:absolute;left:12px;bottom:10px;right:12px;max-width:660px;color:#b8b6ae;font-size:13px}
+#info{position:absolute;left:12px;bottom:10px;right:12px;max-width:660px;color:#b8b6ae;font-size:13px;background:rgba(13,16,22,.92);padding:8px 10px;border-radius:8px;display:none}
 #n{color:#c9a43b;font-weight:600}
 .k{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}
 a{color:#8fc1ea}
 </style></head><body>
 <div id="ui"><h1>The pinwheel climbing the pole</h1>
 <button id="b3d" class="on">3D</button><button id="bflat">From above</button><button id="bplay" class="on">Climbing</button><button id="breset">Start over</button>
-<span>n = <span id="n">1</span></span></div>
+<button id="babout">About</button><span>n = <span id="n">1</span></span></div>
 <div id="info">Jason Viera Sr.'s first shape: a circle with a triangle and a square inside. Each number gets a copy, pivoted on its corner at the pole and turned 12&deg; past the one before (30 numbers make one full turn, like his 30-sided drawing), climbing the pole as it turns.
 <span class="k" style="background:#c9a43b"></span>prime <span class="k" style="background:#4fa3e0"></span>2, 3, 5 <span class="k" style="background:#3fae6a"></span>the 8 open spokes. From above you see dots along the spokes; in 3D, the wings stack into arms. Drag to turn it. <a href="stick.html">Earlier version (on a stick)</a></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -70,4 +70,5 @@ function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
  if(!flat&&play){const a=now/1000*0.12;persp.position.x=13*Math.cos(a);persp.position.z=13*Math.sin(a)}
  controls.update();renderer.render(scene,cam);requestAnimationFrame(frame)}
 setFlat(false);requestAnimationFrame(frame);
+document.getElementById('babout').onclick=e=>{const i=document.getElementById('info');i.style.display=i.style.display=='block'?'none':'block';e.target.classList.toggle('on',i.style.display=='block')};
 </script></body></html>

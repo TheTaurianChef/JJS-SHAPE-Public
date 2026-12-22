@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spinning the wheel by 7</title>
+<style>
+html,body{margin:0;height:100%;background:#0d1016;color:#e8e6df;font:14px/1.4 system-ui,-apple-system,sans-serif;overflow:hidden}
+#ui{position:absolute;left:12px;right:12px;top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+#ui *{pointer-events:auto}
+h1{font-size:15px;font-weight:600;margin:0 8px 0 0}
+button{background:#1d2330;color:#e8e6df;border:1px solid #39425a;border-radius:6px;padding:6px 10px;font:inherit;cursor:pointer}
+button.on{background:#c9a43b;color:#14110a;border-color:#c9a43b}
+#info{position:absolute;left:12px;bottom:10px;right:12px;max-width:660px;color:#b8b6ae;font-size:13px;background:rgba(13,16,22,.92);padding:8px 10px;border-radius:8px;display:none}
+#st{color:#c9a43b}
+</style></head><body>
+<div id="ui"><h1>Spinning the wheel by multiplying</h1>
+<button data-m="7" class="on">&times;7</button><button data-m="11">&times;11</button><button data-m="13">&times;13</button><button data-m="17">&times;17</button><button data-m="29">&times;29</button>
+<button id="bflat">From above</button><button id="babout">About</button><span id="st"></span></div>
+<div id="info">The 8 open columns of 30 (1, 7, 11, 13, 17, 19, 23, 29). Each beat, every column's number is multiplied by the chosen number and reduced mod 30, and its marker hops there, one step up the pole. A rotation can't shuffle the 8 among themselves; multiplying can, because it never lands on a multiple of 2, 3 or 5. With &times;7 the 8 split into two loops of 4: the 6k+1 lane (1, 7, 19, 13, gold) and the 6k&minus;1 lane (11, 17, 29, 23, blue). Four hops bring every marker home.</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const SL=[1,7,11,13,17,19,23,29],RAD=3,STEP=0.7,HOPS=8;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0d1016);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(renderer.domElement);
+const persp=new THREE.PerspectiveCamera(48,1,0.1,500),ortho=new THREE.OrthographicCamera(-5,5,5,-5,0.1,500);let cam=persp,flat=false;
+const controls=new THREE.OrbitControls(persp,renderer.domElement);persp.position.set(7,7,8);controls.target.set(0,2.4,0);controls.update();
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const L=(pts,c,o=1)=>{const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:c,transparent:o<1,opacity:o}));scene.add(l);return l};
+const P=(r,h)=>{const a=2*Math.PI*r/30;return V(RAD*Math.cos(a),h,RAD*Math.sin(a))};
+{const c=[];for(let i=0;i<=120;i++)c.push(P(i/4,0));L(c,0x39425a)}
+for(let r=0;r<30;r++)L([P(r,0).multiplyScalar(0.95),P(r,0).multiplyScalar(1.03)],0x39425a);
+L([V(0,0,0),V(0,HOPS*STEP+0.5,0)],0xd8d6cf);
+function label(t,p,c){const cv=document.createElement('canvas');cv.width=128;cv.height=64;const g=cv.getContext('2d');g.fillStyle=c;g.font='bold 38px system-ui';g.textAlign='center';g.fillText(t,64,44);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false}));sp.position.copy(p);sp.scale.set(1.1,0.55,1);scene.add(sp)}
+const col=r=>r%6==1?0xc9a43b:0x4fa3e0;
+for(const r of SL){label(String(r),P(r,0).multiplyScalar(1.22),r%6==1?'#c9a43b':'#4fa3e0');L([P(r,0),P(r,HOPS*STEP)],col(r),0.18)}
+const tok=SL.map(r=>{const m=new THREE.Mesh(new THREE.SphereGeometry(0.13,16,12),new THREE.MeshBasicMaterial({color:col(r)}));scene.add(m);return {start:r,m}});
+let M=7,t=0,trails=[];
+function clear(){trails.forEach(x=>scene.remove(x));trails=[];t=0}
+function orbitPos(r0,k){let r=r0;for(let i=0;i<k;i++)r=r*M%30;return r}
+function frame(){t+=1/60*0.8;if(t>=HOPS+1.5)clear();
+ const k=Math.floor(t),f=Math.min(1,(t-k)*1.4),e=f*f*(3-2*f);
+ for(const o of tok){const a=orbitPos(o.start,k),b=orbitPos(o.start,k+1);
+  const pa=P(a,k*STEP),pb=P(b,(k+1)*STEP);const kk=Math.min(k,HOPS);
+  if(k<HOPS){o.m.position.lerpVectors(pa,pb,e);
+   if(f>=1&&!o['d'+k]){o['d'+k]=1;trails.push(L([pa,pb],col(o.start),0.85))}}
+  else o.m.position.copy(P(orbitPos(o.start,HOPS),HOPS*STEP))}
+ if(t<0.02)tok.forEach(o=>{for(let i=0;i<=HOPS;i++)delete o['d'+i]});
+ let order=1,x=M%30;while(x!=1){x=x*M%30;order++}
+ document.getElementById('st').textContent=`hop ${Math.min(k,HOPS)} \u2014 \u00d7${M} brings everything home every ${order} hops`;
+ controls.update();renderer.render(scene,cam);requestAnimationFrame(frame)}
+function fit(){const w=innerWidth,h=innerHeight,a=w/h,s=RAD*1.5;renderer.setSize(w,h);persp.aspect=a;persp.updateProjectionMatrix();
+ ortho.left=-s*Math.max(a,1);ortho.right=s*Math.max(a,1);ortho.top=s*Math.max(1/a,1);ortho.bottom=-s*Math.max(1/a,1);ortho.updateProjectionMatrix();ortho.position.set(0,40,0);ortho.up.set(0,0,-1);ortho.lookAt(0,0,0)}
+addEventListener('resize',fit);fit();
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{M=+b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));clear();tok.forEach(o=>{for(let i=0;i<=HOPS;i++)delete o['d'+i]})});
+document.getElementById('bflat').onclick=e=>{flat=!flat;cam=flat?ortho:persp;controls.enabled=!flat;e.target.classList.toggle('on',flat)};
+requestAnimationFrame(frame);
+document.getElementById('babout').onclick=e=>{const i=document.getElementById('info');i.style.display=i.style.display=='block'?'none':'block';e.target.classList.toggle('on',i.style.display=='block')};
+</script></body></html>
