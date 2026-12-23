@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The wave of the story</title>
+<style>
+html,body{margin:0;background:#0d1016;color:#e8e6df;font:15px/1.45 system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:auto;padding:14px}
+h1{font-size:1.3em;margin:.2em 0}.sub{color:#8b949e;margin:0 0 .8em}
+canvas{width:100%;display:block;background:#05070b;border-radius:10px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+button{background:#1d2330;color:#e8e6df;border:1px solid #39425a;border-radius:8px;padding:8px 11px;font:inherit}
+button.on{background:#c9a43b;color:#14110a;border-color:#c9a43b}
+#line{font-size:1.1em;min-height:3em;color:#ffe9a8}
+p{color:#c9c6bd}
+</style></head><body><main>
+<h1>The wave of the story</h1>
+<p class="sub">From Jason Viera Sr.&rsquo;s story of the small primes · 23 December 2026</p>
+<div id="line">Press Tell the story.</div>
+<canvas id="cv" height="260"></canvas>
+<div class="row"><button id="tell">&#9654; Tell the story</button><button id="hear">&#9835; Hear it</button><button id="mode">Mode: harmonics</button></div>
+<canvas id="sp" height="150"></canvas>
+<p>Each number in the story becomes one tone, at that many times a base note (110 Hz): 1 is the base, 2 an octave up, 3 a fifth above that, and so on. The story adds them in order: 1, 2, 3, 5, 7, then 8 = 2&times;2&times;2 and 9 = 3&times;3. The top picture is the sound wave you would hear. Because every tone is a whole number of times the base, the wave repeats exactly once per base cycle.</p>
+<p><b>Mode: prime wave.</b> The same numbers sung the way Riemann&rsquo;s explicit formula sings them: each n adds a wave cos(t&middot;log n)/&radic;n, with t running along the bottom picture. Where all of them line up the wave peaks; where they fight it dips. With only these few numbers, the dips are not zeta&rsquo;s zeros; with every prime and prime power they would begin to fall on them.</p>
+<p><b>8 and 9.</b> 8 and 9 sound together as a whole-tone step, the ratio 9:8. That ratio is the &ldquo;major second&rdquo; of music. In the prime wave, 8 and 9 are almost the same frequency (log 8 = 2.08, log 9 = 2.20), so together they beat slowly, a long swell every 2&pi;/log(9/8) &asymp; 53 units of t: the slow pulse in the lower picture.</p>
+</main><script>
+const STORY=[[1,'One is the origin of all things. One is in all things.'],[2,'Two is one\u2019s seed. Two says: I begin.'],[3,'Three understands its uniqueness: it came from two plus one.'],[5,'Three moves by two to five, and passes on that premise.'],[7,'Five moves to seven. Seven must move two to become the doorway.'],[8,'Eight: I give to you all that I know. Two cubed.'],[9,'Eight plus one is nine, three squared: the only place two powers touch.']];
+let k=0,mode='harm',ac=null,osc=[],gain=null;
+const cv=document.getElementById('cv'),sp=document.getElementById('sp');
+function fit(c){const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=c.getAttribute('height')*d;const x=c.getContext('2d');x.scale(d,d);return [x,r.width,+c.getAttribute('height')]}
+const ns=()=>STORY.slice(0,k).map(s=>s[0]);
+let t0=performance.now();
+function draw(){
+ const [x,W,H]=fit(cv);const N=ns();const now=(performance.now()-t0)/1000;
+ x.strokeStyle='#30363d';x.beginPath();x.moveTo(0,H/2);x.lineTo(W,H/2);x.stroke();
+ if(N.length){
+  // top: the sound wave over 2 base cycles, drifting slowly
+  x.strokeStyle='#c9a43b';x.lineWidth=2;x.beginPath();
+  for(let i=0;i<=W;i++){const u=i/W*2*2*Math.PI+now*0.6;let y=0;
+   for(const n of N) y+= mode=='harm'? Math.sin(n*u)/Math.sqrt(n) : Math.cos(Math.log(n)*(i/W*60+now*4))/Math.sqrt(n);
+   y/= N.reduce((a,n)=>a+1/Math.sqrt(n),0);const Y=H/2-y*(H/2-10);i?x.lineTo(i,Y):x.moveTo(i,Y)}x.stroke();
+  // each tone faintly
+  N.forEach((n,j)=>{x.strokeStyle=`hsla(${j*50},70%,60%,.25)`;x.lineWidth=1;x.beginPath();for(let i=0;i<=W;i+=2){const u=i/W*4*Math.PI+now*.6;const y=(mode=='harm'?Math.sin(n*u):Math.cos(Math.log(n)*(i/W*60+now*4)))/Math.sqrt(n)/2;const Y=H/2-y*(H/2-10);i?x.lineTo(i,Y):x.moveTo(i,Y)}x.stroke()});
+ }
+ // bottom: prime-wave over t in [0, 120] (static), showing the 8-9 beat
+ const [y2,W2,H2]=fit(sp);y2.strokeStyle='#30363d';y2.beginPath();y2.moveTo(0,H2/2);y2.lineTo(W2,H2/2);y2.stroke();
+ if(N.length){y2.strokeStyle='#4fa3e0';y2.lineWidth=1.6;y2.beginPath();
+  for(let i=0;i<=W2;i++){const t=i/W2*120;let s=0;for(const n of N)s+=Math.cos(Math.log(n)*t)/Math.sqrt(n);s/=N.reduce((a,n)=>a+1/Math.sqrt(n),0);const Y=H2/2-s*(H2/2-8);i?y2.lineTo(i,Y):y2.moveTo(i,Y)}y2.stroke();
+  y2.fillStyle='#8b949e';y2.font='11px system-ui';y2.fillText('prime wave, t = 0 \u2192 120',6,12)}
+ requestAnimationFrame(draw)}
+draw();
+function sound(){if(!ac)return;osc.forEach(o=>{try{o.stop()}catch(e){}});osc=[];
+ const N=ns();N.forEach(n=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=110*n;g.gain.value=0.25/Math.sqrt(n)/Math.max(1,N.length/2);o.connect(g).connect(gain);o.start();osc.push(o)})}
+document.getElementById('tell').onclick=()=>{k=0;document.getElementById('line').textContent='';const step=()=>{k++;document.getElementById('line').textContent=STORY[k-1][1];sound();if(k<STORY.length)setTimeout(step,3200)};step()};
+document.getElementById('hear').onclick=e=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();gain=ac.createGain();gain.gain.value=.6;gain.connect(ac.destination);e.target.classList.add('on');if(k==0)k=STORY.length;sound()}else{ac.close();ac=null;osc=[];e.target.classList.remove('on')}};
+document.getElementById('mode').onclick=e=>{mode=mode=='harm'?'prime':'harm';e.target.textContent='Mode: '+(mode=='harm'?'harmonics':'prime wave')};
+k=STORY.length;
+</script></body></html>
