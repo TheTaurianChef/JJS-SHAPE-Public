@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 48 on the flower</title>
+<style>
+html,body{margin:0;height:100%;background:#0d1016;color:#e8e6df;font:14px/1.4 system-ui,-apple-system,sans-serif;overflow:hidden}
+#ui{position:absolute;left:10px;right:10px;top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none}
+#ui *{pointer-events:auto}h1{font-size:15px;margin:0 6px 0 0}
+button{background:#1d2330;color:#e8e6df;border:1px solid #39425a;border-radius:6px;padding:6px 9px;font:inherit}
+button.on{background:#c9a43b;color:#14110a;border-color:#c9a43b}
+#info{position:absolute;left:10px;right:10px;bottom:8px;max-width:680px;color:#c9c6bd;font-size:13px;background:rgba(13,16,22,.9);padding:8px 10px;border-radius:8px}
+#info b{color:#fff}
+</style></head><body>
+<div id="ui"><h1>The 48 on the flower</h1>
+<button id="bturn">Turn (&times;79)</button><button id="bf3">Flip 3 (&times;29)</button><button id="bf5">Flip 5 (&times;127)</button><button id="bf7">Flip 7 (&times;139)</button><button id="bsq">Square all 48</button><button id="bprime">Primes</button></div>
+<div id="info"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const D={"U": [1, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 121, 127, 131, 137, 139, 143, 149, 151, 157, 163, 167, 169, 173, 179, 181, 187, 191, 193, 197, 199, 209], "sq": [1, 79, 109, 121, 151, 169], "ring": [1, 79, 151, 169, 121, 109], "g": 79, "flips": {"3": {"any": 11, "involution": 29, "square_of_first": 121}, "5": {"any": 37, "involution": null, "square_of_first": 109}, "7": {"any": 19, "involution": 139, "square_of_first": 151}}, "corners": {"(1,1,1)": [1, 79, 151, 169, 121, 109], "(-1,1,1)": [11, 29, 191, 179, 71, 149], "(1,-1,-1)": [13, 187, 73, 97, 103, 157], "(-1,-1,-1)": [17, 83, 47, 143, 167, 173], "(1,1,-1)": [19, 31, 139, 61, 199, 181], "(-1,-1,1)": [23, 137, 113, 107, 53, 197], "(1,-1,1)": [37, 193, 127, 163, 67, 43], "(-1,1,-1)": [41, 89, 101, 209, 131, 59]}, "count": {"1": 120067, "11": 120079, "13": 120057, "17": 120042, "19": 120023, "23": 120035, "29": 119922, "31": 119847, "37": 119956, "41": 120042, "43": 119946, "47": 120037, "53": 119909, "59": 119916, "61": 120146, "67": 120165, "71": 119925, "73": 120069, "79": 120024, "83": 120126, "89": 120017, "97": 120025, "101": 120070, "103": 120003, "107": 119956, "109": 119906, "113": 120112, "121": 119868, "127": 120022, "131": 120059, "137": 119999, "139": 120105, "143": 120010, "149": 120016, "151": 119893, "157": 120179, "163": 120119, "167": 120178, "169": 120016, "173": 120171, "179": 120218, "181": 120163, "187": 119922, "191": 120139, "193": 119916, "197": 120013, "199": 120079, "209": 119944}, "fair": 120030.22916666667},M=210;
+const TXT={
+start:'The <b>48 open columns</b> of the wheel of 210 (numbers with no factor 2, 3, 5 or 7). The <b>gold flower</b> at the front corner holds the 6 <b>squares</b>: 1, 79, 151, 169, 121, 109. They form one ring: multiplying by 79 <b>turns</b> it one petal. Three <b>flips</b>, one for each prime 3, 5 and 7, carry that flower along the cube\'s edges to the other 7 corners. 6 petals &times; 8 corners = 48. Credit: Jason Viera Sr.\'s turning-and-flipping engine.',
+turn:'<b>Turn.</b> Multiplying every column by 79 moves each flower round by one petal. Six turns bring everything home.',
+f3:'<b>Flip 3.</b> Multiplying by 29 changes only the sign mod 3, so every flower jumps across the cube along the left-right edges. 29 &times; 29 = 841 = 1 (mod 210): flipping twice brings it home exactly.',
+f5:'<b>Flip 5.</b> Multiplying by 127 changes only the sign mod 5 (up-down edges). There is no exact two-step flip for 5: 127 &times; 127 = 169 (mod 210), so flipping twice lands home turned half a ring, like the ring that came home mirrored.',
+f7:'<b>Flip 7.</b> Multiplying by 139 changes only the sign mod 7 (front-back edges). 139 &times; 139 = 1 (mod 210): an exact two-step flip.',
+sq:'<b>Square all 48.</b> Every column, squared, lands on the gold flower, 8 on each of its 6 petals. So squaring folds the cube back to its home corner. The other way round, <b>the squares form the 48</b>: 6 squares, copied by the 8 flip patterns.',
+pr:'<b>Primes to 100 million</b> per column. Petal size shows each column\'s count against its fair share (120,030). The gold flower of squares lags by about 68 primes per column on average; the corner with all three signs flipped leads by about 64. This is Chebyshev\'s bias at 210, a known effect (Rubinstein and Sarnak), seen on the cube.'};
+const info=document.getElementById('info');info.innerHTML=TXT.start;
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x0d1016);
+const rd=new THREE.WebGLRenderer({antialias:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));document.body.appendChild(rd.domElement);
+const cam=new THREE.PerspectiveCamera(46,1,0.1,500);cam.position.set(11,8,15);
+const ctl=new THREE.OrbitControls(cam,rd.domElement);ctl.target.set(0,0,0);ctl.autoRotate=true;ctl.autoRotateSpeed=0.5;
+sc.add(new THREE.AmbientLight(0xffffff,.7));const dl=new THREE.DirectionalLight(0xffffff,.6);dl.position.set(5,10,8);sc.add(dl);
+const S=4.2,R=1.25;
+const leg=(a,p)=>{let r=1,b=a%p,e=(p-1)/2;while(e--)r=r*b%p;return r==1?1:-1};
+const corner=r=>[leg(r,3),leg(r,5),leg(r,7)];
+// cube edges
+const E=[];for(const a of[-1,1])for(const b of[-1,1]){E.push([[-1,a,b],[1,a,b]],[[a,-1,b],[a,1,b]],[[a,b,-1],[a,b,1]])}
+const ecol={0:0xe0705a,1:0x6fc2a0,2:0x4fa3e0};
+E.forEach(([p,q])=>{const ax=p.findIndex((v,i)=>v!=q[i]);const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...p).multiplyScalar(S),new THREE.Vector3(...q).multiplyScalar(S)]);sc.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:ecol[ax],transparent:true,opacity:.45})))});
+function label(t,c,s=0.9){const cv=document.createElement('canvas');cv.width=128;cv.height=64;const g=cv.getContext('2d');g.fillStyle=c;g.font='bold 40px system-ui';g.textAlign='center';g.fillText(t,64,46);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false}));sp.scale.set(s,s/2,1);return sp}
+// axis labels
+[['flip 3',[S+1.6,-S,-S],'#e0705a'],['flip 5',[-S,S+1.4,-S],'#6fc2a0'],['flip 7',[-S,-S,S+1.6],'#4fa3e0']].forEach(([t,p,c])=>{const l=label(t,c,1.6);l.position.set(...p);sc.add(l)});
+// flower basis at a corner: plane facing outward
+function basis(c){const n=new THREE.Vector3(...c).normalize();let u=new THREE.Vector3(0,1,0).cross(n);if(u.length()<.1)u=new THREE.Vector3(1,0,0);u.normalize();const v=n.clone().cross(u);return [n,u,v]}
+const ring=D.ring;const pos={},petal={};const home=c=>c.join(',')=='1,1,1';
+const petGeo=new THREE.CircleGeometry(0.5,24);
+const flowers=new THREE.Group();sc.add(flowers);
+for(const k in D.corners){const c=JSON.parse(k.replace(/\(/g,'[').replace(/\)/g,']'));const ctr=new THREE.Vector3(...c).multiplyScalar(S);const [n,u,v]=basis(c);
+ const core=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),new THREE.MeshLambertMaterial({color:home(c)?0xc9a43b:0x8a8f9c}));core.position.copy(ctr);flowers.add(core);
+ D.corners[k].forEach((r,i)=>{const a=i*Math.PI/3;const p=ctr.clone().add(u.clone().multiplyScalar(R*Math.cos(a))).add(v.clone().multiplyScalar(R*Math.sin(a)));pos[r]=p;
+  const m=new THREE.Mesh(petGeo,new THREE.MeshLambertMaterial({color:home(c)?0xc9a43b:0x5c6478,side:THREE.DoubleSide,transparent:true,opacity:.85}));
+  m.position.copy(p);m.lookAt(p.clone().add(n));m.scale.set(1,0.6,1);m.rotateZ(a);flowers.add(m);petal[r]=m;
+  const l=label(String(r),home(c)?'#ffe9a8':'#e8e6df',.85);l.position.copy(p.clone().add(n.clone().multiplyScalar(.35)));flowers.add(l)})}
+// tokens: one per column, starting on its own petal
+const tok=D.U.map(r=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.13,12,10),new THREE.MeshBasicMaterial({color:corner(r).join()=='1,1,1'?0xffd65a:0xffffff}));m.position.copy(pos[r]);sc.add(m);return {r,cur:r,m,from:pos[r].clone(),to:pos[r].clone()}});
+let anim=0,arc=0;
+function go(mult,txt,lift){tok.forEach(o=>{o.from.copy(o.m.position);o.cur=o.cur*mult%M;o.to=pos[o.cur].clone()});anim=1e-6;arc=lift;info.innerHTML=TXT[txt]}
+function setOn(id){document.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.id==id))}
+document.getElementById('bturn').onclick=()=>{setOn('bturn');go(D.g,'turn',0)};
+document.getElementById('bf3').onclick=()=>{setOn('bf3');go(29,'f3',2.5)};
+document.getElementById('bf5').onclick=()=>{setOn('bf5');go(127,'f5',2.5)};
+document.getElementById('bf7').onclick=()=>{setOn('bf7');go(139,'f7',2.5)};
+document.getElementById('bsq').onclick=()=>{setOn('bsq');tok.forEach(o=>{o.from.copy(o.m.position);o.cur=o.cur*o.cur%M;
+ const k=tok.filter(x=>x.cur==o.cur).indexOf(o);o.to=pos[o.cur].clone().add(new THREE.Vector3(0,0.2*k,0))});anim=1e-6;arc=3;info.innerHTML=TXT.sq};
+let pr=false;document.getElementById('bprime').onclick=()=>{pr=!pr;setOn(pr?'bprime':'');info.innerHTML=pr?TXT.pr:TXT.start;
+ D.U.forEach(r=>{const d=(D.count[r]-D.fair)/150;const s=pr?Math.max(.35,1+d):1;petal[r].scale.set(s,0.6*s,1);
+  if(!home(corner(r)))petal[r].material.color.set(pr?(d>0?0xe0a040:0x4f7fc0):0x5c6478)})};
+function fit(){rd.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.position.setLength(innerWidth<innerHeight?30:21);cam.updateProjectionMatrix()}
+addEventListener('resize',fit);fit();
+(function loop(){requestAnimationFrame(loop);
+ if(anim>0){anim=Math.min(1,anim+0.012);const e=anim*anim*(3-2*anim);
+  tok.forEach(o=>{o.m.position.lerpVectors(o.from,o.to,e);const mid=o.from.clone().add(o.to).multiplyScalar(.5);const out=mid.length()>0?mid.clone().normalize():new THREE.Vector3(0,1,0);o.m.position.add(out.multiplyScalar(arc*Math.sin(Math.PI*e)))});
+  if(anim>=1)anim=0}
+ ctl.update();rd.render(sc,cam)})();
+</script></body></html>
