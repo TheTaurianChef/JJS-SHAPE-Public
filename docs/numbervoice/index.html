@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The number voice</title>
+<style>html,body{margin:0;background:#0d1016;color:#e8e6df;font:15px/1.45 system-ui,-apple-system,sans-serif}
+main{max-width:720px;margin:auto;padding:14px}h1{font-size:1.3em;margin:.2em 0}.sub{color:#8b949e;margin:0 0 .6em}
+canvas{width:100%;display:block;background:#05070b;border-radius:10px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+button{background:#1d2330;color:#e8e6df;border:1px solid #39425a;border-radius:8px;padding:9px 12px;font:inherit}button.on{background:#c9a43b;color:#14110a;border-color:#c9a43b}
+#now{font-size:1.6em;color:#ffe9a8;min-height:1.4em;text-align:center}p{color:#c9c6bd}</style></head><body><main>
+<h1>The number voice</h1><p class="sub">An 80s oscilloscope that talks numbers · Jason Viera Sr. &amp; Claude · 23 December 2026</p>
+<div id="now">&nbsp;</div><canvas id="c" height="200"></canvas>
+<div class="row"><button data-m="primes">&#9654; Primes</button><button data-m="story">&#9654; The story</button><button data-m="zeros">&#9654; Zeta zeros</button><button id="stop">&#9632; Stop</button></div>
+<p><b>How it speaks.</b> Every sound is a buzz shaped by three resonances, the way a mouth shapes a vowel. <b>Primes:</b> the last digit picks the vowel (1 &rarr; &ldquo;ah&rdquo;, 3 &rarr; &ldquo;eh&rdquo;, 7 &rarr; &ldquo;ee&rdquo;, 9 &rarr; &ldquo;oh&rdquo;, 2 and 5 &rarr; &ldquo;oo&rdquo;), the gap to the next prime sets how long it is held (&ldquo;primes aren&rsquo;t random, they&rsquo;re just distant&rdquo;), and the pitch climbs slowly as the primes grow. <b>The story:</b> 1, 2, 3, 5, 7, 8, 9 at that many times a base pitch, 8 and 9 held longest. <b>Zeta zeros:</b> the first 40 zeros; pitch follows the zero&rsquo;s height, and length follows the gap to the next zero. The zeros repel, so you hear no very short notes.</p>
+</main><script>
+const Z=[14.1347,21.0220,25.0109,30.4249,32.9351,37.5862,40.9187,43.3271,48.0052,49.7738,52.9703,56.4462,59.3470,60.8318,65.1125,67.0798,69.5464,72.0672,75.7047,77.1448,79.3374,82.9104,84.7355,87.4253,88.8091,92.4919,94.6513,95.8706,98.8312,101.3179,103.7255,105.4466,107.1686,111.0295,111.8747,114.3202,116.2267,118.7908,121.3701,122.9468];
+const VOW={ah:[800,1150,2900],eh:[500,1700,2500],ee:[300,2300,3000],oh:[450,800,2830],oo:[325,700,2530]};
+const DIG={1:'ah',3:'eh',7:'ee',9:'oh',2:'oo',5:'oo'};
+const P=[];for(let n=2;n<400;n++){let ok=true;for(let q=2;q*q<=n;q++)if(n%q==0){ok=false;break}if(ok)P.push(n)}
+let ac=null,an=null,timer=[];
+function seq(m){
+ if(m=='primes')return P.map((p,i)=>({label:p+'',f0:110*Math.pow(2,Math.log(p)/Math.log(400)),v:DIG[p%10],d:0.07*((P[i+1]||p+4)-p)+0.05}));
+ if(m=='story')return [1,2,3,5,7,8,9].map(n=>({label:n+'',f0:65*n,v:['oh','ah','eh','ee','ah','oo','oh'][[1,2,3,5,7,8,9].indexOf(n)],d:n>=8?1.4:0.7}));
+ return Z.map((z,i)=>({label:'zero '+(i+1)+': '+z.toFixed(2),f0:110+z*3,v:['ah','eh','ee','oh','oo'][i%5],d:0.25*((Z[i+1]||z+2)-z)+0.08}));
+}
+function speak(m){stop();ac=new (window.AudioContext||window.webkitAudioContext)();an=ac.createAnalyser();an.fftSize=2048;const out=ac.createGain();out.gain.value=.5;out.connect(an);an.connect(ac.destination);
+ let t=ac.currentTime+0.1;const now=document.getElementById('now');
+ for(const s of seq(m)){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=s.f0;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+0.03);g.gain.setValueAtTime(1,t+s.d-0.06);g.gain.linearRampToValueAtTime(0,t+s.d);
+  o.connect(g);VOW[s.v].forEach((F,k)=>{const b=ac.createBiquadFilter();b.type='bandpass';b.frequency.value=F;b.Q.value=F/[80,90,120][k];const gg=ac.createGain();gg.gain.value=[1,.6,.3][k]*4;g.connect(b);b.connect(gg);gg.connect(out)});
+  o.start(t);o.stop(t+s.d+0.02);const at=(t-ac.currentTime)*1000;timer.push(setTimeout(()=>{now.textContent=s.label+'  \u00b7  '+s.v},at));t+=s.d+0.02}}
+function stop(){timer.forEach(clearTimeout);timer=[];if(ac){ac.close();ac=null;an=null}document.getElementById('now').innerHTML='&nbsp;'}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));speak(b.dataset.m)});
+document.getElementById('stop').onclick=()=>{stop();document.querySelectorAll('[data-m]').forEach(x=>x.classList.remove('on'))};
+const cv=document.getElementById('c');const buf=new Uint8Array(2048);
+(function draw(){const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1;cv.width=r.width*dp;cv.height=200*dp;const x=cv.getContext('2d');x.scale(dp,dp);
+ x.strokeStyle='#1f2633';x.beginPath();x.moveTo(0,100);x.lineTo(r.width,100);x.stroke();
+ if(an){an.getByteTimeDomainData(buf);x.strokeStyle='#3fb950';x.lineWidth=2;x.shadowColor='#3fb950';x.shadowBlur=8;x.beginPath();for(let i=0;i<buf.length;i++){const X=i/buf.length*r.width,Y=200-buf[i]/255*200;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.stroke()}
+ requestAnimationFrame(draw)})();
+</script></body></html>
