@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Riemann atom</title>
+<meta name="claude:search" content="A turning 3D model of an imagined Riemann atom built like thorium: a nucleus of 90 gold protons for the first 90 primes and 142 neutrons around a glowing core for the number one, with 90 electrons, the first 90 zeros of the Riemann zeta function, filled into thorium's seven shells. A spectrum strip shows the levels as lines, and a button strikes the atom so the levels ring as a chord. A picture of the Hilbert-Polya dream.">
+<style>
+:root{color-scheme:dark;--bg:#07080f;--ink:#eef0ff;--mute:#9aa0c0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 10px;max-width:70ch}
+#view{width:100%;height:min(64vh,620px);display:block;border-radius:14px;touch-action:none}
+#spec{width:100%;height:70px;display:block;margin-top:10px;border-radius:10px;background:#000}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ffffff33;background:#161a2c;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid #6fd3ff;outline-offset:2px}
+</style>
+<main>
+<h1>The Riemann atom</h1>
+<p class="lede">An atom nobody has found, built in thorium&rsquo;s image. At the centre, the glowing core is the one: zeta&rsquo;s pole, the plus one in every count. Around it packs a nucleus shaped like thorium-232, with 90 gold protons standing for the first 90 primes and 142 pale neutrons as the glue. Its 90 electrons are the first 90 zeros of zeta, filled into thorium&rsquo;s seven shells of 2, 8, 18, 32, 18, 10 and 2. Each electron&rsquo;s orbit is sized by its zero and circles at a speed set by it.</p>
+<canvas id="view" aria-label="A turning model of the Riemann atom"></canvas>
+<canvas id="spec" aria-label="Spectrum: the ninety levels as lines"></canvas>
+<div class="bar">
+  <button id="spin" aria-pressed="true">Pause</button>
+  <button id="strike">Strike the atom</button>
+  <button id="miss" aria-pressed="false">Show what&rsquo;s missing</button>
+</div>
+<p class="lede">&ldquo;Show what&rsquo;s missing&rdquo; lights the empty seats. Shell n can hold 2n&sup2; electrons, so thorium&rsquo;s outer shells have room for far more than it keeps: 190 empty seats in all. The 14 red ones are thorium&rsquo;s famous empty 5f shell. Thorium heads the actinide row, the row named for filling 5f, yet holds none there; its last four electrons go to 6d and 7s instead. In the Riemann atom something is missing too: the force. A real atom has a law, the Schr&ouml;dinger equation, that turns the nucleus into its shells. Here we placed the shells by hand from the zeros. The law that would turn the primes in the middle into the zeros around them is the Hilbert&ndash;P&oacute;lya operator, and nobody has found it.</p>
+<p class="lede">The strip is the atom&rsquo;s spectrum, its levels drawn as lines like hydrogen&rsquo;s. Notice that no two lines ever touch: the zeros repel, just like the energy levels of heavy nuclei (Montgomery and Dyson, 1973). &ldquo;Strike the atom&rdquo; rings the lowest thirty levels as one chord, each zero becoming a frequency. The Hilbert&ndash;P&oacute;lya dream is that a real system like this exists. If its levels are the zeros and its rules are symmetric, every zero is forced onto the line. This model shows the dream; it doesn&rsquo;t prove it. Jason Viera Sr. &amp; Claude, 24 December 2026, part of the JJS-SHAPE project.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const A={"zeros": [14.1372, 21.0274, 25.0258, 30.43, 32.9305, 37.5873, 40.9193, 43.3257, 48.0078, 49.7712, 52.9702, 56.4511, 59.3457, 60.8312, 65.1142, 67.0777, 69.5478, 72.0664, 75.7051, 77.1447, 79.3371, 82.9111, 84.7345, 87.4267, 88.8079, 92.4926, 94.6508, 95.8705, 98.8324, 101.316, 103.7264, 105.4466, 107.1682, 111.0311, 111.8728, 114.3212, 116.226, 118.7913, 121.3695, 122.9475, 124.2565, 127.5167, 129.5788, 131.0874, 133.4982, 134.7561, 138.1166, 139.7352, 141.1246, 143.1113, 146.0015, 147.4223, 150.0538, 150.9253, 153.0244, 156.1143, 157.5948, 158.8516, 161.1886, 163.0307, 165.5373, 167.1839, 169.0956, 169.9111, 173.4121, 174.7535, 176.442, 178.3769, 179.9169, 182.2069, 184.8749, 185.5983, 187.2291, 189.4161, 192.0266, 193.0798, 195.2652, 196.8768, 198.015, 201.2651, 202.4931, 204.1903, 205.3942, 207.9066, 209.5762, 211.6913, 213.3474, 214.5475, 216.1694, 219.0676], "primes": [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 293, 307, 311, 313, 317, 331, 337, 347, 349, 353, 359, 367, 373, 379, 383, 389, 397, 401, 409, 419, 421, 431, 433, 439, 443, 449, 457, 461, 463]},Z=A.zeros;
+const $=i=>document.getElementById(i);
+const cv=$('view'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setClearColor(0x07080f);R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,0.1,400);cam.position.set(0,10,46);
+sc.add(new THREE.AmbientLight(0xffffff,.5));const Lt=new THREE.PointLight(0xffffff,1.2);Lt.position.set(0,0,0);sc.add(Lt);
+const atom=new THREE.Group();sc.add(atom);
+// core: the one
+atom.add(new THREE.Mesh(new THREE.SphereGeometry(0.7,24,16),new THREE.MeshBasicMaterial({color:0xffffff})));
+const glow=new THREE.Mesh(new THREE.SphereGeometry(1.2,24,16),new THREE.MeshBasicMaterial({color:0xffe3a3,transparent:true,opacity:.25}));atom.add(glow);
+// nucleus shaped like thorium-232: 90 gold protons (the first 90 primes) and 142 pale neutrons
+const gP=new THREE.SphereGeometry(0.3,12,10),mP=new THREE.MeshStandardMaterial({color:0xffb347,roughness:.4}),mQ=new THREE.MeshStandardMaterial({color:0xd8dcf0,roughness:.5});
+for(let i=0;i<232;i++){const r=1.2+1.6*Math.cbrt((i+.5)/232),y=1-2*((i*0.7548777+0.5)%1),q=Math.sqrt(1-y*y),th=i*2.39996,
+ isP=Math.floor((i+1)*90/232)>Math.floor(i*90/232),m=new THREE.Mesh(gP,isP?mP:mQ);m.position.set(r*q*Math.cos(th),r*y,r*q*Math.sin(th));atom.add(m)}
+// 90 electrons = the first 90 zeros, filled into thorium's seven shells 2, 8, 18, 32, 18, 10, 2
+const FILL=[2,8,18,32,18,10,2],g0=Z[0],g1=Z[Z.length-1],rad=g=>4.2+(g-g0)/(g1-g0)*17;
+const shells=[];let idx=0;
+FILL.forEach((n,k)=>{const zs=Z.slice(idx,idx+n);idx+=n;const grp=new THREE.Group();grp.rotation.set(k*0.55,k*0.9,k*0.3);
+ const rIn=rad(zs[0]),rOut=rad(zs[zs.length-1]),rMid=(rIn+rOut)/2;
+ grp.add(new THREE.Mesh(new THREE.TorusGeometry(rMid,0.03+(rOut-rIn)*0.04,6,160),new THREE.MeshBasicMaterial({color:0x6fd3ff,transparent:true,opacity:.2})));
+ const es=zs.map((g,j)=>{const e=new THREE.Mesh(new THREE.SphereGeometry(0.2,10,8),new THREE.MeshStandardMaterial({color:0x6fd3ff,emissive:0x1a5577}));grp.add(e);return{e,r:rad(g),a:2*Math.PI*j/n,w:g/g0*0.12}});
+ // empty seats: a shell n can hold 2n^2; thorium leaves most outer seats empty
+ const cap=2*(k+1)*(k+1),empty=cap-n,gs=new THREE.Group();gs.visible=false;
+ for(let j=0;j<empty;j++){const f5=(k===4&&j<14),a=2*Math.PI*(j+.5)/empty,r=rOut+0.9+0.5*Math.sin(j*1.3),
+  m=new THREE.Mesh(new THREE.SphereGeometry(f5?0.24:0.13,8,6),new THREE.MeshBasicMaterial({color:f5?0xff5a7a:0x8890b0,transparent:true,opacity:f5?0.95:0.35}));
+  m.position.set(r*Math.cos(a),r*Math.sin(a),0);gs.add(m)}
+ grp.add(gs);grp.userData={es,gs};atom.add(grp);shells.push(grp)});
+// spectrum
+function spec(){const c=$('spec'),r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);
+ const w=r.width,h=r.height;g.fillStyle='#000';g.fillRect(0,0,w,h);
+ Z.forEach((z,i)=>{const x=10+(z-g0)/(g1-g0)*(w-20),hue=260-220*(z-g0)/(g1-g0);g.strokeStyle=`hsl(${hue},90%,65%)`;g.lineWidth=2;g.beginPath();g.moveTo(x,6);g.lineTo(x,h-18);g.stroke()});
+ g.fillStyle='#9aa0c0';g.font='12px system-ui';g.fillText(g0.toFixed(2),4,h-4);const s=g1.toFixed(2);g.fillText(s,w-g.measureText(s).width-4,h-4)}
+// sound
+let AC=null;
+$('miss').onclick=()=>{const on=$('miss').getAttribute('aria-pressed')!=='true';$('miss').setAttribute('aria-pressed',on);shells.forEach(s=>s.userData.gs.visible=on)};
+$('strike').onclick=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();const t0=AC.currentTime;
+ Z.slice(0,30).forEach((z,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=z*10;g.gain.setValueAtTime(0.0001,t0+i*0.03);
+  g.gain.exponentialRampToValueAtTime(0.05,t0+i*0.03+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+i*0.03+3.5);o.connect(g).connect(AC.destination);o.start(t0+i*0.03);o.stop(t0+i*0.03+3.6)})}catch(e){$('strike').textContent='No sound here'}};
+let spin=!matchMedia('(prefers-reduced-motion: reduce)').matches,ry=0,rx=0.25,drag=null,t=0;
+$('spin').textContent=spin?'Pause':'Play';$('spin').setAttribute('aria-pressed',spin);
+$('spin').onclick=()=>{spin=!spin;$('spin').textContent=spin?'Pause':'Play';$('spin').setAttribute('aria-pressed',spin)};
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-drag[0])*0.006;rx+=(e.clientY-drag[1])*0.004;drag=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',()=>drag=null);
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<600?66:46;cam.updateProjectionMatrix();spec()}
+new ResizeObserver(size).observe(cv);
+function frame(){if(spin){t+=0.016;ry+=0.002}
+ shells.forEach(s=>s.userData.es.forEach(o=>{const a=o.a+t*o.w;o.e.position.set(o.r*Math.cos(a),o.r*Math.sin(a),0)}));
+ glow.scale.setScalar(1+0.08*Math.sin(t*3));atom.rotation.set(rx,ry,0);cam.lookAt(0,0,0);R.render(sc,cam);requestAnimationFrame(frame)}
+size();frame();
+}
+</script>
+</body>
+</html>
