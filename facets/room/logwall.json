@@ -1,0 +1,26 @@
+{
+ "birthday": {
+  "a": -0.2,
+  "orig_low": 0.733,
+  "orig_high": 0.6,
+  "new_low": 0.867,
+  "new_high": 0.533,
+  "top_median_new": 6.0,
+  "top_median_old": 7.0
+ },
+ "cube": {
+  "a": -0.5,
+  "orig_low": 0.822,
+  "orig_high": 0.6,
+  "new_low": 0.911,
+  "new_high": 0.467,
+  "top_median_new": 6.0,
+  "top_median_old": 7.0
+ },
+ "power": {
+  "b": 0.354,
+  "low": 0.844,
+  "high": 0.444,
+  "top_median": 10.5
+ }
+}
