@@ -1,0 +1,65 @@
+{
+ "0": {
+  "levels": 649,
+  "zeros": 649,
+  "within10": 0.285,
+  "within25": 0.653,
+  "median": 0.177
+ },
+ "2": {
+  "levels": 649,
+  "zeros": 649,
+  "within10": 0.381,
+  "within25": 0.814,
+  "median": 0.133
+ },
+ "3": {
+  "levels": 649,
+  "zeros": 649,
+  "within10": 0.516,
+  "within25": 0.938,
+  "median": 0.097
+ },
+ "5": {
+  "levels": 649,
+  "zeros": 649,
+  "within10": 0.664,
+  "within25": 0.991,
+  "median": 0.073
+ },
+ "7": {
+  "levels": 649,
+  "zeros": 649,
+  "within10": 0.777,
+  "within25": 0.992,
+  "median": 0.055
+ },
+ "11": {
+  "levels": 649,
+  "zeros": 649,
+  "within10": 0.826,
+  "within25": 0.997,
+  "median": 0.049
+ },
+ "30": {
+  "levels": 649,
+  "zeros": 649,
+  "within10": 0.932,
+  "within25": 1.0,
+  "median": 0.037
+ },
+ "100": {
+  "levels": 649,
+  "zeros": 649,
+  "within10": 0.989,
+  "within25": 1.0,
+  "median": 0.024
+ },
+ "1000": {
+  "levels": 649,
+  "zeros": 649,
+  "within10": 1.0,
+  "within25": 1.0,
+  "median": 0.01
+ }
+}
