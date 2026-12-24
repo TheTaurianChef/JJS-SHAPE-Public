@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thorium in 3D</title>
+<meta name="claude:search" content="A turning 3D model of a thorium atom: a nucleus of 90 protons and 142 neutrons inside seven electron shells holding 2, 8, 18, 32, 18, 10 and 2 electrons, plus a view of solid thorium's face-centred cubic crystal. Drag to rotate, switch between the atom and the crystal. Built for a conversation about density, empty space and nuclear magic numbers.">
+<style>
+:root{color-scheme:dark;--bg:#0b0d16;--ink:#eef0ff;--mute:#9aa0c0;--hot:#ffb347;--cool:#6fd3ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1100px;margin:0 auto;padding:18px 16px 6px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px}
+.lede{color:var(--mute);margin:0;max-width:70ch}
+#view{width:100%;height:min(62vh,560px);display:block;touch-action:none}
+.bar{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #ffffff33;background:#161a2c;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+.shells{max-width:1100px;margin:0 auto;padding:6px 16px 4px;display:flex;flex-wrap:wrap;gap:8px}
+.shells span{background:#161a2c;border-radius:8px;padding:4px 10px;font-size:14px;color:var(--mute)}
+.shells b{color:var(--ink)}
+.notes{max-width:1100px;margin:0 auto;padding:6px 16px 40px;color:var(--mute)}
+.notes p{max-width:70ch}
+</style>
+<header>
+<h1>Thorium: a heavy pea in a mostly empty stadium</h1>
+<p class="lede" id="cap">90 protons and 142 neutrons packed into the centre, with 90 electrons in seven shells around them. The nucleus is drawn hugely oversized: at true scale it would be invisible.</p>
+</header>
+<canvas id="view" aria-label="Rotating 3D model of thorium"></canvas>
+<div class="bar">
+  <button id="atom" aria-pressed="true">The atom</button>
+  <button id="crystal" aria-pressed="false">The crystal</button>
+  <button id="spin" aria-pressed="true">Pause</button>
+</div>
+<div class="shells" id="shells"></div>
+<div class="notes">
+<p>Electron shells, inside out: 2, 8, 18, 32, 18, 10, 2. In the solid, thorium atoms sit in a face-centred cubic crystal, with one atom on each corner of a cube and one in the middle of each face. The 2 and 8 in the shells also appear among the nuclear magic numbers (2, 8, 20, 28, 50, 82, 126), and 3³ + 1 = 28 and 5³ + 1 = 126 land on two more. The coincidence engine scores that at about 1 in 19 against chance.</p>
+<p>Jason Viera Sr. &amp; Claude, 24 December 2026. Part of the JJS-SHAPE project. Drag to turn it.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const S=[2,8,18,32,18,10,2],cv=document.getElementById('view');
+document.getElementById('shells').innerHTML=S.map((n,i)=>`<span>shell ${i+1}: <b>${n}</b></span>`).join('');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setClearColor(0x0b0d16);R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(45,1,0.1,200);cam.position.set(0,6,30);
+sc.add(new THREE.AmbientLight(0xffffff,0.55));const L=new THREE.PointLight(0xffffff,1.2);L.position.set(10,15,20);sc.add(L);
+const atom=new THREE.Group(),crys=new THREE.Group();sc.add(atom,crys);crys.visible=false;
+// nucleus: 90 protons (warm) + 142 neutrons (pale), packed in a ball
+const g=new THREE.SphereGeometry(0.32,12,10),mp=new THREE.MeshStandardMaterial({color:0xff6b4a,roughness:.5}),mn=new THREE.MeshStandardMaterial({color:0xd8dcf0,roughness:.5});
+for(let i=0;i<232;i++){const r=1.9*Math.cbrt((i+.5)/232),y=1-2*((i*0.7548777+0.5)%1),q=Math.sqrt(1-y*y),th=i*2.39996;
+ const m=new THREE.Mesh(g,mn);m.position.set(r*q*Math.cos(th),r*y,r*q*Math.sin(th));atom.add(m)}
+// recolour exactly 90 as protons, spread through the ball
+atom.children.forEach((m,i)=>m.material=(Math.floor((i+1)*90/232)>Math.floor(i*90/232))?mp:mn);
+// shells with electrons
+const eG=new THREE.SphereGeometry(0.22,10,8),eM=new THREE.MeshStandardMaterial({color:0x6fd3ff,emissive:0x1a5577}),rings=[];
+S.forEach((n,k)=>{const rad=3.4+k*1.75,grp=new THREE.Group();grp.rotation.set(k*0.55,k*0.9,k*0.3);
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(rad,0.025,6,120),new THREE.MeshBasicMaterial({color:0x6fd3ff,transparent:true,opacity:.28}));grp.add(ring);
+ for(let j=0;j<n;j++){const e=new THREE.Mesh(eG,eM),a=2*Math.PI*j/n;e.position.set(rad*Math.cos(a),rad*Math.sin(a),0);grp.add(e)}
+ grp.userData.w=0.6/(k+1);atom.add(grp);rings.push(grp)});
+// crystal: face-centred cubic, 3x3x3 cells
+const aG=new THREE.SphereGeometry(0.55,16,12),aM=new THREE.MeshStandardMaterial({color:0xffb347,roughness:.35}),fM=new THREE.MeshStandardMaterial({color:0xff7a59,roughness:.35});
+const pts=new Set(),N=3,a=3.2;
+for(let x=0;x<=N;x++)for(let y=0;y<=N;y++)for(let z=0;z<=N;z++){pts.add([x,y,z,0]+'');
+ if(x<N&&y<N)pts.add([x+.5,y+.5,z,1]+'');if(x<N&&z<N)pts.add([x+.5,y,z+.5,1]+'');if(y<N&&z<N)pts.add([x,y+.5,z+.5,1]+'')}
+pts.forEach(s=>{const[x,y,z,f]=s.split(',').map(Number);const m=new THREE.Mesh(aG,f?fM:aM);m.position.set((x-N/2)*a,(y-N/2)*a,(z-N/2)*a);crys.add(m)});
+const box=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(a,a,a)),new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.5}));box.position.set(-a,-a,-a).addScalar(a/2);crys.add(box);
+// interaction
+let spin=!matchMedia('(prefers-reduced-motion: reduce)').matches,drag=null,rx=0.3,ry=0;
+document.getElementById('spin').textContent=spin?'Pause':'Play';document.getElementById('spin').setAttribute('aria-pressed',spin);
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-drag[0])*0.008;rx+=(e.clientY-drag[1])*0.008;drag=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',()=>drag=null);
+const cap=document.getElementById('cap');
+function show(c){atom.visible=!c;crys.visible=c;document.getElementById('atom').setAttribute('aria-pressed',!c);document.getElementById('crystal').setAttribute('aria-pressed',c);
+ cap.textContent=c?'Solid thorium: atoms in a face-centred cubic crystal, one on each corner of a cube (gold) and one in the middle of each face (orange). About 11.7 times as dense as water.':'90 protons and 142 neutrons packed into the centre, with 90 electrons in seven shells around them. The nucleus is drawn hugely oversized: at true scale it would be invisible.'}
+document.getElementById('atom').onclick=()=>show(false);document.getElementById('crystal').onclick=()=>show(true);
+document.getElementById('spin').onclick=e=>{spin=!spin;e.target.textContent=spin?'Pause':'Play';e.target.setAttribute('aria-pressed',spin)};
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<600?42:30;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(cv);
+let t=0;
+function frame(){if(spin){t+=0.01;ry+=0.003;rings.forEach(r=>r.rotation.z+=r.userData.w*0.02)}
+ [atom,crys].forEach(o=>{o.rotation.x=rx;o.rotation.y=ry});cam.lookAt(0,0,0);R.render(sc,cam);requestAnimationFrame(frame)}
+size();frame();
+}
+</script>
+</body>
+</html>
