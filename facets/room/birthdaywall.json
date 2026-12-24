@@ -1,0 +1,32 @@
+{
+ "birthday D=sqrt(p T)": {
+  "exact": 0.0,
+  "within1": 0.0,
+  "medians": [
+   11.0,
+   17.0,
+   29.0,
+   45.5
+  ]
+ },
+ "birthday D=sqrt(T/p)": {
+  "exact": 0.178,
+  "within1": 0.667,
+  "medians": [
+   4.0,
+   4.0,
+   6.0,
+   7.0
+  ]
+ },
+ "birthday D=sqrt(T)": {
+  "exact": 0.044,
+  "within1": 0.167,
+  "medians": [
+   5.0,
+   7.0,
+   9.0,
+   12.5
+  ]
+ }
+}
