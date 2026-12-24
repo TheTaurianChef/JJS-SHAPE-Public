@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The coincidence engine</title>
+<meta name="claude:search" content="A coincidence engine that scores mathematical near-misses against chance. Each coincidence from a day of Riemann-hypothesis exploring gets a bar showing how often random numbers would do as well, counting every target you would have noticed. A box at the bottom scores your own coincidence. Like a lie detector for number patterns.">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111,#f1f1f1);--mute:light-dark(#555,#aaa);--hot:light-dark(#ff4a1c,#ff6a43);--line:light-dark(#0001,#fff2);--card:light-dark(#f4f4f4,#1d1d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 56px}
+h1{font-weight:800;font-size:clamp(30px,5vw,50px);line-height:1.05;margin:0 0 10px}
+h2{font-size:24px;line-height:1.15;margin:36px 0 8px}
+p{max-width:70ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+.lede{color:var(--mute);margin:0 0 18px}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px 18px;padding:14px 0;border-top:1px solid var(--line)}
+@media(max-width:700px){.case{grid-template-columns:minmax(0,1fr)}}
+.case h3{margin:0;font-size:18px;line-height:1.25}
+.case p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.track{height:28px;background:var(--card);border-radius:6px;position:relative;overflow:hidden}
+.fill{height:100%;border-radius:6px}
+.odds{font-weight:800;font-size:20px;margin-top:6px}
+.verdict{font-size:14px;color:var(--mute)}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+</style>
+<h1>Two of our eight coincidences beat chance, and both are theorems</h1>
+<p class="lede">Every near-miss from a day of exploring, scored the fair way. Each bar shows how rarely random numbers land as close, counting every target you would also have noticed. The longer the bar, the harder it is to explain as luck.</p>
+<div class="key"><span><i style="background:var(--hot)"></i>Proven: true for every case, not just likely</span><span><i style="background:var(--ink)"></i>Rare enough for a second look</span><span><i style="background:var(--mute)"></i>Chance does this easily</span></div>
+<div class="scale"><span>happens every time</span><span>1 in a million</span><span>1 in a trillion+</span></div>
+<div id="cases"></div>
+
+<style>
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;background:var(--card);padding:16px;border-radius:12px}
+label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+input{font:16px 'Libre Franklin',sans-serif;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+button{font:600 16px 'Libre Franklin',sans-serif;min-height:44px;border-radius:8px;border:0;background:var(--hot);color:#fff;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#mine{margin-top:12px}
+</style>
+<h2>Score your own coincidence</h2>
+<p class="lede">Type the number you saw, every target you would have counted as a hit, and the range the number could plausibly have landed in. The engine throws 200,000 random numbers into that range and counts how many land at least as close to some target.</p>
+<form id="f">
+  <label>The number you saw<input id="obs" value="14.13" inputmode="decimal"></label>
+  <label>Targets you'd have noticed (commas)<input id="tg" value="14.1347, 21.022, 25.0109"></label>
+  <label>Could have been as low as<input id="lo" value="10" inputmode="decimal"></label>
+  <label>…or as high as<input id="hi" value="30" inputmode="decimal"></label>
+  <button>Score it</button>
+</form>
+<div id="mine"></div>
+<p class="lede" style="margin-top:28px">Jason Viera Sr. &amp; Claude, 24 December 2026. Part of the JJS-SHAPE project. Chances for the first five are worked out by simulation each time the page loads, so they wobble slightly.</p>
+</main>
+<script>
+{
+const N=200000,R=Math.random;
+const frac=[];for(let b=1;b<=20;b++)for(let a=1;a<b;a++)frac.push(a/b);
+const near=(x,T)=>Math.min(...T.map(t=>Math.abs(x-t)));
+function mc(draw,hit){let h=0;for(let i=0;i<N;i++)if(hit(draw()))h++;return Math.max(h,0.5)/N}
+const C=[
+ {t:'The book cost $14.13, the height of the first zero',d:'A total anywhere from $5 to $30, matched to the cent against the first three zeros, 2π and π². Rare for one receipt, but you see thousands of prices a year.',
+  p:()=>mc(()=>500+Math.floor(R()*2501),c=>[1413,2102,2501,628,987].includes(c))},
+ {t:'The 5-to-4 split put a zero at 0.4525, near 9/20',d:'Any spot from 0.40 to 0.50, within 0.0025 of any simple fraction with bottom 20 or less.',
+  p:()=>mc(()=>0.40+0.10*R(),x=>near(x,frac)<=0.0025)},
+ {t:'The first zero doubled is 28.27, almost the perfect number 28',d:'Any value from 20 to 40, within 0.27 of a number we would have liked there: 25, 27, 28, 30 or 36.',
+  p:()=>mc(()=>20+20*R(),x=>near(x,[25,27,28,30,36])<=0.269)},
+ {t:'A zero at 4064.36, near half of the perfect number 8128',d:'Zeros there are about 0.97 apart, so some zero is always within half a gap of any number you pick.',
+  p:()=>mc(()=>R()*0.485,u=>u<=0.36)},
+ {t:'The third zero is 25.01, and 3³ − 2 = 25',d:'One near-perfect hit out of the 16 four-step numbers we tried. Chance that the best of 16 random tries lands within a hundredth of a gap.',
+  p:()=>mc(()=>{let m=1;for(let k=0;k<16;k++)m=Math.min(m,R()*0.5);return m},m=>m<=0.01)},
+ {t:'p⁶ − 1 is a multiple of 504 = 7 × 8 × 9 for every prime from 11 on',d:'Checked for all 78,496 primes up to a million, and proven for every prime by Kummer and von Staudt–Clausen. Chance alone would need 1 in 504, 78,496 times over.',
+  proven:true,odds:'beyond counting'},
+ {t:'Multiplying (p³ + 1)/p³ over all primes gives 945 ζ(3)/π⁶',d:'Matched to 11 digits over the primes up to a million, and it is an exact identity (Euler products). A random formula matches 11 digits about 1 time in 100 billion.',
+  proven:true,odds:'1 in 100 billion+'},
+ {t:'Eleven elevens squared make butterfly wings',d:'True, but it happens in every base: in base b the wings appear at b ones. It comes from writing in base ten, not from 11 being prime.',
+  p:()=>1}
+];
+const fmt=p=>p>=0.5?'about every time':p>=0.01?`about 1 in ${Math.round(1/p)}`:`about 1 in ${Math.round(1/p).toLocaleString()}`;
+function row(c){
+  const p=c.proven?1e-13:c.p(),w=Math.min(100,Math.max(2,-Math.log10(p)/12*100));
+  const col=c.proven?'var(--hot)':p<0.01?'var(--ink)':'var(--mute)';
+  const v=c.proven?'Proven: true for every prime, not a coincidence at all':p<0.01?'Rare enough for a second look':'Chance does this easily';
+  return `<div class="case"><div><h3>${c.t}</h3><p>${c.d}</p></div><div><div class="track"><div class="fill" style="width:${w}%;background:${col}"></div></div><div class="odds">${c.proven?c.odds:fmt(p)}</div><div class="verdict">${v}</div></div></div>`;
+}
+document.getElementById('cases').innerHTML=C.map(row).join('');
+const $=i=>document.getElementById(i);
+$('f').addEventListener('submit',e=>{e.preventDefault();
+  const o=parseFloat($('obs').value),T=$('tg').value.split(',').map(Number).filter(x=>isFinite(x)),lo=parseFloat($('lo').value),hi=parseFloat($('hi').value);
+  const out=$('mine');
+  if(!isFinite(o)||!T.length||!(hi>lo)){out.textContent='Fill in a number, at least one target, and a range where the high end is above the low end.';return}
+  const tol=near(o,T),p=mc(()=>lo+(hi-lo)*R(),x=>near(x,T)<=tol);
+  const c={t:`Your number ${o} is ${tol.toPrecision(3)} from the nearest target`,d:`Scored against ${T.length} target${T.length>1?'s':''} over the range ${lo} to ${hi}.`,p:()=>p};
+  out.innerHTML=row(c);
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
