@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Three gears: primes, balance and zeros</title>
-<meta name="claude:search" content="A 3D model of three gears grinding: a gold gear whose teeth are the prime powers, a white middle gear whose teeth are Gram points from zeta's balance factor, and a blue gear whose teeth are the zeros of the Riemann zeta function. A meshing face shows 200 zeros as spinning arms whose sum swings at each prime power. Buttons cube the primes or cube the zeros to see what still meshes.">
+<meta name="claude:search" content="A 3D model of three gears grinding: a gold gear whose teeth are the prime powers, a white middle gear whose teeth are Gram points from zeta's balance factor, and a blue gear whose teeth are the zeros of the Riemann zeta function. A meshing face shows 200 zeros as spinning arms whose sum swings at each prime power. Buttons cube the primes or cube the zeros to see what still meshes, and a sound button plays each prime as a note of the scale, like a music box.">
 <style>
 :root{color-scheme:dark;--bg:#0b0d16;--ink:#eef0ff;--mute:#9aa0c0;--gold:#ffb347;--blue:#6fd3ff}
 *{box-sizing:border-box;min-width:0}
@@ -32,6 +32,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 <canvas id="view" aria-label="Three gears turning against each other"></canvas>
 <div class="bar">
   <button id="play" aria-pressed="true">Pause</button>
+  <button id="snd" aria-pressed="false">Sound on</button>
   <button data-m="0" aria-pressed="true">As they are</button>
   <button data-m="1" aria-pressed="false">Cube the primes</button>
   <button data-m="2" aria-pressed="false">Cube the zeros</button>
@@ -39,6 +40,7 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 <p id="read"></p>
 <canvas id="strip" aria-label="The zeros' push as the climb rises, with prime powers marked"></canvas>
 <p class="lede">The strip shows the zeros' total push as the climb rises (u = log x), with gold ticks at the prime powers. Cubing the primes still meshes: their teeth sit three times higher and the zero gear simply turns at a third of the speed. Cubing the zeros breaks the mesh: their speeds no longer match any prime, and the push turns to noise.</p>
+<p class="lede">Sound on turns the gears into a music box. Each prime plays a note of the seven-note scale in turn (2 is C, 3 is D, 5 is E, 7 is F, 11 is G, 13 is A, 17 is B, then 19 starts again an octave up), and its square or cube plays the same note higher and softer. A note sounds only when the zeros really push, so with the zeros cubed the music box falls silent. Idea: Jason Viera Sr.</p>
 <p class="lede">The middle gear keeps time. Between the first 200 Gram points, 193 of the 199 gaps hold exactly one zero, 3 hold none and 3 hold two (Gram&rsquo;s law and its rare exceptions). The balance gear and the zero gear nearly mesh tooth for tooth, which is what the Riemann hypothesis looks like from the side. The three gears picture Riemann&rsquo;s explicit formula: primes, gamma factor and zeros. They are not a new mechanism. Jason Viera Sr. &amp; Claude, 24 December 2026, part of the JJS-SHAPE project, with a nod to Brent.</p>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -46,12 +48,20 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 {
 const G=[14.1372,21.0274,25.0258,30.4300,32.9305,37.5873,40.9193,43.3257,48.0078,49.7712,52.9702,56.4511,59.3457,60.8312,65.1142,67.0777,69.5478,72.0664,75.7051,77.1447,79.3371,82.9111,84.7345,87.4267,88.8079,92.4926,94.6508,95.8705,98.8324,101.3160,103.7264,105.4466,107.1682,111.0311,111.8728,114.3212,116.2260,118.7913,121.3695,122.9475,124.2565,127.5167,129.5788,131.0874,133.4982,134.7561,138.1166,139.7352,141.1246,143.1113,146.0015,147.4223,150.0538,150.9253,153.0244,156.1143,157.5948,158.8516,161.1886,163.0307,165.5373,167.1839,169.0956,169.9111,173.4121,174.7535,176.4420,178.3769,179.9169,182.2069,184.8749,185.5983,187.2291,189.4161,192.0266,193.0798,195.2652,196.8768,198.0150,201.2651,202.4931,204.1903,205.3942,207.9066,209.5762,211.6913,213.3474,214.5475,216.1694,219.0676,220.7154,221.4300,224.0080,224.9822,227.4221,229.3369,231.2508,231.9868,233.6934,236.5244,237.7695,239.5559,241.0487,242.8237,244.0706,247.1375,248.1013,249.5742,251.0146,253.0702,255.3060,256.3810,258.6102,259.8747,260.8049,263.5739,265.5578,266.6150,267.9220,269.9704,271.4941,273.4595,275.5878,276.4517,278.2511,279.2290,282.4655,283.2106,284.8363,286.6671,287.9123,289.5796,291.8465,293.5581,294.9660,295.5728,297.9793,299.8404,301.6491,302.6971,304.8636,305.7299,307.2189,310.1101,311.1644,312.4283,313.9851,315.4757,317.7349,318.8530,321.1604,322.1441,323.4673,324.8627,327.4441,329.0326,329.9538,331.4742,333.6459,334.2109,336.8420,338.3397,339.8585,341.0419,342.0551,344.6616,346.3480,347.2725,349.3164,350.4083,351.8787,353.4889,356.0175,357.1514,357.9526,359.7438,361.2893,363.3314,364.7359,366.2129,367.9933,368.9688,370.0507,373.0622,373.8645,375.8266,376.3235,378.4369,379.8728,381.4846,383.4433,384.9565,385.8609,387.2231,388.8461,391.4561,392.2451,393.4277,395.5831,396.3815],GR=[9.6669,17.8456,23.1703,27.6702,31.7180,35.4672,38.9992,42.3636,45.5930,48.7108,51.7338,54.6752,57.5452,60.3518,63.1019,65.8009,68.4535,71.0638,73.6351,76.1705,78.6724,81.1432,83.5850,85.9994,88.3883,90.7530,93.0948,95.4149,97.7145,99.9945,102.2559,104.4995,106.7261,108.9364,111.1311,113.3108,115.4762,117.6276,119.7657,121.8909,124.0037,126.1045,128.1937,130.2717,132.3388,134.3953,136.4416,138.4780,140.5048,142.5222,144.5305,146.5299,148.5207,150.5031,152.4773,154.4435,156.4020,158.3528,160.2962,162.2324,164.1615,166.0836,167.9990,169.9078,171.8101,173.7061,175.5958,177.4794,179.3571,181.2289,183.0950,184.9555,186.8105,188.6600,190.5043,192.3433,194.1772,196.0060,197.8299,199.6490,201.4632,203.2728,205.0777,206.8781,208.6741,210.4656,212.2528,214.0357,215.8144,217.5890,219.3595,221.1260,222.8886,224.6472,226.4020,228.1531,229.9004,231.6440,233.3840,235.1203,236.8532,238.5826,240.3085,242.0311,243.7503,245.4661,247.1788,248.8882,250.5944,252.2974,253.9974,255.6943,257.3881,259.0790,260.7669,262.4518,264.1339,265.8131,267.4895,269.1631,270.8339,272.5020,274.1674,275.8301,277.4901,279.1476,280.8024,282.4547,284.1045,285.7517,287.3965,289.0388,290.6787,292.3161,293.9512,295.5839,297.2143,298.8423,300.4681,302.0916,303.7128,305.3319,306.9487,308.5633,310.1757,311.7861,313.3942,315.0003,316.6043,318.2062,319.8061,321.4039,322.9997,324.5935,326.1853,327.7752,329.3631,330.9491,332.5332,334.1154,335.6957,337.2741,338.8506,340.4254,341.9983,343.5694,345.1387,346.7062,348.2720,349.8360,351.3983,352.9588,354.5177,356.0748,357.6303,359.1841,360.7362,362.2867,363.8355,365.3827,366.9283,368.4724,370.0148,371.5556,373.0949,374.6326,376.1688,377.7035,379.2366,380.7682,382.2984,383.8270,385.3542,386.8799,388.4041,389.9269,391.4482,392.9681,394.4866,396.0037];
 const $=i=>document.getElementById(i);
+const PRIMES=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97,101,103,107,109];
 const PP=[];for(let n=2;n<=110;n++){let p=0;for(let d=2;d<=n;d++)if(n%d===0){p=d;break}let m=n;while(m%p===0)m/=p;if(m===1)PP.push([n,p])}
 let mode=0,u=0.3,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const U1=()=>mode===1?3*Math.log(110):Math.log(110);
 const speed=g=>mode===0?g:mode===1?g/3:g*g*g/(G[0]*G[0]);
 const teeth=()=>PP.map(([n,p])=>[mode===1?3*Math.log(n):Math.log(n),Math.log(p),mode===1?n+'³':String(n)]);
 function push(x){let s=0;for(const g of G)s+=Math.cos(speed(g)*x);return s}
+
+let AC=null,last=null;const DEG=[0,2,4,5,7,9,11],NAMES=['C','D','E','F','G','A','B'];
+function noteOf(n,p){const i=PRIMES.indexOf(p),k=Math.round(Math.log(n)/Math.log(p));return{semi:DEG[i%7]+12*Math.floor(i/7)+12*(k-1),name:NAMES[i%7],vol:1/k}}
+function play(semi,vol){if(!AC)return;const o=AC.createOscillator(),g=AC.createGain(),t0=AC.currentTime,f=196*Math.pow(2,semi/12);
+ o.type='triangle';o.frequency.value=Math.min(f,4200);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.25*vol,t0+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t0+0.9);
+ o.connect(g).connect(AC.destination);o.start(t0);o.stop(t0+1)}
+$('snd').onclick=()=>{try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)()}else if(AC.state==='running'){AC.suspend();$('snd').textContent='Sound on';$('snd').setAttribute('aria-pressed','false');return}AC.resume();$('snd').textContent='Sound off';$('snd').setAttribute('aria-pressed','true')}catch(e){$('snd').textContent='No sound here'}};
 const cv=$('view'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setClearColor(0x0b0d16);R.setPixelRatio(Math.min(devicePixelRatio,2));
 const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,0.1,300);cam.position.set(0,5,40);
 sc.add(new THREE.AmbientLight(0xffffff,.55));const L=new THREE.PointLight(0xffffff,1.1);L.position.set(10,20,25);sc.add(L);
@@ -98,7 +108,10 @@ function frame(){
  sumL.geometry.setFromPoints([new THREE.Vector3(),new THREE.Vector3(sx*0.12,sy*0.12,0)]);
  goldTeeth.forEach(m=>m.material=Math.abs(m.userData.v-u)<0.012?hot:goldM);
  const tt=teeth().find(([v])=>Math.abs(v-u)<0.012);
- $('read').innerHTML='Climb u = '+u.toFixed(3)+(mode===1?' (x = '+Math.exp(u/3).toFixed(1)+', cubed)':' (x = '+Math.exp(u).toFixed(1)+')')+'. Push of the 200 zeros: '+s.toFixed(1)+(tt?'. <b>Groove: '+tt[2]+'</b>':'');
+ let played='';
+ if(tt&&s<-8&&last!==tt[2]){const n=parseInt(tt[2]),p=PP.find(q=>q[0]===n)[1],nt=noteOf(n,p);if(playing)play(nt.semi,nt.vol);played=nt.name;last=tt[2]}
+ if(!tt)last=null;
+ $('read').innerHTML='Climb u = '+u.toFixed(3)+(mode===1?' (x = '+Math.exp(u/3).toFixed(1)+', cubed)':' (x = '+Math.exp(u).toFixed(1)+')')+'. Push of the 200 zeros: '+s.toFixed(1)+(tt?'. <b>Groove: '+tt[2]+(s<-8?' ♪ '+noteOf(parseInt(tt[2]),PP.find(q=>q[0]===parseInt(tt[2]))[1]).name:'')+'</b>':'');
  cam.lookAt(0,0,0);R.render(sc,cam);if(playing&&(k++)%4===0)drawStrip();requestAnimationFrame(frame)}
 reset();frame();
 }
