@@ -1,0 +1,44 @@
+{
+ "100": {
+  "zeros": 29,
+  "first_ok": 2,
+  "stays_ok_from": 2,
+  "prime_at": 3
+ },
+ "300": {
+  "zeros": 37,
+  "first_ok": 3,
+  "stays_ok_from": 3,
+  "prime_at": 5
+ },
+ "1000": {
+  "zeros": 47,
+  "first_ok": 5,
+  "stays_ok_from": 5,
+  "prime_at": 11
+ },
+ "3000": {
+  "zeros": 58,
+  "first_ok": 7,
+  "stays_ok_from": 2061,
+  "prime_at": 17977
+ },
+ "6000": {
+  "zeros": 63,
+  "first_ok": 9,
+  "stays_ok_from": 9,
+  "prime_at": 23
+ },
+ "10000": {
+  "zeros": 68,
+  "first_ok": 11,
+  "stays_ok_from": 11,
+  "prime_at": 31
+ },
+ "15000": {
+  "zeros": 71,
+  "first_ok": 11,
+  "stays_ok_from": 54,
+  "prime_at": 251
+ }
+}
