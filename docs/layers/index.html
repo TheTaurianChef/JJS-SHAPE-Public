@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The three staircases in 3D</title>
+<meta name="claude:search" content="A rotatable 3D picture of the three layers of Riemann's prime staircase up to 1,000: the primes, the prime squares and the prime cubes, each a solid staircase with its smooth shadow curve, standing one behind the other. A button stretches the two small layers so they can be seen. Like a city skyline of prime counts.">
+<style>
+:root{color-scheme:dark;--bg:#0b0d16;--ink:#eef0ff;--mute:#9aa0c0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 10px;max-width:70ch}
+#view{width:100%;height:min(62vh,580px);display:block;border-radius:14px;touch-action:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ffffff33;background:#161a2c;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid #6fd3ff;outline-offset:2px}
+.key{display:flex;flex-wrap:wrap;gap:14px;color:var(--mute);font-size:15px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+</style>
+<main>
+<h1>Riemann&rsquo;s staircase has three layers you can see</h1>
+<p class="lede">Up to 1,000, the staircase Riemann counted is built in layers. Gold: one step for every prime. Green: half a step for every prime square (4, 9, 25 … 961). Pink: a third of a step for every prime cube (8, 27, 125, 343). Each layer has its own smooth shadow, the glowing curve over it. Drag to turn the picture.</p>
+<canvas id="view" aria-label="Three staircases standing one behind the other"></canvas>
+<div class="bar">
+  <button id="spin" aria-pressed="true">Pause</button>
+  <button id="stretch" aria-pressed="false">Stretch the small layers ×10</button>
+</div>
+<div class="key"><span><i style="background:#ffb347"></i>primes: 168 steps</span><span><i style="background:#9fe6a0"></i>prime squares: 11 half steps</span><span><i style="background:#ff8fb1"></i>prime cubes: 4 third steps</span><span><i style="background:#ffffff"></i>shadow curves</span></div>
+<p class="lede" style="margin-top:12px">Against the plain shadow li(x), the primes miss by about 7 on average. Taking away the squares&rsquo; shadow brings the miss down to 2.0, and taking away the cubes&rsquo; shadow brings it to 0.65. What is left is the music of the zeros. Jason Viera Sr. &amp; Claude, 24 December 2026, part of the JJS-SHAPE project.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),N=1000;
+const sieve=new Uint8Array(N+1).fill(1);sieve[0]=sieve[1]=0;for(let i=2;i*i<=N;i++)if(sieve[i])for(let j=i*i;j<=N;j+=i)sieve[j]=0;
+const P=[];for(let i=2;i<=N;i++)if(sieve[i])P.push(i);
+function li(x){const L=Math.log(x);let s=0.5772156649+Math.log(Math.abs(L)),t=1;for(let k=1;k<60;k++){t*=L/k;s+=t/k}return s}
+const layers=[
+ {k:1,col:0xffb347,z:-3,jumps:P},
+ {k:2,col:0x9fe6a0,z:0,jumps:P.map(p=>p*p).filter(v=>v<=N)},
+ {k:3,col:0xff8fb1,z:3,jumps:P.map(p=>p**3).filter(v=>v<=N)}];
+const cv=$('view'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setClearColor(0x0b0d16);R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,0.1,400);cam.position.set(-6,22,60);
+sc.add(new THREE.AmbientLight(0xffffff,.55));const Lt=new THREE.DirectionalLight(0xffffff,.8);Lt.position.set(-10,30,20);sc.add(Lt);
+const world=new THREE.Group();sc.add(world);
+const SX=40/N,SY=0.14,X=x=>x*SX-20;
+let stretch=1,groups=[];
+function build(){groups.forEach(g=>world.remove(g));groups=[];
+ layers.forEach((Ly,i)=>{const g=new THREE.Group(),f=i?stretch:1,h=1/Ly.k;let c=0,prev=2;
+  const mat=new THREE.MeshStandardMaterial({color:Ly.col,roughness:.5,transparent:true,opacity:.85});
+  const pts=[...Ly.jumps,N+1];
+  pts.forEach(j=>{if(c>0&&j>prev){const w=(j-prev)*SX,hh=c*h*SY*f,m=new THREE.Mesh(new THREE.BoxGeometry(w,hh,1.4),mat);m.position.set(X(prev)+w/2,hh/2,Ly.z);g.add(m)}c++;prev=Math.max(prev,j)});
+  const curve=[];for(let x=2;x<=N;x+=4){const v=li(Math.pow(x,1/Ly.k))/Ly.k;curve.push(new THREE.Vector3(X(x),Math.max(v,0)*SY*f,Ly.z))}
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(curve),300,0.08,6),new THREE.MeshBasicMaterial({color:0xffffff})));
+  world.add(g);groups.push(g)});
+ const ax=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-20,0,-4.5),new THREE.Vector3(20,0,-4.5),new THREE.Vector3(-20,0,-4.5),new THREE.Vector3(-20,0,4.5)]),new THREE.LineBasicMaterial({color:0x445066}));world.add(ax);groups.push(ax)}
+let spin=!matchMedia('(prefers-reduced-motion: reduce)').matches,ry=0,rx=0,drag=null;
+$('spin').textContent=spin?'Pause':'Play';$('spin').setAttribute('aria-pressed',spin);
+$('spin').onclick=()=>{spin=!spin;$('spin').textContent=spin?'Pause':'Play';$('spin').setAttribute('aria-pressed',spin)};
+$('stretch').onclick=()=>{stretch=stretch===1?10:1;$('stretch').setAttribute('aria-pressed',stretch>1);build()};
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-drag[0])*0.006;rx+=(e.clientY-drag[1])*0.004;rx=Math.max(-0.6,Math.min(0.6,rx));drag=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',()=>drag=null);
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<600?88:60;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(cv);
+function frame(){if(spin&&!drag)ry=Math.sin(performance.now()/6000)*0.6;world.rotation.y=ry;world.rotation.x=rx;cam.lookAt(0,10,0);R.render(sc,cam);requestAnimationFrame(frame)}
+build();size();frame();
+}
+</script>
+</body>
+</html>
