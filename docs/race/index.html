@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The chain and the light</title>
+<meta name="claude:search" content="A 3D model of a turning cylinder with a chain coiling up it, one glittering link per prime power, and a laser racing up the middle, bouncing off the links. The light only reaches as high as the zeros you give it: slide the number of zeros up and more links light up, but the chain always climbs further. A picture of why a proof of the Riemann hypothesis needs every zero at once.">
+<style>
+:root{color-scheme:dark;--bg:#0b0d16;--ink:#eef0ff;--mute:#9aa0c0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 10px;max-width:70ch}
+#view{width:100%;height:min(64vh,600px);display:block;border-radius:14px;touch-action:none}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
+button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #ffffff33;background:#161a2c;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid #6fd3ff;outline-offset:2px}
+#read{font-size:18px}
+#read b{color:#ffb347}
+</style>
+<main>
+<h1>The light only climbs as far as the zeros you give it</h1>
+<p class="lede">A cylinder turns and climbs while a chain coils up around it, one glittering link for every prime and prime power, placed by its logarithm. Up the middle races a laser: the zeros, summed. Where the light can tell one link from the next, the link shines. Give the light more zeros and it climbs higher, but the chain never ends.</p>
+<canvas id="view" aria-label="A chain coiling up a cylinder with a laser racing up the middle"></canvas>
+<div class="bar" id="ts"><span style="color:var(--mute);margin-right:6px">Zeros up to height</span></div>
+<p id="read"></p>
+<p class="lede">Measured, not drawn by hand: with zeros up to height T, every prime power is heard as its own click up to about T/20 (7 at T = 100, 31 at 500, 61 at 1,000, 127 at 2,500, 251 at 5,000). Double the zeros, double the reach. Links above that line blur together. That gap is the picture of what a proof needs: not more zeros, but a statement about all of them at once, so the light reaches the top of a chain that has no top. Jason Viera Sr. &amp; Claude, 24 December 2026, part of the JJS-SHAPE project.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const D={"50": {"clean": 7, "zeros": 10, "heard": [2, 3, 4, 5, 7, 11, 13, 17, 23, 29, 31, 41, 43, 71, 73, 101, 103, 107, 163, 167, 169, 173, 263, 269, 271, 277, 281, 283]}, "100": {"clean": 7, "zeros": 29, "heard": [2, 3, 4, 5, 7, 9, 11, 13, 17, 19, 23, 31, 37, 47, 53, 59, 61, 71, 73, 81, 103, 127, 128, 167, 169, 193, 197, 227, 229, 233, 277, 281]}, "250": {"clean": 13, "zeros": 108, "heard": [2, 3, 4, 5, 7, 8, 9, 11, 13, 17, 19, 23, 25, 27, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 79, 83, 89, 97, 113, 127, 137, 139, 149, 151, 157, 167, 179, 181, 191, 193, 211, 227, 229, 239, 241, 281, 283]}, "500": {"clean": 31, "zeros": 269, "heard": [2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 37, 41, 43, 47, 49, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 121, 127, 131, 137, 149, 157, 163, 167, 173, 211, 223, 233, 251, 256, 257, 263, 269, 271, 283, 293]}, "1000": {"clean": 61, "zeros": 649, "heard": [2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32, 37, 41, 43, 47, 49, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 121, 125, 127, 131, 137, 139, 149, 151, 157, 163, 167, 169, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 277, 281, 289, 293]}, "2500": {"clean": 127, "zeros": 1985, "heard": [2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32, 37, 41, 43, 47, 49, 53, 59, 61, 64, 67, 71, 73, 79, 81, 83, 89, 97, 101, 103, 107, 109, 113, 121, 125, 127, 131, 137, 139, 149, 151, 157, 163, 167, 169, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 271, 277, 281, 283, 289, 293]}, "5000": {"clean": 251, "zeros": 4520, "heard": [2, 3, 4, 5, 7, 8, 9, 11, 13, 16, 17, 19, 23, 25, 27, 29, 31, 32, 37, 41, 43, 47, 49, 53, 59, 61, 64, 67, 71, 73, 79, 81, 83, 89, 97, 101, 103, 107, 109, 113, 121, 125, 127, 128, 131, 137, 139, 149, 151, 157, 163, 167, 169, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 243, 251, 257, 263, 269, 271, 277, 281, 283, 289, 293]}};
+const $=i=>document.getElementById(i),Ts=Object.keys(D).map(Number).sort((a,b)=>a-b);
+const PP=[];for(let n=2;n<=300;n++){let p=0;for(let d=2;d<=n;d++)if(n%d===0){p=d;break}let m=n;while(m%p===0)m/=p;if(m===1)PP.push([n,p])}
+let T=1000;
+$('ts').insertAdjacentHTML('beforeend',Ts.map(t=>`<button data-t="${t}" aria-pressed="${t===T}">${t.toLocaleString()}</button>`).join(''));
+const cv=$('view'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setClearColor(0x0b0d16);R.setPixelRatio(Math.min(devicePixelRatio,2));
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,0.1,300);cam.position.set(0,6,30);
+sc.add(new THREE.AmbientLight(0xffffff,.45));const Lt=new THREE.PointLight(0xffffff,1);Lt.position.set(8,14,18);sc.add(Lt);
+const H=20,U1=Math.log(300),Y=n=>Math.log(n)/U1*H-H/2,RAD=3.2;
+const cup=new THREE.Group();sc.add(cup);
+cup.add(new THREE.Mesh(new THREE.CylinderGeometry(RAD-0.15,RAD-0.15,H+1,48,1,true),new THREE.MeshStandardMaterial({color:0x1b2035,transparent:true,opacity:.35,side:THREE.DoubleSide})));
+const links=[],dim=new THREE.MeshStandardMaterial({color:0x4a4f66,roughness:.6}),lit=new THREE.MeshStandardMaterial({color:0xffd27a,emissive:0xff9a2a,emissiveIntensity:.8,metalness:.6,roughness:.25});
+PP.forEach(([n,p],i)=>{const a=i*0.62,k=Math.round(Math.log(n)/Math.log(p)),m=new THREE.Mesh(new THREE.TorusGeometry(k>1?0.22:0.32,0.07,8,16),dim);
+ m.position.set(RAD*Math.cos(a),Y(n),RAD*Math.sin(a));m.rotation.set(Math.PI/2,0,a);m.userData.n=n;cup.add(m);links.push(m)});
+const chain=[];PP.forEach(([n],i)=>{const a=i*0.62;chain.push(new THREE.Vector3(RAD*Math.cos(a),Y(n),RAD*Math.sin(a)))});
+cup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(chain),new THREE.LineBasicMaterial({color:0x6b7090,transparent:true,opacity:.5})));
+const beamMat=new THREE.LineBasicMaterial({color:0x6fd3ff}),beam=new THREE.Line(new THREE.BufferGeometry(),beamMat);sc.add(beam);
+const topRing=new THREE.Mesh(new THREE.TorusGeometry(RAD+0.6,0.05,6,64),new THREE.MeshBasicMaterial({color:0x6fd3ff}));topRing.rotation.x=Math.PI/2;sc.add(topRing);
+let heard=new Set(),clean=7,ph=0;
+function setT(t){T=t;heard=new Set(D[t].heard);clean=D[t].clean;document.querySelectorAll('#ts button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===t));
+ links.forEach(m=>m.material=(m.userData.n<=clean)?lit:dim);
+ $('read').innerHTML=`${D[t].zeros.toLocaleString()} zeros. The light reaches every link up to <b>${clean}</b>; the chain keeps going past 300 and on forever.`}
+$('ts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setT(+b.dataset.t)});
+let spin=!matchMedia('(prefers-reduced-motion: reduce)').matches,ry=0,drag=null;
+cv.addEventListener('pointerdown',e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)});cv.addEventListener('pointermove',e=>{if(drag!==null){ry+=(e.clientX-drag)*0.006;drag=e.clientX}});cv.addEventListener('pointerup',()=>drag=null);
+function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<600?44:30;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(cv);
+function frame(){if(spin)ph+=0.01;cup.rotation.y=ph*0.5+ry;
+ const top=Y(Math.max(clean,2)),pts=[];let y=-H/2;for(let i=0;y<top;i++){const a=i*2.1+ph*3;pts.push(new THREE.Vector3((RAD-0.4)*Math.cos(a),y,(RAD-0.4)*Math.sin(a)));y+=0.35}
+ beam.geometry.setFromPoints(pts);topRing.position.y=top;
+ cam.lookAt(0,0,0);R.render(sc,cam);requestAnimationFrame(frame)}
+setT(1000);size();frame();
+}
+</script>
+</body>
+</html>
