@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RH traced through the shape of zeta</title>
+<meta name="claude:search" content="An animated trace of the Riemann zeta function's path in the complex plane as you climb a vertical line. Pick a line from 0.30 to 0.80: only the critical line at one half sends the path through the centre, once for each zero. A counter tallies the passes through the centre. Like a spirograph of the zeta function.">
+<style>
+:root{color-scheme:dark;--bg:#0b0d16;--ink:#eef0ff;--mute:#9aa0c0;--hot:#ffb347;--cool:#6fd3ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 12px;max-width:70ch}
+#plot{width:100%;height:min(64vh,600px);display:block;background:#0f1220;border-radius:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.lines{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 15px system-ui,sans-serif;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid #ffffff33;background:#161a2c;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:8px 0}
+.nums div{background:#161a2c;border-radius:12px;padding:10px 12px}
+.nums b{display:block;font-size:26px;line-height:1.1}
+.nums span{color:var(--mute);font-size:14px}
+.hits{color:var(--mute);font-size:15px;min-height:1.5em}
+</style>
+<main>
+<h1>Only the line at one half runs through the centre</h1>
+<p class="lede">As you climb up a vertical line in the plane, zeta's value draws a path. Every time that path passes through the centre point, zeta is zero there. Pick a line: on the critical line at ½ the path keeps threading the centre, and on every other line it loops around and misses.</p>
+<canvas id="plot" aria-label="The path of zeta as height climbs from 0 to 60"></canvas>
+<div class="bar">
+  <button id="play" aria-pressed="true">Pause</button>
+  <button id="restart">Start again</button>
+</div>
+<div class="lines" id="lines" role="group" aria-label="Which vertical line"></div>
+<div class="nums">
+  <div><b id="tv">0</b><span>height climbed</span></div>
+  <div><b id="hv">0</b><span>passes through the centre</span></div>
+  <div><b id="dv">–</b><span>closest the path has come to the centre (checked with mpmath)</span></div>
+</div>
+<p class="hits" id="hl"></p>
+<p class="lede">Up to height 60 there are 13 zeros, all on the line at ½. The Riemann hypothesis says this holds at every height: no other line's path ever touches the centre. Checked by computer for trillions of zeros, not yet proven. Values computed with mpmath. Jason Viera Sr. &amp; Claude, 24 December 2026, part of the JJS-SHAPE project.</p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('plot');
+let D=null,sig='0.5',k=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,hits=[];
+$('play').textContent=playing?'Pause':'Play';$('play').setAttribute('aria-pressed',playing);
+function fit(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);return[g,r.width,r.height]}
+function draw(){
+  if(!D)return;const[g,w,h]=fit(),z=D.z[sig],sc=Math.min(w,h)/7.5,X=x=>w/2+(x-1)*sc,Y=y=>h/2-y*sc;
+  g.clearRect(0,0,w,h);g.strokeStyle='#ffffff22';g.beginPath();g.moveTo(0,Y(0));g.lineTo(w,Y(0));g.moveTo(X(0),0);g.lineTo(X(0),h);g.stroke();
+  g.lineWidth=1.6;g.strokeStyle=sig==='0.5'?'#ffb347':'#6fd3ff';g.beginPath();
+  for(let i=0;i<=k;i++){const x=z[2*i],y=z[2*i+1];i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))}g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.arc(X(0),Y(0),5,0,7);g.fill();g.font='13px system-ui';g.fillStyle='#9aa0c0';g.fillText('centre (zeta = 0)',X(0)+8,Y(0)-8);
+  const x=z[2*k],y=z[2*k+1];g.fillStyle='#fff';g.beginPath();g.arc(X(x),Y(y),4,0,7);g.fill();
+  hits.forEach(([hx,hy])=>{g.strokeStyle='#ffb347';g.beginPath();g.arc(X(hx),Y(hy),9,0,7);g.stroke()});
+}
+function scan(){ // true passes: approaches refined with mpmath to |zeta| < 1e-6
+  const z=D.z[sig],M=D.min[sig].filter(o=>o[2]<=k);hits=M.filter(o=>o[1]<1e-6).map(o=>[z[2*o[2]],z[2*o[2]+1],o[0]]);
+  let best=Math.min(...M.map(o=>o[1]),...Array.from({length:k+1},(_,i)=>Math.hypot(z[2*i],z[2*i+1])));
+  $('tv').textContent=D.t[k].toFixed(1);$('hv').textContent=hits.length;$('dv').textContent=best<1e-6?'0 (a zero)':best.toFixed(3);
+  $('hl').textContent=hits.length?'Zeros found at heights '+hits.map(h=>h[2].toFixed(2)).join(', '):'No pass through the centre yet.';
+}
+function step(){if(D&&playing&&k<D.t.length-1){k=Math.min(D.t.length-1,k+3);scan();draw()}requestAnimationFrame(step)}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play';$('play').setAttribute('aria-pressed',playing)};
+$('restart').onclick=()=>{k=0;scan();draw()};
+const ro=new ResizeObserver(draw);ro.observe(cv);
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;
+  $('lines').innerHTML=D.sigma.map(s=>`<button data-s="${s}" aria-pressed="${String(s)===sig}">${s===0.5?'½ (critical)':s.toFixed(2)}</button>`).join('');
+  $('lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sig=b.dataset.s;document.querySelectorAll('#lines button').forEach(x=>x.setAttribute('aria-pressed',x===b));k=0;scan();draw()});
+  scan();draw();step()});
+}
+</script>
+</body>
+</html>
