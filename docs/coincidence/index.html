@@ -34,7 +34,7 @@ p{max-width:70ch}
 .verdict{font-size:14px;color:var(--mute)}
 .scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
 </style>
-<h1>Two of our eight coincidences beat chance, and both are theorems</h1>
+<h1>Two of our eleven coincidences beat chance, and both are theorems</h1>
 <p class="lede">Every near-miss from a day of exploring, scored the fair way. Each bar shows how rarely random numbers land as close, counting every target you would also have noticed. The longer the bar, the harder it is to explain as luck.</p>
 <div class="key"><span><i style="background:var(--hot)"></i>Proven: true for every case, not just likely</span><span><i style="background:var(--ink)"></i>Rare enough for a second look</span><span><i style="background:var(--mute)"></i>Chance does this easily</span></div>
 <div class="scale"><span>happens every time</span><span>1 in a million</span><span>1 in a trillion+</span></div>
@@ -58,7 +58,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-of
   <button>Score it</button>
 </form>
 <div id="mine"></div>
-<p class="lede" style="margin-top:28px">Jason Viera Sr. &amp; Claude, 24 December 2026. Part of the JJS-SHAPE project. Chances for the first five are worked out by simulation each time the page loads, so they wobble slightly.</p>
+<p class="lede" style="margin-top:28px">Jason Viera Sr. &amp; Claude, 24 December 2026. Thorium cases added the same morning. Part of the JJS-SHAPE project. Chances for the first five are worked out by simulation each time the page loads, so they wobble slightly.</p>
 </main>
 <script>
 {
@@ -81,6 +81,12 @@ const C=[
   proven:true,odds:'beyond counting'},
  {t:'Multiplying (p³ + 1)/p³ over all primes gives 945 ζ(3)/π⁶',d:'Matched to 11 digits over the primes up to a million, and it is an exact identity (Euler products). A random formula matches 11 digits about 1 time in 100 billion.',
   proven:true,odds:'1 in 100 billion+'},
+ {t:'Thorium has 142 neutrons, and 1/7 = 0.142857…',d:'A neutron count from 100 to 199 matching the first three digits of 1/n for some n up to 20 (111, 125, 142 or 166 all count).',
+  p:()=>0.04},
+ {t:'Thorium&rsquo;s 232 and 142 both have digit sum 7 (and 90 gives 9: 7, 8, 9 with the 8 missing)',d:'Two numbers sharing a digit root happens about one time in nine, and 7, 7, 9 is one of many patterns we would have liked.',
+  p:()=>0.111},
+ {t:'3³ + 1 = 28 and 5³ + 1 = 126 are both nuclear magic numbers',d:'Four values of p³ + 1 (p = 2, 3, 5, 7) landing on at least two magic numbers: 1 in 75 for this one formula, about 1 in 19 once we allow the p³ − 1 and p² ± 1 families we would also have liked. As a quantum check, the shell model gives magic numbers (n+1)(n²+2n+6)/3; it equals p³ + 1 only at 28 and 126, with no other match up to shell 100,000. Two cubics crossing twice.',
+  p:()=>0.052},
  {t:'Eleven elevens squared make butterfly wings',d:'True, but it happens in every base: in base b the wings appear at b ones. It comes from writing in base ten, not from 11 being prime.',
   p:()=>1}
 ];
