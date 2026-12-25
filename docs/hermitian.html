@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Hermitian S curve</title>
+<style>
+:root{--bg:#0d1017;--fg:#e8e4da;--mut:#8e94a3;--acc:#e6b35a;--z:#7fb8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Georgia,serif;overflow:hidden}
+#c{position:fixed;inset:0}
+.panel{position:fixed;left:12px;right:12px;bottom:12px;background:rgba(13,16,23,.86);border:1px solid #2a3040;border-radius:12px;padding:10px 12px;max-width:640px;margin:auto}
+h1{position:fixed;top:10px;left:14px;margin:0;font-size:18px;font-weight:normal;letter-spacing:.02em}
+h1 small{display:block;color:var(--mut);font-size:12px;font-style:italic}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0}
+input[type=range]{flex:1;accent-color:var(--acc)}
+button{background:#1c2230;color:var(--fg);border:1px solid #39415a;border-radius:8px;padding:5px 10px;font:inherit;font-size:13px}
+button.on{border-color:var(--acc);color:var(--acc)}
+#read{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px}
+canvas#g{width:100%;height:70px;display:block;margin-top:4px}
+.k{color:var(--z)}
+</style></head><body>
+<canvas id="c"></canvas>
+<h1>The Hermitian S curve<small>Jason Viera Sr. &amp; Claude, 25 Dec 2026</small></h1>
+<div class="panel">
+<div class="row"><button id="play">Pause</button><span>turn t</span><input id="t" type="range" min="10" max="200" step="0.01" value="14"><span id="tv">14.00</span></div>
+<div class="row"><button id="flip" class="on">Flip every other piece</button><button id="wt">Weight 1/&radic;p</button><span>primes up to</span><input id="n" type="range" min="5" max="168" step="1" value="60" style="max-width:120px"><span id="nv"></span></div>
+<div id="read"></div>
+<canvas id="g"></canvas>
+<div id="read2" style="font-size:12px;color:var(--mut)">Gold line: distance from the start of the S to its end as the turn t grows. <span class="k">Blue ticks: zeta zeros.</span></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const Z=[14.1372, 21.0274, 25.0258, 30.43, 32.9305, 37.5873, 40.9193, 43.3257, 48.0078, 49.7712, 52.9702, 56.4511, 59.3457, 60.8312, 65.1142, 67.0777, 69.5478, 72.0664, 75.7051, 77.1447, 79.3371, 82.9111, 84.7345, 87.4267, 88.8079, 92.4926, 94.6508, 95.8705, 98.8324, 101.316, 103.7264, 105.4466, 107.1682, 111.0311, 111.8728, 114.3212, 116.226, 118.7913, 121.3695, 122.9475, 124.2565, 127.5167, 129.5788, 131.0874, 133.4982, 134.7561, 138.1166, 139.7352, 141.1246, 143.1113, 146.0015, 147.4223, 150.0538, 150.9253, 153.0244, 156.1143, 157.5948, 158.8516, 161.1886, 163.0307, 165.5373, 167.1839, 169.0956, 169.9111, 173.4121, 174.7535, 176.442, 178.3769, 179.9169, 182.2069, 184.8749, 185.5983, 187.2291, 189.4161, 192.0266, 193.0798, 195.2652, 196.8768, 198.015];
+const P=[];for(let n=2;P.length<168;n++){let q=true;for(const p of P){if(p*p>n)break;if(n%p==0){q=false;break}}if(q)P.push(n)}
+const W=P.map(p=>Math.log(p**3+1)/(4*Math.log(p)));   // (1/2)(1/12) log(p^3+1)/(theta/6), theta=log p
+let flip=true,weight=false,N=60,t=14,playing=true;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,500);
+function size(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}addEventListener('resize',size);size();
+S.add(new THREE.AmbientLight(0xffffff,.6));const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(5,10,7);S.add(dl);
+const grp=new THREE.Group();S.add(grp);
+const startM=new THREE.Mesh(new THREE.SphereGeometry(.18,16,12),new THREE.MeshStandardMaterial({color:0xe8e4da}));
+const endM=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),new THREE.MeshStandardMaterial({color:0xe6b35a,emissive:0x553300}));
+S.add(startM,endM);
+const link=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineDashedMaterial({color:0xe6b35a,dashSize:.2,gapSize:.15}));S.add(link);
+let tube=null;
+function amp(k){let a=W[k]*(weight?3/Math.sqrt(P[k]):1);return (flip&&k%2)?-a:a}
+function endAt(tt){let x=0,y=0;for(let k=0;k<N;k++){const a=2*amp(k),th=tt*Math.log(P[k]);x+=a*Math.cos(th);y+=a*Math.sin(th)}return Math.hypot(x,y)}
+function build(){
+  const pts=[];let x=0,y=0,z=0;const dz=8/N;
+  for(let k=0;k<N;k++){
+    const a=amp(k),th=t*Math.log(P[k]);const ux=Math.cos(th),uy=Math.sin(th);   // chord direction turns with log p
+    const r=Math.abs(a),s=Math.sign(a)||1,side=(k%2?-1:1);                           // flipped pieces run back; bulge alternates: the S
+    const cx=x+s*r*ux,cy=y+s*r*uy;
+    for(let j=0;j<=16;j++){const f=Math.PI*j/16;const along=-Math.cos(f),out=Math.sin(f)*side;
+      pts.push(new THREE.Vector3(cx+s*r*along*ux-r*out*uy, z+dz*j/16, cy+s*r*along*uy+r*out*ux));}
+    x+=2*s*r*ux;y+=2*s*r*uy;z+=dz;
+  }
+  if(tube){grp.remove(tube);tube.geometry.dispose()}
+  const curve=new THREE.CatmullRomCurve3(pts);
+  const g=new THREE.TubeGeometry(curve,Math.min(2000,pts.length*2),.06,6,false);
+  const col=[];const pos=g.attributes.position;for(let i=0;i<pos.count;i++){const h=(pos.getY(i)/8);const c=new THREE.Color().setHSL(.08+.5*h,.65,.58);col.push(c.r,c.g,c.b)}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  tube=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5}));grp.add(tube);
+  const off=new THREE.Vector3(-0,-4,0);grp.position.copy(off);
+  startM.position.set(0,-4,0);endM.position.set(x,4,y);
+  link.geometry.setFromPoints([new THREE.Vector3(0,-4,0),new THREE.Vector3(x,4,y)]);link.computeLineDistances();
+  const d=Math.hypot(x,y);let nz=Z.reduce((b,v)=>Math.abs(v-t)<Math.abs(b-t)?v:b,Z[0]);
+  document.getElementById('read').innerHTML=`Sum of the pieces: <b>${W.slice(0,N).reduce((a,b)=>a+b,0).toFixed(3)}</b> (each about 3/4) &nbsp;|&nbsp; start-to-end distance <b>${d.toFixed(2)}</b> &nbsp;|&nbsp; nearest zero ${nz.toFixed(2)}`;
+}
+const gc=document.getElementById('g'),gx=gc.getContext('2d');let gcache=null;
+function graph(){const w=gc.clientWidth*devicePixelRatio,h=gc.clientHeight*devicePixelRatio;if(gc.width!=w){gc.width=w;gc.height=h;gcache=null}
+  if(!gcache){const v=[];for(let i=0;i<w;i++)v.push(endAt(10+190*i/w));gcache=v}
+  const mx=Math.max(...gcache);gx.clearRect(0,0,w,h);gx.strokeStyle='#7fb8ff';gx.globalAlpha=.6;
+  for(const z of Z){const X=(z-10)/190*w;gx.beginPath();gx.moveTo(X,h);gx.lineTo(X,h*.78);gx.stroke()}
+  gx.globalAlpha=1;gx.strokeStyle='#e6b35a';gx.lineWidth=1.2*devicePixelRatio;gx.beginPath();
+  gcache.forEach((v,i)=>{const Y=h*.95-(v/mx)*h*.85;i?gx.lineTo(i,Y):gx.moveTo(i,Y)});gx.stroke();
+  const X=(t-10)/190*w;gx.strokeStyle='#e8e4da';gx.beginPath();gx.moveTo(X,0);gx.lineTo(X,h);gx.stroke()}
+const $=id=>document.getElementById(id);
+$('t').oninput=e=>{t=+e.target.value;$('tv').textContent=t.toFixed(2);build();graph()};
+$('n').oninput=e=>{N=+e.target.value;$('nv').textContent=P[N-1];gcache=null;build();graph()};
+$('flip').onclick=e=>{flip=!flip;e.target.classList.toggle('on',flip);gcache=null;build();graph()};
+$('wt').onclick=e=>{weight=!weight;e.target.classList.toggle('on',weight);gcache=null;build();graph()};
+$('play').onclick=e=>{playing=!playing;e.target.textContent=playing?'Pause':'Play'};
+$('nv').textContent=P[N-1];
+let ang=0,drag=null;const el=R.domElement;
+el.addEventListener('pointerdown',e=>drag=e.clientX);addEventListener('pointerup',()=>drag=null);
+addEventListener('pointermove',e=>{if(drag!==null){ang+=(e.clientX-drag)*.01;drag=e.clientX}});
+build();graph();let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(playing){t+=dt*1.2;if(t>200)t=10;$('t').value=t;$('tv').textContent=t.toFixed(2);build();graph()}
+  if(drag===null)ang+=dt*.15;
+  C.position.set(16*Math.sin(ang),5,16*Math.cos(ang));C.lookAt(0,0,0);R.render(S,C);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>
