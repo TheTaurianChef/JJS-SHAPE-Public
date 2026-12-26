@@ -58,7 +58,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--hot);outline-of
   <button>Score it</button>
 </form>
 <div id="mine"></div>
-<p class="lede" style="margin-top:28px">Jason Viera Sr. &amp; Claude, 24 December 2026. Thorium cases added the same morning. Part of the JJS-SHAPE project. Chances for the first five are worked out by simulation each time the page loads, so they wobble slightly.</p>
+<p class="lede" style="margin-top:28px">Jason Viera Sr. &amp; Claude, 24 December 2026. Thorium cases added the same morning; the high-zero and 7-family cases on 26 December. Part of the JJS-SHAPE project. Chances for the first five are worked out by simulation each time the page loads, so they wobble slightly.</p>
 </main>
 <script>
 {
@@ -87,6 +87,14 @@ const C=[
   p:()=>0.111},
  {t:'3³ + 1 = 28 and 5³ + 1 = 126 are both nuclear magic numbers',d:'Four values of p³ + 1 (p = 2, 3, 5, 7) landing on at least two magic numbers: 1 in 75 for this one formula, about 1 in 19 once we allow the p³ − 1 and p² ± 1 families we would also have liked. As a quantum check, the shell model gives magic numbers (n+1)(n²+2n+6)/3; it equals p³ + 1 only at 28 and 126, with no other match up to shell 100,000. Two cubics crossing twice.',
   p:()=>0.052},
+ {t:'A zero at 10,000,000,687.9999974, almost a whole number',d:'Within 0.0000026 of an integer. One value alone: about 1 in 190,000. But it is the closest of 10,000 zeros we checked high up, so with every try counted it is about 1 in 20.',
+  p:()=>0.051},
+ {t:'Zero 1628.7153 times log 344 / 2&pi; = 1513.9999956 (344 = 7&sup3; + 1)',d:'Within 0.0000044 of a whole number. One value alone: about 1 in 114,000. Best of 1,500 zeros, and one of three ways we let 344 match: about 1 in 26. One of 13 separate 7-family tests, where one 1-in-20 hit is expected by luck.',
+  p:()=>0.039},
+ {t:'Zero 957.51 times log 8128 / 2&pi; lands 0.0000079 from a whole number (8128 is perfect)',d:'Best of 1,500 zeros, one of three ways 8128 could match: about 1 in 14.',
+  p:()=>0.070},
+ {t:'The gap after zero 126 is in the top 2% (126 = 5&sup3; + 1)',d:'One of three ways 126 could match: about 1 in 10. And it is no mystery: that big gap is where Gram&rsquo;s law first fails, at Gram point 126.',
+  p:()=>0.103},
  {t:'Eleven elevens squared make butterfly wings',d:'True, but it happens in every base: in base b the wings appear at b ones. It comes from writing in base ten, not from 11 being prime.',
   p:()=>1}
 ];
