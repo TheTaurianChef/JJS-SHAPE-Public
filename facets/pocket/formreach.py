@@ -2,7 +2,7 @@
 (double precision drowns in cancellation). Jason: Keating vs Connes on one chart."""
 import numpy as np, json, math, mpmath as mp, sys
 Z = np.load('data/zeros1500.npy')
-mp.mp.dps = 80
+mp.mp.dps = int(__import__("os").environ.get("DPS", "80"))
 H = float(sys.argv[1]) if len(sys.argv) > 1 else 120
 out = {}
 REF = {}
