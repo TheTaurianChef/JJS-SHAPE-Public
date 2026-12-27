@@ -90,18 +90,34 @@ for (nn, p, yp, a) in pts:
 for c in comps:
     Ev = EC[c] * v
     out['bands'][c] = [float((v[j, 0] * Ev[j, 0]).mid()) for j in range(N + 1)]
-# ---- higher eigenvectors: lowest few of E, then the same shares
+# ---- higher eigenvectors: lowest few of E by block inverse iteration in arb (mid-point arithmetic), then Rayleigh-Ritz
+t1 = time.time(); K = 7
+import random; random.seed(1)
+X = arb_mat([[arb(random.uniform(-1, 1)) for _ in range(K)] for _ in range(N + 1)])
+def orth(M):  # Gram-Schmidt on columns, mid-points only
+    cols = [[M[i, k] for i in range(N + 1)] for k in range(M.ncols())]; outc = []
+    for c in cols:
+        for q in outc:
+            d = sum((a * b for a, b in zip(c, q)), arb(0)).mid(); c = [(a - d * b).mid() for a, b in zip(c, q)]
+        nr = sum((a * a for a in c), arb(0)).sqrt().mid(); outc.append([(a / nr).mid() for a in c])
+    return arb_mat([[outc[k][i] for k in range(len(outc))] for i in range(N + 1)])
+X = orth(X)
+for it in range(8):
+    X = Etot.solve(X, algorithm="approx"); X = arb_mat([[X[i, k].mid() for k in range(K)] for i in range(N + 1)]); X = orth(X)
+Hs = X.transpose() * Etot * X
 mp.mp.prec = PREC
-Em = mp.matrix([[mp.mpf(Etot[i, j].str(PREC // 3 - 5, radius=False)) for j in range(N + 1)] for i in range(N + 1)])
-t1 = time.time()
-ev, U = mp.eigsy(Em)
-order = sorted(range(N + 1), key=lambda k: ev[k])
-print(f'eigen-decomposition {time.time() - t1:.0f}s; lowest eigenvalues: ' + ', '.join(mp.nstr(ev[k], 4) for k in order[:6]), flush=True)
+Hm = mp.matrix([[mp.mpf(Hs[i, j].mid().str(PREC // 3 - 5, radius=False)) for j in range(K)] for i in range(K)])
+ev, Ur = mp.eigsy(Hm)
+order = sorted(range(K), key=lambda k: ev[k])
+print(f'block inverse iteration + Ritz {time.time() - t1:.0f}s; lowest eigenvalues: ' + ', '.join(mp.nstr(ev[k], 4) for k in order[:6]), flush=True)
+Ua = arb_mat([[arb(mp.nstr(Ur[i, k], PREC // 3 - 5)) for k in range(K)] for i in range(K)])
+Vr = X * Ua
 for r, k in enumerate(order[:5]):
-    u = arb_mat([[arb(mp.nstr(U[i, k], PREC // 3 - 5))] for i in range(N + 1)])
+    u = arb_mat([[Vr[i, k].mid()] for i in range(N + 1)])
     vb = {c: float(qf(EC[c], u)) for c in comps}
     Bu = vb['pole'] + vb['arch']
-    out['higher'][str(r)] = dict(eig=mp.nstr(ev[k], 6), B=Bu, shares={c: -vb[c] / Bu for c in comps[2:]})
-    print(f'  eigvec {r} (eig {mp.nstr(ev[k], 4)}): B={Bu:.4f}  shares ' + ' '.join(f'{c}:{-vb[c] / Bu:.3f}' for c in comps[2:]))
+    out['higher'][str(r)] = dict(eig=mp.nstr(ev[k], 6), B=Bu, shares={c: -vb[c] / Bu for c in comps[2:]},
+                                 closure=float(sum(vb.values()) - float(mp.mpf(ev[k]))))
+    print(f'  eigvec {r} (eig {mp.nstr(ev[k], 4)}): B={Bu:.4f}  shares ' + ' '.join(f'{c}:{-vb[c] / Bu:.3f}' for c in comps[2:] if abs(vb[c] / Bu) > 1e-4))
 json.dump(out, open(f'experiments/balance_{l2}.json', 'w'), indent=1)
 print(f'done ({time.time() - t0:.0f}s)')
