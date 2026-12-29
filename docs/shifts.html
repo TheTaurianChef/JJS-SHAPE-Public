@@ -47,5 +47,5 @@ const rows=[['Primes to 10',D.prime['10'],'#ffc861'],['Primes to 100',D.prime['1
 document.getElementById('bars').innerHTML='<p class="note" style="margin-top:0">Match with the real shifts (correlation, 1 = perfect; aurora and random: typical of 300 tries, tested on zeros they weren\'t fitted to)</p>'+rows.map(([l,v,c])=>`<div class="bar"><span>${l}</span><span><i style="width:${Math.max(1,v*100)}%;background:${c}"></i></span><b>${v.toFixed(v>0.99?3:2)}</b></div>`).join('');
 addEventListener('resize',draw);draw();
 }
-</script><script data-goatcounter="https://jjs-shape.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</script><script data-goatcounter="https://jj-shape.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

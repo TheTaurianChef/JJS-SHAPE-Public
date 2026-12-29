@@ -53,5 +53,5 @@ const sl=document.getElementById('sl');sl.oninput=()=>{a=sl.value/1000;draw()};
 document.getElementById('play').onclick=()=>{playing=!playing;if(playing){a=1;step()}};
 function step(){if(!playing)return;a-=0.0015;if(a<0.6){a=1}sl.value=a*1000;draw();requestAnimationFrame(step)}
 addEventListener('resize',draw);draw();
-</script><script data-goatcounter="https://jjs-shape.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</script><script data-goatcounter="https://jj-shape.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
