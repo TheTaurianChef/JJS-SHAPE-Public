@@ -52,4 +52,5 @@ document.getElementById('tell').onclick=()=>{k=0;document.getElementById('line')
 document.getElementById('hear').onclick=e=>{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();gain=ac.createGain();gain.gain.value=.6;gain.connect(ac.destination);e.target.classList.add('on');if(k==0)k=STORY.length;sound()}else{ac.close();ac=null;osc=[];e.target.classList.remove('on')}};
 document.getElementById('mode').onclick=e=>{mode=mode=='harm'?'prime':'harm';e.target.textContent='Mode: '+(mode=='harm'?'harmonics':'prime wave')};
 k=STORY.length;
-</script></body></html>
+</script><script data-goatcounter="https://jjs-shape.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>

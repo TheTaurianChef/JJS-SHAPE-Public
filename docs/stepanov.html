@@ -42,4 +42,5 @@ const R=[{"p": 101, "J": 4, "K": 46, "m": 7, "unknowns": 368, "conditions": 391,
 document.getElementById('bars').innerHTML='<p class="note" style="margin-top:0">Each row: m × |S| (vanishings forced, white) against the degree D of R (gold mark). The squeeze needs white ≤ gold. Grey mark: what m × |S| would be if S were as big as Hasse allows.</p>'+R.map(r=>{const mx=r.degR*1.15,P=v=>v/mx*100;return `<div class="bar"><span>p = ${r.p}, m = ${r.m}</span><span class="tr"><i style="width:${P(r.m*r.S)}%;background:#e8eaf0"></i><b style="left:${P(r.m*r.S_hasse)}%;background:#8b93a5"></b><b style="left:${P(r.degR)}%;background:#ffc861"></b></span></div>`}).join('');
 document.getElementById('t').innerHTML='<tr><th>p</th><th>m</th><th>unknowns</th><th>conditions</th><th>degree D</th><th>proved |S| ≤</th><th>true |S|</th><th>Hasse</th><th>checked</th></tr>'+R.map(r=>`<tr><td>${r.p}</td><td>${r.m}</td><td>${r.unknowns}</td><td>${r.conditions}</td><td>${r.degR}</td><td>${r.bound.toFixed(1)}</td><td>${r.S}</td><td>${r.S_hasse.toFixed(1)}</td><td>${r.verified?'yes':'no'}</td></tr>`).join('');
 }
-</script></body></html>
+</script><script data-goatcounter="https://jjs-shape.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
