@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The five-helix star</title>
+<style>
+html,body{margin:0;height:100%;background:#05070d;color:#dfe6f2;font:14px system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;touch-action:none}
+#panel{position:fixed;left:10px;top:10px;max-width:340px;background:rgba(10,14,26,.82);border:1px solid #2a3350;border-radius:10px;padding:10px 12px}
+#panel h1{font-size:16px;margin:0 0 6px}
+#panel p{margin:4px 0;line-height:1.35;color:#b9c3d6}
+label{display:block;margin-top:6px;font-size:13px}
+input[type=range]{width:100%}
+button{margin:6px 6px 0 0;background:#1b2440;color:#dfe6f2;border:1px solid #3a4770;border-radius:6px;padding:5px 10px;font-size:13px}
+button.on{background:#3a5bd9}
+#read{position:fixed;right:10px;bottom:10px;background:rgba(10,14,26,.82);border:1px solid #2a3350;border-radius:10px;padding:8px 12px;font:13px ui-monospace,monospace;white-space:pre}
+#hide{position:fixed;left:10px;bottom:10px}
+a{color:#6fd3ff}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="panel">
+<h1>The five-helix star</h1>
+<p>Jason Viera Sr.&rsquo;s design (31 Dec). Five helices meet at a centre. Four carry the primes by last digit (1, 3, 7, 9), and the spine carries 2 and 5. Each prime p is a bead, set out along its arm by log p and turned around it by the stretched weight p<sup>(&pi;/2)(s&minus;1)</sup>. The glowing fabric is that stretched plane, wrapped round each strand.</p>
+<p><b>Twist</b> turns each family by its mod-5 angle (0&deg;, 90&deg;, 180&deg;, 270&deg;), the way a Dirichlet character twists zeta. The centre, where all five meet, is <b>the sixth value</b> (Jason&rsquo;s word). There the gold ring and arrow show what the four strands share: <b>the wheel</b> (ordinary zeta). The three coloured petals outside are the twisted sums, the L-functions mod 5: <b>the structure outside the wheel</b>.</p>
+<label>height t: <span id="tv"></span><input id="t" type="range" min="0" max="60" step="0.01" value="14.13"></label>
+<label>&sigma; (real part of s): <span id="sv"></span><input id="s" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+<button id="play">&#9654; Climb</button><button id="tw">Twist</button><button id="fab" class="on">Fabric</button>
+<p style="font-size:12px">Honest note: the &pi;/2 stretches the picture, so features zeta has on the line &frac12; land elsewhere here. The petals are the real twisted sums over primes below 3,000, not a proof of anything. Drag to turn, pinch or scroll to zoom. <a href="../">Back to the project</a>.</p>
+</div>
+<div id="read"></div>
+<button id="hide">Hide text</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const W=()=>innerWidth,H=()=>innerHeight;
+const R=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene(); S.fog=new THREE.FogExp2(0x05070d,0.012);
+const C=new THREE.PerspectiveCamera(50,1,0.1,500);
+S.add(new THREE.AmbientLight(0xffffff,0.55)); const L=new THREE.PointLight(0xffffff,1.2); L.position.set(10,25,20); S.add(L);
+function size(){R.setSize(W(),H());C.aspect=W()/H();C.updateProjectionMatrix();} addEventListener('resize',size); size();
+
+// primes
+const N=3000, sv=new Uint8Array(N+1), P=[];
+for(let i=2;i<=N;i++){if(!sv[i]){P.push(i);for(let j=i*i;j<=N;j+=i)sv[j]=1;}}
+const fam={1:0,3:1,7:2,9:3}; // arms
+const famCol=[0x6fd3ff,0x06d6a0,0xef476f,0xb388ff], spineCol=0xffd166;
+// character mod 5 with generator 2: chi(1)=1, chi(2)=i, chi(4)=-1, chi(3)=-i ; last digit d -> d mod 5
+const chiAngle={1:0,2:Math.PI/2,4:Math.PI,3:-Math.PI/2};
+const dirs=[]; for(let k=0;k<5;k++){const a=k*2*Math.PI/5+Math.PI/2;dirs.push(new THREE.Vector3(Math.cos(a),0,Math.sin(a)));}
+// arm 4 = spine (2 and 5)
+const root=new THREE.Group(); S.add(root);
+const beads=[];
+const geo=new THREE.SphereGeometry(1,12,10);
+P.forEach(p=>{
+  let arm, col;
+  if(p===2||p===5){arm=4;col=spineCol;} else {arm=fam[p%10];col=famCol[arm];}
+  const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:0.35,roughness:0.4}));
+  root.add(m); beads.push({p,arm,m,lp:Math.log(p)});
+});
+// arm axes
+dirs.forEach((d,k)=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),d.clone().multiplyScalar(4+3.2*Math.log(k===4?7:N))]);
+  root.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:k===4?spineCol:famCol[k],transparent:true,opacity:0.35})));});
+// fabric: a tube per arm whose surface is coloured by the stretched phase
+const fabrics=[];
+for(let k=0;k<5;k++){
+  const len=k===4?4+3.2*Math.log(7):4+3.2*Math.log(N);
+  const g=new THREE.CylinderGeometry(1,1,len,48,90,true); g.rotateZ(-Math.PI/2); g.translate(len/2,0,0);
+  const cols=new Float32Array(g.attributes.position.count*3); g.setAttribute('color',new THREE.BufferAttribute(cols,3));
+  const mat=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.28,side:THREE.DoubleSide,depthWrite:false});
+  const mesh=new THREE.Mesh(g,mat); const ang=Math.atan2(dirs[k].z,dirs[k].x); mesh.rotation.y=-ang; root.add(mesh);
+  fabrics.push({mesh,g,len});
+}
+// hub: wheel arrow + petals
+const hub=new THREE.Group(); root.add(hub);
+function arrow(col){const a=new THREE.ArrowHelper(new THREE.Vector3(1,0,0),new THREE.Vector3(0,0.05,0),1,col,0.6,0.35);hub.add(a);return a;}
+const wheelA=arrow(0xffd166), pet=[arrow(0x06d6a0),arrow(0xef476f),arrow(0xb388ff)];
+const ring=new THREE.Mesh(new THREE.TorusGeometry(3,0.04,8,96),new THREE.MeshBasicMaterial({color:0xffd166}));ring.rotation.x=Math.PI/2;hub.add(ring);
+const petRing=new THREE.Mesh(new THREE.TorusGeometry(6.5,0.03,8,96),new THREE.MeshBasicMaterial({color:0x8899cc,transparent:true,opacity:0.5}));petRing.rotation.x=Math.PI/2;hub.add(petRing);
+
+const tI=document.getElementById('t'), sI=document.getElementById('s');
+let twist=false, play=false, fabricOn=true;
+document.getElementById('tw').onclick=e=>{twist=!twist;e.target.classList.toggle('on',twist);};
+document.getElementById('play').onclick=e=>{play=!play;e.target.textContent=play?'❚❚ Pause':'▶ Climb';};
+document.getElementById('fab').onclick=e=>{fabricOn=!fabricOn;e.target.classList.toggle('on',fabricOn);fabrics.forEach(f=>f.mesh.visible=fabricOn);};
+document.getElementById('hide').onclick=e=>{const p=document.getElementById('panel');p.style.display=p.style.display==='none'?'':'none';};
+let twistAmt=0;
+const col=new THREE.Color();
+function update(){
+  const t=+tI.value, sg=+sI.value, k=Math.PI/2;
+  document.getElementById('tv').textContent=t.toFixed(2); document.getElementById('sv').textContent=sg.toFixed(2);
+  twistAmt+=((twist?1:0)-twistAmt)*0.08;
+  // family sums of w_p = p^{k(s-1)}, s = sg + i t  ->  |w| = p^{k(sg-1)}, phase = k t log p
+  const F=[[0,0],[0,0],[0,0],[0,0]];
+  beads.forEach(b=>{
+    const mag=Math.exp(k*(sg-1)*b.lp), ph=k*t*b.lp;
+    let tw=0; if(b.arm<4) tw=chiAngle[b.p%5]*twistAmt;
+    const ang=ph+tw;
+    if(b.arm<4){F[b.arm][0]+=mag*Math.cos(ph);F[b.arm][1]+=mag*Math.sin(ph);}
+    const d=dirs[b.arm], r=4+3.2*b.lp, rad=0.35+1.6*mag;
+    // helix: turn around the arm axis by the phase
+    const up=new THREE.Vector3(0,1,0), side=new THREE.Vector3().crossVectors(d,up);
+    b.m.position.copy(d).multiplyScalar(r).addScaledVector(up,rad*Math.cos(ang)).addScaledVector(side,rad*Math.sin(ang));
+    b.m.scale.setScalar(0.08+0.35*mag);
+  });
+  // fabric colours: the stretched plane x -> phase k t x on the strand (x = log p)
+  fabrics.forEach((f,ai)=>{
+    const pos=f.g.attributes.position, c=f.g.attributes.color;
+    for(let i=0;i<pos.count;i++){
+      const x=pos.getX(i), lp=(x-4)/3.2; if(lp<0){c.setXYZ(i,0.1,0.12,0.2);continue;}
+      const th=Math.atan2(pos.getZ(i),pos.getY(i));
+      const tw=(ai<4&&twist)?[0,-1,1,2][ai]*Math.PI/2:0;
+      const v=0.5+0.5*Math.cos(k*t*lp-th+tw*twistAmt), m=Math.exp(k*(sg-1)*lp);
+      col.setHSL((ai===4?0.13:[0.55,0.44,0.97,0.75][ai]),0.8,0.15+0.5*v*Math.min(1,0.3+m)); c.setXYZ(i,col.r,col.g,col.b);
+    }
+    c.needsUpdate=true;
+  });
+  // characters: digit d -> d mod 5 -> chi; arms 0..3 = digits 1,3,7,9 -> residues 1,3,2,4
+  const chi=[[1,0],[0,-1],[0,1],[-1,0]];             // chi_1 (generator 2 -> i)
+  function twisted(power){ let re=0,im=0;
+    for(let a=0;a<4;a++){ let cr=1,ci=0; for(let j=0;j<power;j++){const nr=cr*chi[a][0]-ci*chi[a][1];ci=cr*chi[a][1]+ci*chi[a][0];cr=nr;}
+      re+=cr*F[a][0]-ci*F[a][1]; im+=cr*F[a][1]+ci*F[a][0]; } return [re,im]; }
+  const sums=[twisted(0),twisted(1),twisted(2),twisted(3)];
+  const scale=6;
+  function set(a,v,len0){const L2=Math.hypot(v[0],v[1]);const dir=new THREE.Vector3(v[0],0,v[1]).normalize();
+    if(L2<1e-9)dir.set(1,0,0); a.setDirection(dir); a.setLength(Math.max(0.3,Math.min(18,len0*L2*scale)),0.6,0.35);}
+  set(wheelA,sums[0],1); set(pet[0],sums[1],1); set(pet[1],sums[2],1); set(pet[2],sums[3],1);
+  const m=v=>Math.hypot(v[0],v[1]).toFixed(2);
+  document.getElementById('read').textContent=
+`s = ${sg.toFixed(2)} + ${t.toFixed(2)} i
+the sixth value (centre)
+inside the wheel  |zeta part|  ${m(sums[0])}
+outside: twist 1  (green)      ${m(sums[1])}
+outside: twist 2  (red, real)  ${m(sums[2])}
+outside: twist 3  (violet)     ${m(sums[3])}
+twist ${twist?'on':'off'}`;
+}
+// camera drag
+let th=0.9, ph=1.0, dist=70, drag=null, pinch=0;
+const cv=document.getElementById('c');
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;th-=(e.clientX-drag[0])*0.006;ph=Math.min(3.0,Math.max(0.15,ph-(e.clientY-drag[1])*0.006));drag=[e.clientX,e.clientY];});
+cv.addEventListener('pointerup',()=>drag=null);
+cv.addEventListener('wheel',e=>{dist=Math.min(160,Math.max(20,dist*(1+e.deltaY*0.001)));e.preventDefault();},{passive:false});
+cv.addEventListener('touchmove',e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinch)dist=Math.min(160,Math.max(20,dist*pinch/d));pinch=d;}},{passive:true});
+cv.addEventListener('touchend',()=>pinch=0);
+function loop(){
+  if(play){tI.value=(+tI.value+0.02)%60;}
+  update(); root.rotation.y+=0.0015;
+  C.position.set(dist*Math.sin(ph)*Math.cos(th),dist*Math.cos(ph),dist*Math.sin(ph)*Math.sin(th)); C.lookAt(0,0,0);
+  R.render(S,C); requestAnimationFrame(loop);
+}
+loop();
+})();
+</script>
+<script data-goatcounter="https://jj-shape.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
