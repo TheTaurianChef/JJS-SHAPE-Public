@@ -1,0 +1,17 @@
+{
+ "94,2,d3": {
+  "analytic_rank": 0,
+  "root_number": 1,
+  "sieve_10080x10080": 6,
+  "sieve_20160x10080": 12,
+  "sieve_10080x20160": 1,
+  "sieve_27720x13860": 3
+ },
+ "100,2,d6": {
+  "analytic_rank": 0,
+  "root_number": 1,
+  "sieve_10080x10080": 2,
+  "sieve_20160x10080": 4,
+  "sieve_10080x20160": 0
+ }
+}

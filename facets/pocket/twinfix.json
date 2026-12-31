@@ -1,0 +1,73 @@
+{
+ "46,2": {
+  "3": {
+   "rank_lower": 2,
+   "rank_upper": 2,
+   "proved": true,
+   "sols": [
+    [
+     -1,
+     48
+    ]
+   ]
+  },
+  "6": {
+   "rank_lower": 1,
+   "rank_upper": 1,
+   "proved": true,
+   "sols": []
+  }
+ },
+ "70,2": {
+  "3": {
+   "rank_lower": 0,
+   "rank_upper": 0,
+   "proved": true,
+   "sols": []
+  },
+  "6": {
+   "rank_lower": 1,
+   "rank_upper": 1,
+   "proved": true,
+   "sols": []
+  }
+ },
+ "76,2": {
+  "3": {
+   "rank_lower": 1,
+   "rank_upper": 1,
+   "proved": true,
+   "sols": []
+  }
+ },
+ "82,2": {
+  "3": {
+   "rank_lower": 0,
+   "rank_upper": 0,
+   "proved": true,
+   "sols": []
+  }
+ },
+ "94,2": {
+  "3": {
+   "rank_lower": 0,
+   "rank_upper": 2,
+   "proved": false
+  }
+ },
+ "100,2": {
+  "6": {
+   "rank_lower": 0,
+   "rank_upper": 2,
+   "proved": false
+  }
+ },
+ "2,24": {
+  "3": {
+   "rank_lower": 1,
+   "rank_upper": 1,
+   "proved": true,
+   "sols": []
+  }
+ }
+}

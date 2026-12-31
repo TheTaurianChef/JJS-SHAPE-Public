@@ -1,0 +1,1439 @@
+{
+ "2,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "4,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    -1,
+    6
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    5,
+    36
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "6,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "8,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "10,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    -1,
+    12
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    11,
+    144
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "12,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "14,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "16,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    -1,
+    18
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    16,
+    1
+   ],
+   [
+    17,
+    324
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "18,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "20,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "22,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    -1,
+    24
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    22,
+    1
+   ],
+   [
+    23,
+    576
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "24,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "26,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "28,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    28,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "30,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "32,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "34,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:sieve",
+   "d6:sieve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    -1,
+    36
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    34,
+    1
+   ],
+   [
+    35,
+    1296
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "36,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "38,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "40,2": {
+  "how": [
+   "d1:curve",
+   "d2:sieve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    40,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "42,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "44,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "46,2": {
+  "how": [
+   "d1:curve",
+   "d2:sieve",
+   "d3:OPEN",
+   "d6:OPEN"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    46,
+    1
+   ],
+   [
+    47,
+    2304
+   ]
+  ],
+  "real": [],
+  "proved": false
+ },
+ "48,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "50,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "52,2": {
+  "how": [
+   "d1:curve",
+   "d2:analytic",
+   "d3:analytic",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    -1,
+    54
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    52,
+    1
+   ],
+   [
+    53,
+    2916
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "54,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "56,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "58,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    58,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "60,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "62,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "64,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    64,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "66,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "68,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "70,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:OPEN",
+   "d6:OPEN"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    -1,
+    72
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    70,
+    1
+   ],
+   [
+    71,
+    5184
+   ]
+  ],
+  "real": [],
+  "proved": false
+ },
+ "72,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "74,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "76,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:OPEN",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    76,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": false
+ },
+ "78,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "80,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "82,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:OPEN",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    82,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": false
+ },
+ "84,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "86,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "88,2": {
+  "how": [
+   "d1:curve",
+   "d2:sieve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    88,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "90,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "92,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "94,2": {
+  "how": [
+   "d1:curve",
+   "d2:sieve",
+   "d3:OPEN",
+   "d6:sieve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    94,
+    1
+   ],
+   [
+    95,
+    9216
+   ]
+  ],
+  "real": [],
+  "proved": false
+ },
+ "96,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "98,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "100,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:analytic",
+   "d6:OPEN"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    100,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": false
+ },
+ "102,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "104,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "106,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    -1,
+    108
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    106,
+    1
+   ],
+   [
+    107,
+    11664
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "108,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "110,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "112,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:analytic",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    112,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "114,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "116,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "118,2": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -2,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    118,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "120,2": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,4": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,6": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -6,
+    1
+   ],
+   [
+    -5,
+    36
+   ],
+   [
+    -1,
+    16
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    4,
+    81
+   ],
+   [
+    15,
+    4096
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,8": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,10": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,12": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -12,
+    1
+   ],
+   [
+    -11,
+    144
+   ],
+   [
+    -2,
+    81
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    5,
+    256
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,14": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,16": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,18": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -18,
+    1
+   ],
+   [
+    -17,
+    324
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    64
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,20": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,22": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,24": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:OPEN",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -24,
+    1
+   ],
+   [
+    -23,
+    576
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": false
+ },
+ "2,26": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,28": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,30": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -30,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    7,
+    1296
+   ]
+  ],
+  "real": [
+   [
+    7,
+    1296
+   ]
+  ],
+  "proved": false
+ },
+ "2,32": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,34": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,36": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:sieve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -36,
+    1
+   ],
+   [
+    -35,
+    1296
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,38": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,40": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,42": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -42,
+    1
+   ],
+   [
+    -5,
+    1296
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,44": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,46": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,48": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:sieve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -48,
+    1
+   ],
+   [
+    -47,
+    2304
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,50": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,52": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,54": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -54,
+    1
+   ],
+   [
+    -53,
+    2916
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,56": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,58": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,60": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -60,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,62": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,64": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,66": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -66,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,68": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,70": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,72": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:sieve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -72,
+    1
+   ],
+   [
+    -71,
+    5184
+   ],
+   [
+    -7,
+    4096
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    10,
+    6561
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,74": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,76": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,78": {
+  "how": [
+   "d1:curve",
+   "d2:sieve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -78,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,80": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,82": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,84": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -84,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,86": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,88": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,90": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:sieve"
+  ],
+  "solutions": [
+   [
+    -90,
+    1
+   ],
+   [
+    -8,
+    6561
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,92": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,94": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,96": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:sieve"
+  ],
+  "solutions": [
+   [
+    -96,
+    1
+   ],
+   [
+    -95,
+    9216
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,98": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,100": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,102": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -102,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,104": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,106": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,108": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -108,
+    1
+   ],
+   [
+    -107,
+    11664
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,110": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,112": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,114": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:curve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -114,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ },
+ "2,116": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,118": {
+  "how": "mod 3",
+  "proved": true
+ },
+ "2,120": {
+  "how": [
+   "d1:curve",
+   "d2:curve",
+   "d3:sieve",
+   "d6:curve"
+  ],
+  "solutions": [
+   [
+    -120,
+    1
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "real": [],
+  "proved": true
+ }
+}
